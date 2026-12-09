@@ -162,6 +162,14 @@ button{font:inherit;color:inherit}
 @media (max-width:760px){.sab-art{width:260px;right:-60px}}
 .law-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(250px,100%),1fr));gap:14px}
 @media (min-width:1100px){.law-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.smap{position:relative;border-radius:20px;overflow:hidden;border:1px solid #DCE6ED;background:#AAD3DF;width:100%;max-width:520px;margin:0 auto}
+.spin{all:unset;position:absolute;transform:translate(-50%,-50%);width:24px;height:24px;display:grid;place-items:center;cursor:pointer}
+.spin span{width:12px;height:12px;border-radius:50%;background:#0F3B57;box-shadow:0 0 0 2px #fff;font-size:0;color:transparent;transition:transform 150ms ease-out}
+.spin:hover span{transform:scale(1.3)}
+.spin.on{z-index:2;width:44px;height:44px}
+.spin.on span{width:32px;height:32px;background:#C2703F;color:#fff;font:700 14px/32px Inter,sans-serif;text-align:center;box-shadow:0 0 0 3px #fff,0 2px 8px rgba(11,34,51,.35)}
+.spin.dim{opacity:.3}
+.spin:focus-visible span{outline:3px solid #0B2233;outline-offset:2px}
 .lf-cl{background:none;border:none}
 .lf-cl span{width:40px;height:40px;margin:4px;border-radius:50%;background:#fff;color:#0F3B57;font:700 15px/40px Inter,sans-serif;text-align:center;display:block;box-shadow:0 0 0 3px #0F3B57,0 0 0 6px rgba(15,59,87,.18),0 2px 8px rgba(11,34,51,.3)}
 .lf-cl.on span{box-shadow:0 0 0 3px #C2703F,0 0 0 6px rgba(194,112,63,.25),0 2px 8px rgba(11,34,51,.3)}
@@ -483,11 +491,11 @@ button{font:inherit;color:inherit}
 <p class="meta">Círculos brancos com número agrupam pesqueiros próximos: toca para aproximar. Mapa © colaboradores do OpenStreetMap. Contorno a vermelho: Área Marinha Protegida das Avencas (coordenadas da RCM n.º 64/2016).</p>
 </sc-if>
 <sc-if value="{{noLeaflet}}" hint-placeholder-val="{{ true }}">
-<div style="position: relative; aspect-ratio: 3 / 4; max-height: 600px; border-radius: 20px; background: #0F3B57; overflow: hidden" role="img" aria-label="Carta de posições dos pesqueiros, sem linha de costa">
-<span style="position: absolute; right: 16px; top: 14px; color: #fff; font-weight: 600; font-size: 13px; display: flex; flex-direction: column; align-items: center; gap: 4px">N<span style="width: 2px; height: 18px; background: #fff"></span></span>
-<sc-for list="{{mapSpots}}" as="m" hint-placeholder-count="12"><button class="mpin {{m.cls}}" style="left: {{m.x}}%; top: {{m.y}}%" onClick="{{m.pick}}" aria-label="{{m.nome}}"><span>{{m.n}}</span></button></sc-for>
+<div class="smap" role="group" aria-label="Mapa dos pesqueiros">
+<img src="assets/mapa_estatico.webp" alt="Mapa da costa de Lisboa, da Costa da Caparica à Ericeira" style="display: block; width: 100%; height: auto">
+<sc-for list="{{mapSpots}}" as="m" hint-placeholder-count="12"><button class="spin {{m.cls}}" style="left: {{m.x}}%; top: {{m.y}}%" onClick="{{m.pick}}" aria-label="{{m.n}}. {{m.nome}}" title="{{m.n}}. {{m.nome}}"><span>{{m.n}}</span></button></sc-for>
 </div>
-<p class="meta">Só posições, sem linha de costa: não serve para navegar. No site publicado aparece o mapa completo.</p>
+<p class="meta">Mapa © colaboradores do OpenStreetMap. Toca num ponto ou escolhe na lista. No site publicado o mapa permite aproximar.</p>
 </sc-if>
 </div>
 <article class="pes-det" aria-live="polite" style="border: 1px solid #C9D7E1; border-radius: 20px; padding: 24px; display: flex; flex-direction: column; gap: 14px">
@@ -1475,10 +1483,11 @@ class Component extends DCLogic {
     };
     var spotFilters = [{ id: 'all', nome: 'Todos' }].concat(SGROUPS).map((g) => ({ label: g.nome, cls: st.sf === g.id ? 'on' : '', pressed: st.sf === g.id ? 'true' : 'false', pick: () => { var cur = byId(SPOTS, st.spot), nx = { sf: g.id }; if (g.id !== 'all' && cur.g !== g.id) nx.spot = SPOTS.filter(function (x) { return x.g === g.id; })[0].id; this.setState(nx); } }));
     var spotGroups = SGROUPS.filter(function (g) { return st.sf === 'all' || g.id === st.sf; }).map(function (g) { return { titulo: g.titulo, spots: SPOTS.filter(function (s) { return s.g === g.id; }).map(mkSpot) }; });
-    var latMin = 38.54, latMax = 39.03, lonMin = -9.52, lonMax = -9.07, mapSpots = [];
+    var mN = 39.04, mS = 38.53, mW = -9.56, mE = -9.04, mapSpots = [];
+    var merc = function (lat) { var r = lat * Math.PI / 180; return Math.log(Math.tan(Math.PI / 4 + r / 2)); };
     SPOTS.forEach((s, i) => {
       if (s.lat == null) return;
-      mapSpots.push({ n: i + 1, nome: s.nome, cls: (st.spot === s.id ? 'on' : '') + (st.sf !== 'all' && s.g !== st.sf ? ' dim' : ''), x: (((s.lon - lonMin) / (lonMax - lonMin)) * 100).toFixed(1), y: (((latMax - s.lat) / (latMax - latMin)) * 100).toFixed(1), pick: () => this.setState({ spot: s.id }) });
+      mapSpots.push({ n: i + 1, nome: s.nome, cls: (st.spot === s.id ? 'on' : '') + (st.sf !== 'all' && s.g !== st.sf ? ' dim' : ''), x: (((s.lon - mW) / (mE - mW)) * 100).toFixed(2), y: (((merc(mN) - merc(s.lat)) / (merc(mN) - merc(mS))) * 100).toFixed(2), pick: () => this.setState({ spot: s.id, zone: spotZone(s) }) });
     });
     var sp = byId(SPOTS, st.spot);
     var spot = { nome: sp.nome, zona: sp.zona, coords: sp.lat != null ? toDMS(sp.lat, 'N', 'S') + '  ' + toDMS(sp.lon, 'E', 'W') : 'Sem coordenadas no guia', isco: cap(sp.isco), tecnica: sp.tec || '', hasTec: !!sp.tec, nota: sp.nota || '', hasNota: !!sp.nota,
