@@ -170,6 +170,13 @@ button{font:inherit;color:inherit}
 .spin.on span{width:32px;height:32px;background:#C2703F;color:#fff;font:700 14px/32px Inter,sans-serif;text-align:center;box-shadow:0 0 0 3px #fff,0 2px 8px rgba(11,34,51,.35)}
 .spin.dim{opacity:.3}
 .spin:focus-visible span{outline:3px solid #0B2233;outline-offset:2px}
+.foot{position:relative;overflow:hidden;padding:200px 0 56px}
+.foot-art{position:absolute;inset:0 0 auto 0;height:210px;pointer-events:none}
+.ff{position:absolute;height:auto;-webkit-mask-image:radial-gradient(closest-side,#000 62%,transparent 100%);mask-image:radial-gradient(closest-side,#000 62%,transparent 100%)}
+.ff1{width:220px;left:4%;top:10px;transform:scaleX(-1) rotate(-6deg)}
+.ff2{width:120px;left:46%;top:58px;transform:rotate(-14deg);opacity:.9}
+.ff3{width:170px;right:5%;top:18px;transform:scaleX(-1) rotate(10deg);opacity:.95}
+@media (max-width:760px){.foot{padding-top:150px}.foot-art{height:160px}.ff1{width:150px;left:-10px}.ff2{display:none}.ff3{width:120px;right:-6px}}
 .lf-cl{background:none;border:none}
 .lf-cl span{width:40px;height:40px;margin:4px;border-radius:50%;background:#fff;color:#0F3B57;font:700 15px/40px Inter,sans-serif;text-align:center;display:block;box-shadow:0 0 0 3px #0F3B57,0 0 0 6px rgba(15,59,87,.18),0 2px 8px rgba(11,34,51,.3)}
 .lf-cl.on span{box-shadow:0 0 0 3px #C2703F,0 0 0 6px rgba(194,112,63,.25),0 2px 8px rgba(11,34,51,.3)}
@@ -747,10 +754,15 @@ button{font:inherit;color:inherit}
 </section>
 </main>
 
-<footer style="padding: 48px 0 56px">
-<div class="page" style="display: flex; flex-direction: column; gap: 14px; font-size: 13px; line-height: 1.6; color: #4A5D6B">
+<footer class="foot">
+<div class="foot-art" aria-hidden="true">
+<img class="ff ff1" src="assets/peixe_laranja.webp" alt="" loading="lazy">
+<img class="ff ff2" src="assets/peixe_laranja.webp" alt="" loading="lazy">
+<img class="ff ff3" src="assets/peixe_laranja.webp" alt="" loading="lazy">
+</div>
+<div class="page" style="position: relative; display: flex; flex-direction: column; gap: 14px; font-size: 13px; line-height: 1.6; color: #4A5D6B">
 <span style="display: flex; align-items: center; gap: 12px; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 600; font-size: 16px; color: #0B2233"><img src="assets/logo.svg" alt="" width="48" height="48" style="display: block; width: 48px; height: 48px; flex: none">Há Peixe na Linha? · Guia de surfcasting e pesca de costa</span>
-<p>Fichas do guia: IPMA, FishBase, Wikipédia (ferreira), pescadomar.webnode.pt, pesca-pt.com (choupa), apesca.pt, katembe.com.pt, casafavais.com, segredosdepesca.com. Sargos bicudo, veado, alcorraz e do-senegal: DGRM (medidas), IPMA ficha “Sargos” (2022), Wikipédia e FishBase. Pesqueiros: pesca-pt.com. Capturas: DGRM, relatório 9 (Grande Lisboa). Marés: tablademareas.com. Leis: DGRM e Portaria n.º 330/2026/1.</p>
+<p>Fichas do guia: IPMA, FishBase, Wikipédia (ferreira), pescadomar.webnode.pt, pesca-pt.com (choupa), apesca.pt, katembe.com.pt, casafavais.com, segredosdepesca.com. Sargos bicudo, veado, alcorraz e do-senegal: DGRM (medidas), IPMA ficha “Sargos” (2022), Wikipédia e FishBase. Pesqueiros: pesca-pt.com. Capturas: DGRM, relatório 9 (Grande Lisboa). Marés: Instituto Hidrográfico, Tabela de Marés 2026 (calibração), e tablademareas.com (tabela do guia). Leis: DGRM, Portaria n.º 330/2026/1 e Edital n.º 5/2021 da Capitania do Porto de Cascais. Condições do mar: Open-Meteo (CC BY 4.0).</p>
 <p>Fotografias das espécies: Wikimedia Commons (autor e licença em cada ficha; imagens recortadas). Fotografias de ambiente: Pixabay. Ilustrações decorativas de peixes (sem valor de identificação): fornecidas pela autora. Desenhos e esquemas: guia “Há Peixe na Linha?”; perfil da praia redesenhado a partir do guia.</p>
 </div>
 </footer>
