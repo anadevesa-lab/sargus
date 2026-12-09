@@ -4,7 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Há Peixe na Linha? Guia de surfcasting e pesca de costa</title>
-<meta name="description" content="Guia de pesca à cana em Lisboa e na Costa da Caparica, 9 a 31 de dezembro de 2026: 17 espécies com foto e medida mínima, pesqueiros, marés, iscos, nós e leis.">
+<meta name="description" content="Guia de surfcasting e pesca de costa, da Costa da Caparica à Ericeira: 17 espécies com foto e medida mínima, 27 pesqueiros no mapa, marés e melhores dias para qualquer data, condições do mar, iscos, nós passo a passo e leis.">
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+<script src="vendor/leaflet/leaflet.js"></script>
 </head>
 <body style="margin:0">
 <noscript>Este guia precisa de JavaScript para funcionar.</noscript>
@@ -121,6 +123,40 @@ button{font:inherit;color:inherit}
 @keyframes growx{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @keyframes fade{from{opacity:0}to{opacity:1}}
 @keyframes slidein{from{transform:translateX(100%)}to{transform:none}}
+.knot-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.knot-step{all:unset;box-sizing:border-box;cursor:zoom-in;display:block;width:100%;aspect-ratio:2/1;border-radius:14px;background:#fff;border:1px solid #DCE6ED;overflow:hidden;transition:border-color 150ms ease-out}
+.knot-step img{width:100%;height:100%;object-fit:contain;display:block}
+.knot-step:hover{border-color:#0F3B57}
+.knot-step:focus-visible{outline:3px solid #0F3B57;outline-offset:2px}
+.kz{position:fixed;inset:0;z-index:80;background:rgba(11,34,51,.72);display:grid;place-items:center;padding:16px;overflow-y:auto}
+.kz-panel{background:#F6F9FB;border-radius:20px;padding:20px;width:min(960px,100%);display:flex;flex-direction:column;gap:14px;box-shadow:0 24px 60px rgba(11,34,51,.35)}
+.kz .btn[disabled]{opacity:.4;pointer-events:none}
+.cal{min-width:660px;font-size:14px}
+.cal-row{display:grid;grid-template-columns:130px repeat(12,minmax(0,1fr));align-items:center;border-bottom:1px solid #E6EDF2;min-height:48px}
+.cal-head{min-height:36px;font-weight:600;color:#4A5D6B;font-size:13px;text-align:center}
+.cal-name{text-align:left;padding-right:8px}
+.cal-head .now,.cal-cell.now{background:#EEF3F7;align-self:stretch;display:flex;align-items:center;justify-content:center}
+.cal-head .now{color:#0B2233}
+.cal-cell{position:relative;padding:0 3px;align-self:stretch;display:flex;align-items:center}
+.calp{display:block;width:100%;height:14px;border-radius:4px}
+.calp.on{background:#0F3B57}
+.cald{position:absolute;right:4px;top:6px;width:10px;height:10px;border-radius:50%;background:#C2703F;box-shadow:0 0 0 2px #fff}
+.leaflet-bar a,.leaflet-touch .leaflet-bar a{width:44px !important;height:44px !important;line-height:44px !important;font-size:20px !important}
+.day.today{box-shadow:inset 0 0 0 2px #C2703F}
+.mpin.dim,.lf-pin.dim{opacity:.35}
+.lf-pin{background:none;border:none}
+.lf-pin span{width:30px;height:30px;margin:7px;border-radius:50%;background:#0F3B57;color:#fff;font:600 13px/30px Inter,sans-serif;text-align:center;display:block;box-shadow:0 0 0 2px #fff,0 2px 6px rgba(11,34,51,.35);transition:transform 200ms cubic-bezier(.16,1,.3,1)}
+.lf-pin.on span{background:#C2703F;color:#0B2233;transform:scale(1.2)}
+.lf-pin:focus-visible span{outline:3px solid #0B2233;outline-offset:2px}
+@media (max-width:1023px){.knot-steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:480px){.knot-steps{grid-template-columns:1fr}}
+.pes-grid{display:grid;grid-template-columns:minmax(260px,340px) minmax(0,1fr);grid-template-areas:"list map" "list det";gap:20px 24px;align-items:start}
+.pes-list{grid-area:list;max-height:980px;overflow-y:auto;padding-right:4px}
+.pes-det{scroll-margin-top:96px}.pes-map{grid-area:map}#mapa{isolation:isolate;position:relative;z-index:0}.pes-det{grid-area:det}
+@media (max-width:860px){.pes-grid{grid-template-columns:1fr;grid-template-areas:"map" "det" "list"}.pes-list{max-height:none}}
+.bars{display:flex;gap:3px;height:230px;min-width:1000px}
+.day{min-width:28px}
+@media (pointer:coarse){.bars{min-width:1450px}.day{min-width:44px}}
 @media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none !important;transition:none !important}}
 @media (max-width:1023px){.nav-desk{display:none !important}.menu-btn{display:inline-flex}.mobile-menu.open{display:flex}}
 @media (max-width:640px){.fish-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.fish-grid .card-btn span[style*="padding: 14px 16px 16px"]{padding:10px 12px 12px !important}.hook-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.chips{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;margin:0 -4px;padding-left:4px}.chips .chip{flex:none}.page{padding:0 16px}.field{grid-template-columns:1fr;gap:4px}.hero{min-height:680px}.scrim-l{background:linear-gradient(180deg,rgba(238,243,247,.95) 0%,rgba(238,243,247,.86) 55%,rgba(238,243,247,.2) 100%)}.hide-narrow{display:none !important}}
@@ -166,16 +202,16 @@ button{font:inherit;color:inherit}
 <div style="display: flex; flex-direction: column; gap: 20px">
 <span class="eyebrow rise">Guia de surfcasting e pesca de costa</span>
 <h1 id="hero-title" class="rise" style="font-size: clamp(38px, 5vw, 62px); line-height: 1.06; letter-spacing: -0.025em; animation-delay: 30ms">Surfcasting em Lisboa: o que pescar, onde e quando lançar</h1>
-<p class="lede rise" style="color: #22394A; animation-delay: 60ms">17 espécies com foto e ficha, 7 pesqueiros entre a Costa da Caparica e o Tejo e as marés dia a dia.</p>
+<p class="lede rise" style="color: #22394A; animation-delay: 60ms">{{fishCount}} espécies com foto e ficha, {{spotCount}} pesqueiros da Costa da Caparica à Ericeira e as marés para qualquer dia.</p>
 <div class="rise" style="display: flex; gap: 12px; flex-wrap: wrap; animation-delay: 90ms">
 <a class="btn btn-primary" href="#distinguir">Distinguir os sargos</a>
 </div>
 </div>
 <div style="display: flex; flex-direction: column; gap: 16px">
 <dl style="display: flex; gap: 32px; flex-wrap: wrap; margin: 0">
-<div><dt style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 600; font-size: 32px; line-height: 1.1">17</dt><dd class="meta" style="margin: 0; color: #22394A">espécies</dd></div>
-<div><dt style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 600; font-size: 32px; line-height: 1.1">7</dt><dd class="meta" style="margin: 0; color: #22394A">pesqueiros</dd></div>
-<div><dt style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 600; font-size: 32px; line-height: 1.1">5</dt><dd class="meta" style="margin: 0; color: #22394A">dias TOP</dd></div>
+<div><dt style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 600; font-size: 32px; line-height: 1.1">{{fishCount}}</dt><dd class="meta" style="margin: 0; color: #22394A">espécies</dd></div>
+<div><dt style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 600; font-size: 32px; line-height: 1.1">{{spotCount}}</dt><dd class="meta" style="margin: 0; color: #22394A">pesqueiros</dd></div>
+<div><dt style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 600; font-size: 32px; line-height: 1.1">{{top30}}</dt><dd class="meta" style="margin: 0; color: #22394A">dias TOP nos próximos 30</dd></div>
 </dl>
 </div>
 </div>
@@ -245,15 +281,15 @@ button{font:inherit;color:inherit}
 <section class="reveal on-dark" aria-labelledby="top-days" style="position: relative; border-radius: 24px; background: #0F3B57; color: #fff; padding: 28px; overflow: hidden; display: flex; flex-direction: column; gap: 16px; min-height: 420px">
 <svg  aria-hidden="true" style="position: absolute; left: 0; bottom: 0; width: 2000px; height: 120px; opacity: .3" viewBox="0 0 2000 120"><g fill="none" stroke="#C9DDEA" stroke-width="1"><path d="M0 30 Q 100 10 200 30 T 400 30 T 600 30 T 800 30 T 1000 30 T 1200 30 T 1400 30 T 1600 30 T 1800 30 T 2000 30"></path><path d="M0 60 Q 100 40 200 60 T 400 60 T 600 60 T 800 60 T 1000 60 T 1200 60 T 1400 60 T 1600 60 T 1800 60 T 2000 60"></path><path d="M0 90 Q 100 72 200 90 T 400 90 T 600 90 T 800 90 T 1000 90 T 1200 90 T 1400 90 T 1600 90 T 1800 90 T 2000 90"></path></g></svg>
 <span class="eyebrow" style="color: #F3C9B4">Quando lançar</span>
-<h2 id="top-days" style="font-size: 28px; position: relative">5 dias TOP: dia 10 e de 25 a 28</h2>
+<h2 id="top-days" style="font-size: 28px; position: relative">{{topHead}}</h2>
 <p style="color: #C9DDEA; font-size: 15px; line-height: 1.55; position: relative">A janela de 2 h antes às 2 h depois da preia-mar apanha o nascer ou o pôr do sol, com coeficiente 70 ou mais.</p>
 <div  style="position: relative; margin: 4px 0"><img src="assets/robalo.webp" alt="" style="width: 78%; max-width: 300px; height: auto; display: block"></div>
 <div style="position: relative; display: flex; flex-direction: column; gap: 4px; padding: 14px 16px; border-radius: 14px; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.16)">
-<span style="font-size: 13px; color: #C9DDEA">{{todayLabel}} · {{today.dia}} dez</span>
+<span style="font-size: 13px; color: #C9DDEA">Hoje · {{today.diaCurto}} · {{zoneLabel}}</span>
 <span style="font-weight: 600">Coeficiente {{today.coef}} · {{today.nota}}</span>
 <span style="font-size: 14px; color: #C9DDEA">Janelas: {{today.j1}} e {{today.j2}}</span>
 </div>
-<a class="btn btn-light" href="#mares" style="align-self: flex-start; position: relative">Ver o mês completo</a>
+<a class="btn btn-light" href="#mares" style="align-self: flex-start; position: relative">Ver marés e condições</a>
 </section>
 </div>
 
@@ -320,6 +356,24 @@ button{font:inherit;color:inherit}
 </sc-if>
 </div>
 <p class="meta">Fotos: Wikimedia Commons, com autor e licença em cada ficha. Desenhos: guia “Há Peixe na Linha?”, não servem para identificação científica.</p>
+<div id="calendario" style="display: flex; flex-direction: column; gap: 14px; scroll-margin-top: 100px; padding-top: 8px; border-top: 1px solid #E6EDF2">
+<div style="display: flex; flex-direction: column; gap: 6px"><h3 style="font-size: 22px">Calendário por espécie: só os meses que as fontes indicam</h3><p class="meta">Mês atual realçado. Toca no nome para abrir a ficha.</p></div>
+<div style="overflow-x: auto"><div class="cal" role="table" aria-label="Calendário por espécie">
+<div class="cal-row cal-head" role="row"><span role="columnheader" class="cal-name">Espécie</span><sc-for list="{{calMonths}}" as="m" hint-placeholder-count="12"><span role="columnheader" class="{{m.cls}}" title="{{m.full}}">{{m.ab}}</span></sc-for></div>
+<sc-for list="{{cal}}" as="r" hint-placeholder-count="5"><div class="cal-row" role="row">
+<span role="rowheader" class="cal-name"><button class="link-chip" onClick="{{r.open}}" style="white-space: nowrap">{{r.nome}}</button></span>
+<sc-for list="{{r.cells}}" as="c" hint-placeholder-count="12"><span role="cell" class="cal-cell {{c.cls}}" aria-label="{{c.title}}"><span class="calp {{c.p}}"></span><sc-if value="{{c.d}}" hint-placeholder-val="{{ false }}"><span class="cald"></span></sc-if></span></sc-for>
+</div></sc-for>
+</div></div>
+<ul style="list-style: none; margin: 0; padding: 0; display: flex; gap: 18px; flex-wrap: wrap; font-size: 14px; color: #22394A">
+<li style="display: inline-flex; align-items: center; gap: 8px"><span class="calp on" style="display: inline-block; width: 22px; height: 12px"></span>Época indicada nas fontes</li>
+<li style="display: inline-flex; align-items: center; gap: 8px"><span class="cald" style="position: static; display: inline-block"></span>Desova</li>
+</ul>
+<ul style="margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 6px; font-size: 15px; line-height: 1.5; color: #22394A">
+<sc-for list="{{calNotes}}" as="n" hint-placeholder-count="5"><li><strong>{{n.nome}}:</strong> {{n.t}}</li></sc-for>
+</ul>
+<p class="meta">Fonte: fichas do guia “Há Peixe na Linha?”. Quando as fontes só dão estações (primavera, verão) e não meses, fica em texto, sem cor na tabela.</p>
+</div>
 </section>
 
 <!-- DISTINGUIR -->
@@ -372,65 +426,109 @@ button{font:inherit;color:inherit}
 <section id="pesqueiros" class="panel" aria-labelledby="pes-title" style="padding: clamp(24px, 4vw, 44px); display: flex; flex-direction: column; gap: 24px; scroll-margin-top: 100px">
 <div style="display: flex; flex-direction: column; gap: 10px">
 <span class="eyebrow">Pesqueiros</span>
-<h2 id="pes-title" class="h2">4 na Costa da Caparica, 3 no estuário do Tejo</h2>
-<p class="lede">Registos de utilizadores do pesca-pt.com, sem data: dizem que alguém pescou ali, não que o peixe lá esteja hoje. Confirma acessos e sinalização no local.</p>
+<h2 id="pes-title" class="h2">{{spotCount}} pesqueiros, da Costa da Caparica à Ericeira</h2>
+<p class="lede">Os 7 pesqueiros da Caparica e de Lisboa vêm do guia. Os outros 20 são registos de utilizadores do pesca-pt.com, sem data: dizem que alguém pescou ali, não que o peixe lá esteja hoje. Confirma acessos e sinalização no local.</p>
 </div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 24px; align-items: start">
-<div style="display: flex; flex-direction: column; gap: 16px">
+<div role="group" aria-label="Zona" class="chips">
+<sc-for list="{{spotFilters}}" as="c" hint-placeholder-count="6"><button class="chip {{c.cls}}" aria-pressed="{{c.pressed}}" onClick="{{c.pick}}">{{c.label}}</button></sc-for>
+</div>
+<div class="pes-grid">
+<div class="pes-list" style="display: flex; flex-direction: column; gap: 4px">
 <sc-for list="{{spotGroups}}" as="g" hint-placeholder-count="2">
-<div style="display: flex; flex-direction: column; gap: 4px">
-<h3 style="font-size: 14px; letter-spacing: .08em; text-transform: uppercase; color: #4A5D6B; padding: 0 14px 6px">{{g.titulo}}</h3>
+<div style="display: flex; flex-direction: column; gap: 2px; padding-bottom: 10px">
+<h3 style="font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: #4A5D6B; padding: 6px 14px">{{g.titulo}}</h3>
 <sc-for list="{{g.spots}}" as="s" hint-placeholder-count="3">
 <button class="spot-btn {{s.cls}}" aria-pressed="{{s.pressed}}" onClick="{{s.pick}}">
-<span style="flex: none; width: 30px; height: 30px; border-radius: 50%; background: #0F3B57; color: #fff; display: grid; place-items: center; font-weight: 600; font-size: 13px">{{s.n}}</span>
+<span style="flex: none; width: 30px; height: 30px; border-radius: 50%; background: {{s.dot}}; color: #fff; display: grid; place-items: center; font-weight: 600; font-size: 13px">{{s.n}}</span>
 <span style="display: flex; flex-direction: column; text-align: left"><span style="font-weight: 600; font-size: 15px">{{s.nome}}</span><span class="meta">{{s.peixeTxt}}</span></span>
 </button>
 </sc-for>
 </div>
 </sc-for>
 </div>
-<div style="position: relative; aspect-ratio: 2 / 3; max-height: 620px; border-radius: 20px; background: #0F3B57; overflow: hidden" role="img" aria-label="Carta de posições dos pesqueiros, sem linha de costa">
-<div style="position: absolute; top: 0; bottom: 0; left: 20.8%; border-left: 1px solid rgba(201,221,234,.3)"></div>
-<div style="position: absolute; top: 0; bottom: 0; left: 55.6%; border-left: 1px solid rgba(201,221,234,.3)"></div>
-<div style="position: absolute; top: 0; bottom: 0; left: 90.3%; border-left: 1px solid rgba(201,221,234,.3)"></div>
-<div style="position: absolute; left: 0; right: 0; top: 21.4%; border-top: 1px solid rgba(201,221,234,.3)"></div>
-<div style="position: absolute; left: 0; right: 0; top: 51.2%; border-top: 1px solid rgba(201,221,234,.3)"></div>
-<div style="position: absolute; left: 0; right: 0; top: 81%; border-top: 1px solid rgba(201,221,234,.3)"></div>
-<span style="position: absolute; left: 10px; top: calc(21.4% + 6px); font-size: 12px; color: #C9DDEA">38°45′ N</span>
-<span style="position: absolute; left: 10px; top: calc(51.2% + 6px); font-size: 12px; color: #C9DDEA">38°40′ N</span>
-<span style="position: absolute; left: 10px; top: calc(81% + 6px); font-size: 12px; color: #C9DDEA">38°35′ N</span>
-<span style="position: absolute; left: calc(20.8% + 6px); bottom: 10px; font-size: 12px; color: #C9DDEA">9°15′ O</span>
-<span style="position: absolute; left: calc(55.6% + 6px); bottom: 10px; font-size: 12px; color: #C9DDEA">9°10′ O</span>
+<div class="pes-map" style="display: flex; flex-direction: column; gap: 8px">
+<sc-if value="{{hasLeaflet}}" hint-placeholder-val="{{ false }}">
+<div id="mapa" data-dc-keep="1" role="region" aria-label="Mapa dos pesqueiros" style="height: clamp(360px, 52vh, 520px); border-radius: 20px; overflow: hidden; border: 1px solid #DCE6ED; background: #DCEAF3"></div>
+<p class="meta">Mapa © colaboradores do OpenStreetMap. Contorno a vermelho: Área Marinha Protegida das Avencas (coordenadas da RCM n.º 64/2016).</p>
+</sc-if>
+<sc-if value="{{noLeaflet}}" hint-placeholder-val="{{ true }}">
+<div style="position: relative; aspect-ratio: 3 / 4; max-height: 600px; border-radius: 20px; background: #0F3B57; overflow: hidden" role="img" aria-label="Carta de posições dos pesqueiros, sem linha de costa">
 <span style="position: absolute; right: 16px; top: 14px; color: #fff; font-weight: 600; font-size: 13px; display: flex; flex-direction: column; align-items: center; gap: 4px">N<span style="width: 2px; height: 18px; background: #fff"></span></span>
-<div style="position: absolute; right: 16px; bottom: 34px; display: flex; flex-direction: column; align-items: flex-end; gap: 4px; color: #fff; font-size: 12px">5 km<span style="width: 24%; min-width: 60px; height: 2px; background: #fff"></span></div>
-<sc-for list="{{mapSpots}}" as="m" hint-placeholder-count="6"><button class="mpin {{m.cls}}" style="left: {{m.x}}%; top: {{m.y}}%" onClick="{{m.pick}}" aria-label="{{m.nome}}"><span>{{m.n}}</span></button></sc-for>
+<sc-for list="{{mapSpots}}" as="m" hint-placeholder-count="12"><button class="mpin {{m.cls}}" style="left: {{m.x}}%; top: {{m.y}}%" onClick="{{m.pick}}" aria-label="{{m.nome}}"><span>{{m.n}}</span></button></sc-for>
 </div>
-<article style="border: 1px solid #C9D7E1; border-radius: 20px; padding: 26px; display: flex; flex-direction: column; gap: 16px">
-<div style="display: flex; flex-direction: column; gap: 6px"><span class="eyebrow" style="color: #9A3D20">{{spot.zona}}</span><h3 style="font-size: 24px">{{spot.nome}}</h3><span class="meta" style="font-variant-numeric: tabular-nums">{{spot.coords}}</span></div>
+<p class="meta">Só posições, sem linha de costa: não serve para navegar. No site publicado aparece o mapa completo.</p>
+</sc-if>
+</div>
+<article class="pes-det" aria-live="polite" style="border: 1px solid #C9D7E1; border-radius: 20px; padding: 24px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; flex-direction: column; gap: 6px"><span class="eyebrow" style="color: #9A3D20">{{spot.zona}}</span><h3 style="font-size: 23px">{{spot.nome}}</h3><span class="meta" style="font-variant-numeric: tabular-nums">{{spot.coords}}</span></div>
+<sc-if value="{{spot.isAmp}}" hint-placeholder-val="{{ false }}"><div style="padding: 14px 16px; border-radius: 12px; background: #F6E7E1; font-size: 14px; line-height: 1.5"><strong style="color: #8E3A21">Área Marinha Protegida das Avencas.</strong> Só pesca à cana ou submarina, com o cartão “Pescador Sustentável”; 10 m entre pescadores; uma linha com um anzol; apanha proibida (RCM n.º 64/2016, art. 85.º). Confirma as regras em vigor com a Capitania do Porto de Cascais (capitania.cascais@amn.pt, 214 830 136) antes de pescar.</div></sc-if>
 <div style="display: flex; flex-direction: column; gap: 8px"><span style="font-size: 14px; font-weight: 600">Peixe registado</span>
 <div style="display: flex; gap: 8px; flex-wrap: wrap"><sc-for list="{{spot.peixe}}" as="p" hint-placeholder-count="3"><sc-if value="{{p.link}}" hint-placeholder-val="{{ true }}"><button class="link-chip" onClick="{{p.open}}"><img src="{{p.thumb}}" alt="" style="width: 26px; height: 26px; border-radius: 50%; object-fit: cover">{{p.nome}}</button></sc-if><sc-if value="{{p.plain}}" hint-placeholder-val="{{ false }}"><span class="link-chip" style="cursor: default">{{p.nome}}</span></sc-if></sc-for></div></div>
-<div style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 14px; font-weight: 600">Isco</span><span>{{spot.isco}}</span></div>
-<p style="font-style: italic; color: #22394A">{{spot.nota}}</p>
+<dl style="margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px 16px">
+<div><dt class="meta">Isco</dt><dd style="margin: 0">{{spot.isco}}</dd></div>
+<sc-if value="{{spot.hasTec}}" hint-placeholder-val="{{ true }}"><div><dt class="meta">Técnica</dt><dd style="margin: 0">{{spot.tecnica}}</dd></div></sc-if>
+</dl>
+<sc-if value="{{spot.hasNota}}" hint-placeholder-val="{{ true }}"><p style="font-style: italic; color: #22394A">{{spot.nota}}</p></sc-if>
 <div style="padding: 14px 16px; border-radius: 12px; background: #EEF3F7; font-size: 14px; line-height: 1.5">{{spot.regra}}</div>
+<p class="meta">Fonte: {{spot.fonte}}</p>
 </article>
 </div>
-<p class="meta">Carta só com posições, a partir das coordenadas do guia; sem linha de costa, não serve para navegar. Regras do estuário: Portaria n.º 330/2026/1.</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 14px">
+<div style="padding: 20px; border-radius: 16px; background: #F6F9FB; display: flex; flex-direction: column; gap: 6px"><h3 style="font-size: 16px">Parque Natural Sintra-Cascais</h3><p style="font-size: 15px; line-height: 1.55; color: #22394A">Pescadores inquiridos pela DGRM disseram ter apanhado na zona, nos 3 meses anteriores: sargo (67 %), robalo (15 %) e cefalópodes (14 %).</p><span class="meta">DGRM, Relatório 4 (PN Sintra-Cascais), p. 37; inquéritos de novembro de 2021 a setembro de 2022.</span></div>
+<div style="padding: 20px; border-radius: 16px; background: #F6F9FB; display: flex; flex-direction: column; gap: 6px"><h3 style="font-size: 16px">Mar aberto ou estuário?</h3><p style="font-size: 15px; line-height: 1.55; color: #22394A">Para dentro da linha Torre do Bugio – Forte de São Julião da Barra aplicam-se as regras do estuário do Tejo (máximo 2 canas). De São Julião para oeste, até à Ericeira, é mar aberto: até 3 canas e 9 anzóis.</p></div>
+<div style="padding: 20px; border-radius: 16px; background: #F6F9FB; display: flex; flex-direction: column; gap: 6px"><h3 style="font-size: 16px">Portos e molhes</h3><p style="font-size: 15px; line-height: 1.55; color: #22394A">Proibido pescar a menos de 100 m de portos de abrigo, docas, estaleiros e aquiculturas. Nos molhes, a Capitania pode condicionar a pesca por edital.</p><span class="meta">FAQ Pesca Lúdica 2026, DGRM; editais da Capitania.</span></div>
+</div>
 </section>
 
 <!-- MARÉS -->
 <section id="mares" class="panel" aria-labelledby="mar-title" style="padding: clamp(24px, 4vw, 44px); display: flex; flex-direction: column; gap: 24px; scroll-margin-top: 100px">
 <div style="display: flex; flex-direction: column; gap: 10px">
-<span class="eyebrow">Marés e janelas</span>
-<h2 id="mar-title" class="h2">Toca num dia para ver as horas e a forma da maré</h2>
-<p class="lede">Lança das 2 h antes às 2 h depois da preia-mar. TOP: a janela apanha o nascer ou o pôr do sol e o coeficiente é 70 ou mais.</p>
+<span class="eyebrow">Marés, condições e janelas</span>
+<h2 id="mar-title" class="h2">Marés e melhores dias para qualquer data</h2>
+<p class="lede">Calculadas no momento a partir das constantes harmónicas do marégrafo de Cascais. Lança das 2 h antes às 2 h depois da preia-mar. TOP: a janela apanha o nascer ou o pôr do sol e o coeficiente é 70 ou mais.</p>
 </div>
+
+<div style="border: 1px solid #DCE6ED; border-radius: 20px; padding: 20px; display: flex; flex-direction: column; gap: 14px; background: #F6F9FB">
+<div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; flex-wrap: wrap">
+<div style="display: flex; flex-direction: column; gap: 4px"><h3 style="font-size: 20px">Condições agora</h3><span class="meta">{{cond.updated}}</span></div>
+<div role="group" aria-label="Local das condições" class="chips"><sc-for list="{{condSpots}}" as="c" hint-placeholder-count="4"><button class="chip {{c.cls}}" aria-pressed="{{c.pressed}}" onClick="{{c.pick}}">{{c.label}}</button></sc-for></div>
+</div>
+<sc-if value="{{cond.ok}}" hint-placeholder-val="{{ false }}">
+<dl style="margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px">
+<sc-for list="{{cond.items}}" as="i" hint-placeholder-count="6"><div style="background: #fff; border: 1px solid #DCE6ED; border-radius: 14px; padding: 14px 16px"><dt class="meta">{{i.k}}</dt><dd style="margin: 4px 0 0; font-weight: 600; font-size: 20px; font-variant-numeric: tabular-nums">{{i.v}}</dd><dd class="meta" style="margin: 0">{{i.s}}</dd></div></sc-for>
+</dl>
+<ul style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 10px">
+<sc-for list="{{cond.days}}" as="d" hint-placeholder-count="4"><li style="background: #fff; border: 1px solid #DCE6ED; border-radius: 14px; padding: 12px 16px; display: flex; flex-direction: column; gap: 4px; font-size: 14px">
+<span style="font-weight: 600; font-size: 15px">{{d.dia}}</span>
+<span>Ondas até <strong>{{d.onda}}</strong></span>
+<span>Vento até <strong>{{d.vento}}</strong></span>
+<span>Maré: <strong style="color: {{d.cor}}">{{d.nota}}</strong> · coef. {{d.coef}}</span>
+</li></sc-for></ul>
+</sc-if>
+<sc-if value="{{cond.loading}}" hint-placeholder-val="{{ true }}"><p class="meta">A carregar a previsão…</p></sc-if>
+<sc-if value="{{cond.error}}" hint-placeholder-val="{{ false }}"><div style="display: flex; gap: 12px; align-items: center; flex-wrap: wrap"><p style="font-size: 15px">Não foi possível obter a ondulação e o vento agora.</p><button class="btn btn-ghost" style="min-height: 44px; font-size: 14px" onClick="{{retryCond}}">Tentar outra vez</button></div></sc-if>
+<p class="meta">Ondulação e vento: Open-Meteo (modelos Météo-France e outros, CC BY 4.0), previsão até 4 dias, atualizada sempre que abres a página. Avisos oficiais: <a href="https://www.ipma.pt" target="_blank" rel="noopener">IPMA</a>. Com mar bravo, não vás, sobretudo para pontões e rochas.</p>
+</div>
+
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap">
+<div role="group" aria-label="Zona da maré" class="seg"><sc-for list="{{tideZones}}" as="z" hint-placeholder-count="2"><button class="{{z.cls}}" aria-pressed="{{z.pressed}}" onClick="{{z.pick}}">{{z.label}}</button></sc-for></div>
+<div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap">
+<button class="icon-btn" aria-label="Mês anterior" onClick="{{prevMonth}}"><span class="tt" aria-hidden="true">Mês anterior</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg></button>
+<span style="font-weight: 600; min-width: 150px; text-align: center">{{monthLabel}}</span>
+<button class="icon-btn" aria-label="Mês seguinte" onClick="{{nextMonth}}"><span class="tt" aria-hidden="true">Mês seguinte</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></button>
+<label for="data-mare" class="meta" style="margin-left: 8px">Ir para</label>
+<input id="data-mare" type="date" value="{{selDate}}" onChange="{{onDate}}" style="min-height: 44px; padding: 0 10px; border-radius: 10px; border: 1.5px solid #C9D7E1; font: inherit; font-size: 15px; background: #fff; color: #0B2233">
+<button class="btn btn-ghost" style="min-height: 44px; padding: 0 16px; font-size: 14px" onClick="{{goToday}}">Hoje</button>
+</div>
+</div>
+
 <div style="border: 1px solid #DCE6ED; border-radius: 20px; padding: 20px; display: flex; flex-direction: column; gap: 12px">
 <div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; font-size: 13px; color: #4A5D6B">
-<span style="font-weight: 600; color: #0B2233">Coeficiente de maré, 9 a 31 de dezembro</span>
+<span style="font-weight: 600; color: #0B2233">Coeficiente de maré · {{monthLabel}} · {{topCount}} dias TOP</span>
 <span style="display: flex; gap: 16px; flex-wrap: wrap"><span style="display: inline-flex; align-items: center; gap: 6px"><span style="width: 12px; height: 12px; border-radius: 3px; background: #C2703F"></span>70 ou mais</span><span style="display: inline-flex; align-items: center; gap: 6px"><span style="width: 12px; height: 12px; border-radius: 3px; background: #0F3B57"></span>abaixo de 70</span><span style="display: inline-flex; align-items: center; gap: 6px"><span style="font-size: 12px; font-weight: 600; color: #9A3D20">TOP</span>dia TOP</span></span>
 </div>
-<div style="overflow-x: auto"><div style="display: flex; gap: 3px; height: 230px; min-width: 1080px">
-<sc-for list="{{days}}" as="d" hint-placeholder-count="23">
+<div style="overflow-x: auto"><div class="bars">
+<sc-for list="{{days}}" as="d" hint-placeholder-count="30">
 <button class="day {{d.cls}}" aria-pressed="{{d.pressed}}" aria-label="{{d.aria}}" onClick="{{d.pick}}">
 <span style="font-size: 12px; font-weight: 600; color: #9A3D20; height: 16px">{{d.topTxt}}</span>
 <span style="font-size: 12px; color: #4A5D6B; font-variant-numeric: tabular-nums">{{d.coef}}</span>
@@ -440,13 +538,14 @@ button{font:inherit;color:inherit}
 </button>
 </sc-for>
 </div></div>
-<p class="meta">Lua nova dia 9, quarto crescente 17, lua cheia 24, quarto minguante 30. Coeficiente alto = mais amplitude e correntes mais fortes: leva chumbada que agarre.</p>
+<p class="meta">Círculos: lua nova (escuro), quartos (meio) e lua cheia (branco). Coeficiente alto = mais amplitude e correntes mais fortes: leva chumbada que agarre.</p>
 </div>
+
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(400px, 100%), 1fr)); gap: 16px">
 <article style="border: 1px solid #DCE6ED; border-radius: 20px; padding: 24px; display: flex; flex-direction: column; gap: 16px">
-<div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 12px"><div style="display: flex; flex-direction: column; gap: 4px"><span class="eyebrow">{{selDayTag}}</span><h3 style="font-size: 26px">{{sel.dia}} de dezembro</h3></div><span style="padding: 8px 14px; border-radius: 999px; font-weight: 600; font-size: 14px; background: {{sel.notaBg}}; color: {{sel.notaFg}}">{{sel.nota}}</span></div>
+<div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 12px"><div style="display: flex; flex-direction: column; gap: 4px"><span class="eyebrow">{{selDayTag}} · {{zoneLabel}}</span><h3 style="font-size: 26px">{{sel.dia}}</h3></div><span style="padding: 8px 14px; border-radius: 999px; font-weight: 600; font-size: 14px; background: {{sel.notaBg}}; color: {{sel.notaFg}}">{{sel.nota}}</span></div>
 <dl style="margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px 20px">
-<div><dt class="meta">Coeficiente</dt><dd style="margin: 0; font-weight: 600; font-size: 20px">{{sel.coef}}</dd></div>
+<div><dt class="meta">Coeficiente (estimado)</dt><dd style="margin: 0; font-weight: 600; font-size: 20px">{{sel.coef}}</dd></div>
 <div><dt class="meta">Nasce / põe o sol</dt><dd style="margin: 0; font-weight: 600">{{sel.sol}}</dd></div>
 <div><dt class="meta">Preia-mar</dt><dd style="margin: 0; font-weight: 600">{{sel.pmTxt}}</dd></div>
 <div><dt class="meta">Baixa-mar</dt><dd style="margin: 0; font-weight: 600">{{sel.bmTxt}}</dd></div>
@@ -454,11 +553,11 @@ button{font:inherit;color:inherit}
 <div><dt class="meta">Janela 2</dt><dd style="margin: 0; font-weight: 600">{{sel.j2}}</dd></div>
 <div style="grid-column: 1 / -1"><dt class="meta">Apanha o nascer ou o pôr do sol?</dt><dd style="margin: 0; font-weight: 600">{{sel.luz}}</dd></div>
 </dl>
-<p class="meta">Alturas em metros, hora de Portugal continental. Janela 1 às 22 h ou 23 h começa na véspera; janela depois da meia-noite acaba no dia seguinte.</p>
+<p class="meta">Hora de Portugal continental, alturas em metros (aproximadas). {{zoneNote}}</p>
 </article>
 <article style="border: 1px solid #DCE6ED; border-radius: 20px; padding: 24px; display: flex; flex-direction: column; gap: 12px">
-<div style="display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap"><h3 style="font-size: 18px">Forma da maré · {{sel.dia}}</h3><span class="meta" style="display: inline-flex; gap: 6px; align-items: center"><span style="width: 14px; height: 10px; background: #F3DCCF"></span>janela de lançamento</span></div>
-<svg viewBox="0 0 640 200" role="img" aria-label="Curva da maré do dia {{sel.dia}}" style="width: 100%; height: auto">
+<div style="display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap"><h3 style="font-size: 18px">Forma da maré · {{sel.diaCurto}}</h3><span class="meta" style="display: inline-flex; gap: 6px; align-items: center"><span style="width: 14px; height: 10px; background: #F3DCCF"></span>janela de lançamento</span></div>
+<svg viewBox="0 0 640 200" role="img" aria-label="Curva da maré do dia {{sel.diaCurto}}" style="width: 100%; height: auto">
 <g font-size="12" fill="#4A5D6B" font-family="Inter, sans-serif"><text x="0" y="24">4 m</text><text x="0" y="58">3 m</text><text x="0" y="92">2 m</text><text x="0" y="126">1 m</text><text x="0" y="160">0 m</text></g>
 <g stroke="#E6EDF2"><line x1="36" x2="640" y1="20" y2="20"></line><line x1="36" x2="640" y1="54" y2="54"></line><line x1="36" x2="640" y1="88" y2="88"></line><line x1="36" x2="640" y1="122" y2="122"></line><line x1="36" x2="640" y1="156" y2="156"></line></g>
 <sc-for list="{{curve.wins}}" as="w" hint-placeholder-count="2"><rect x="{{w.x}}" width="{{w.w}}" y="14" height="142" fill="#F3DCCF"></rect></sc-for>
@@ -466,13 +565,22 @@ button{font:inherit;color:inherit}
 <path d="{{curve.line}}" fill="none" stroke="#0F3B57" stroke-width="2.5" stroke-linejoin="round"></path>
 <line x1="{{curve.sr}}" x2="{{curve.sr}}" y1="14" y2="156" stroke="#9A3D20" stroke-dasharray="3 3"></line>
 <line x1="{{curve.ss}}" x2="{{curve.ss}}" y1="14" y2="156" stroke="#9A3D20" stroke-dasharray="3 3"></line>
-<text x="{{curve.srT}}" y="172" font-size="12" fill="#9A3D20" font-family="Inter, sans-serif">nascer</text>
-<text x="{{curve.ssT}}" y="172" font-size="12" fill="#9A3D20" font-family="Inter, sans-serif">pôr</text>
+<text x="{{curve.srT}}" y="172" font-size="12" fill="#8E3A21" font-family="Inter, sans-serif">nascer</text>
+<text x="{{curve.ssT}}" y="172" font-size="12" fill="#8E3A21" font-family="Inter, sans-serif">pôr</text>
 <g font-size="12" fill="#4A5D6B" font-family="Inter, sans-serif"><text x="36" y="194">00h</text><text x="181" y="194">06h</text><text x="326" y="194">12h</text><text x="471" y="194">18h</text><text x="606" y="194">24h</text></g>
 </svg>
-<p class="meta">Curva interpolada entre as preia-mares e baixa-mares da tábua (tablademareas.com): mostra a forma, não a altura exata a cada hora. Previsões para pesca, não para navegação.</p>
+<p class="meta">Curva calculada a partir das constantes harmónicas: mostra a forma, não substitui uma tabela oficial. Não serve para navegação.</p>
 </article>
 </div>
+<div style="display: flex; flex-direction: column; gap: 10px"><h3 style="font-size: 18px">Próximos dias TOP · {{zoneLabel}}</h3>
+<sc-if value="{{hasUpcoming}}" hint-placeholder-val="{{ true }}"><div class="chips"><sc-for list="{{upcoming}}" as="u" hint-placeholder-count="5"><button class="chip" onClick="{{u.pick}}" aria-label="Ver {{u.dia}}, coeficiente {{u.coef}}, {{u.sol}}">{{u.dia}} · {{u.sol}}</button></sc-for></div></sc-if>
+<sc-if value="{{noUpcoming}}" hint-placeholder-val="{{ false }}"><p class="meta">Nenhum dia TOP nas próximas 6 semanas nesta zona.</p></sc-if>
+</div>
+<details style="border: 1px solid #DCE6ED; border-radius: 16px; padding: 14px 18px; background: #F6F9FB"><summary style="cursor: pointer; font-weight: 600; min-height: 32px">Como são calculadas as marés</summary>
+<div style="display: flex; flex-direction: column; gap: 8px; padding-top: 10px; font-size: 15px; line-height: 1.6; color: #22394A">
+<p>Usamos as constantes harmónicas de 21 componentes da maré do marégrafo de Cascais (TICON, Piccioni et al., 2018, CC BY 4.0, a partir de dados GESLA de 1959 a 2005), com correções nodais. Para a zona de Lisboa e do estuário aplicamos as diferenças medidas contra a tabela de dezembro de 2026 do guia (tablademareas.com): a preia-mar chega cerca de 22 min e a baixa-mar 13 min depois de Cascais.</p>
+<p>Validação com essa tabela (9 a 31 de dezembro de 2026): horas com diferença máxima de 9 min, alturas até 0,1 m, e a classificação TOP, Boa, Razoável ou Normal igual nos 23 dias. O coeficiente é uma estimativa calibrada com a mesma tabela (diferença máxima de 2 pontos). Pressão, vento e ondulação mudam as horas e alturas reais.</p>
+</div></details>
 </section>
 
 <!-- ISCOS -->
@@ -511,8 +619,8 @@ button{font:inherit;color:inherit}
 </tbody></table>
 </div>
 <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
-<figure style="margin: 0; display: flex; flex-direction: column; gap: 10px"><div class="diagram" style="height: 280px"><img src="assets/mont_vertical.png" alt="Esquema da montagem vertical, com estralhos a várias alturas e chumbada em baixo" style="display: block; max-height: 240px; max-width: 100%; width: auto; height: auto"></div><figcaption><strong>Vertical.</strong> <span class="meta">Estralhos a várias alturas: cobre várias profundidades e ajuda a fugir aos caranguejos.</span></figcaption></figure>
-<figure style="margin: 0; display: flex; flex-direction: column; gap: 10px"><div class="diagram" style="height: 280px"><img src="assets/mont_rabeira.png" alt="Esquema da montagem rabeira, com um estralho comprido" style="display: block; max-height: 240px; max-width: 100%; width: auto; height: auto"></div><figcaption><strong>Rabeira.</strong> <span class="meta">Um estralho comprido: boa com corrente lateral. Evita com vento forte.</span></figcaption></figure>
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 10px"><div class="diagram" style="height: 280px"><img src="assets/mont_vertical_hd.webp" alt="Esquema da montagem vertical, com estralhos a várias alturas e chumbada em baixo" style="display: block; max-height: 240px; max-width: 100%; width: auto; height: auto"></div><figcaption><strong>Vertical.</strong> <span class="meta">Estralhos a várias alturas: cobre várias profundidades e ajuda a fugir aos caranguejos.</span></figcaption></figure>
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 10px"><div class="diagram" style="height: 280px"><img src="assets/mont_rabeira_hd.webp" alt="Esquema da montagem rabeira, com um estralho comprido" style="display: block; max-height: 240px; max-width: 100%; width: auto; height: auto"></div><figcaption><strong>Rabeira.</strong> <span class="meta">Um estralho comprido: boa com corrente lateral. Evita com vento forte.</span></figcaption></figure>
 </div>
 </div>
 <div style="display: flex; flex-direction: column; gap: 14px">
@@ -533,18 +641,32 @@ button{font:inherit;color:inherit}
 </div>
 <p class="meta">Esquemas do guia, não à escala. Associações a peixes: orientações gerais (pesca-pt.com/anzois). Cada bico conta para o limite legal: confirma antes de usar triplos.</p>
 </div>
-<div style="display: flex; flex-direction: column; gap: 14px">
-<h3 style="font-size: 20px">6 nós para a caixa</h3>
-<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(340px, 100%), 1fr)); gap: 16px">
+<div style="display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; justify-content: space-between; gap: 12px 24px; flex-wrap: wrap; align-items: flex-end">
+<div style="display: flex; flex-direction: column; gap: 6px"><h3 style="font-size: 20px">6 nós, passo a passo</h3><p class="meta">Segue com uma linha na mão. Toca num desenho para o ampliar.</p></div>
+<ul style="list-style: none; margin: 0; padding: 0; display: flex; gap: 16px; flex-wrap: wrap; font-size: 14px; color: #22394A">
+<li style="display: inline-flex; align-items: center; gap: 8px"><span style="width: 28px; height: 8px; border-radius: 4px; background: #B9653A; box-shadow: inset 0 0 0 1.5px #5C2A18"></span>Linha principal</li>
+<li style="display: inline-flex; align-items: center; gap: 8px"><span style="width: 28px; height: 8px; border-radius: 4px; background: #3E86A8; box-shadow: inset 0 0 0 1.5px #163E52"></span>Ponta com que fazes o nó</li>
+<li style="display: inline-flex; align-items: center; gap: 8px"><svg width="28" height="10" viewBox="0 0 28 10" aria-hidden="true"><path d="M1 5h20" stroke="#C0392B" stroke-width="2" stroke-dasharray="4 3"></path><path d="M20 1l7 4-7 4z" fill="#C0392B"></path></svg>Próximo movimento</li>
+</ul>
+</div>
 <sc-for list="{{knots}}" as="k" hint-placeholder-count="6">
-<article style="border: 1px solid #DCE6ED; border-radius: 20px; padding: 20px; display: flex; flex-direction: column; gap: 14px">
-<div><h4 style="font-size: 18px">{{k.nome}}</h4><p class="meta">{{k.uso}}</p></div>
-<div class="diagram" style="background: #fff; min-height: 150px"><img src="{{k.img}}" alt="Esquema do {{k.nome}}" style="width: 100%; max-width: 360px; height: auto"></div>
-<ol style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px"><sc-for list="{{k.steps}}" as="s" hint-placeholder-count="4"><li style="display: flex; gap: 10px; font-size: 15px; line-height: 1.45"><span class="num" style="background: #0F3B57">{{s.n}}</span><span>{{s.t}}</span></li></sc-for></ol>
+<article style="border: 1px solid #DCE6ED; border-radius: 20px; padding: 20px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; align-items: flex-start">
+<div style="display: flex; flex-direction: column; gap: 4px; max-width: 620px"><h4 style="font-size: 18px">{{k.nome}}</h4><p class="meta">{{k.uso}}</p></div>
+<sc-if value="{{k.hasFotos}}" hint-placeholder-val="{{ true }}"><a class="btn btn-ghost" href="{{k.fotos}}" target="_blank" rel="noopener" style="min-height: 44px; padding: 0 16px; font-size: 14px">Fotografias reais do nó (Wikimedia Commons)</a></sc-if>
+</div>
+<ol class="knot-steps">
+<sc-for list="{{k.steps}}" as="s" hint-placeholder-count="4">
+<li style="display: flex; flex-direction: column; gap: 10px">
+<button class="knot-step" onClick="{{s.zoom}}" aria-label="Ampliar o passo {{s.n}} do {{k.nome}}"><img src="{{s.img}}" alt="" loading="lazy"></button>
+<p style="display: flex; gap: 10px; font-size: 15px; line-height: 1.45; margin: 0"><span class="num" style="background: #0F3B57; flex: none">{{s.n}}</span><span>{{s.t}}</span></p>
+</li>
+</sc-for>
+</ol>
 </article>
 </sc-for>
-</div>
-<p class="meta">Passos conforme scoutlife.org, westmarine.com, bassresource.com e onthewater.com. Esquemas simplificados de uma fase do nó: segue os passos escritos e testa o nó a puxar antes de lançar.</p>
+<p class="meta">Desenhos simplificados para acompanhar os passos com a linha na mão, não à escala. Passos conforme scoutlife.org, westmarine.com, bassresource.com e onthewater.com. Molha o nó antes de apertar e testa-o a puxar antes de lançar.</p>
 </div>
 </section>
 
@@ -557,14 +679,15 @@ button{font:inherit;color:inherit}
 <div class="law" style="background: #F6F9FB"><h3>Quanto podes levar</h3><p><strong>10 kg por dia</strong> de peixes e cefalópodes, sem contar o maior exemplar. Peixe abaixo da medida volta logo à água. Vender o peixe: não.</p></div>
 <div class="law" style="background: #F6F9FB"><h3>Distâncias</h3><p><strong>5 m</strong> de outro pescador (salvo se ele concordar). <strong>100 m</strong> de docas, portos de abrigo, estaleiros, aquiculturas e esgotos assinalados. <strong>No Tejo:</strong> 300 m de cais acostáveis e terminais; 100 m de pontões de atracação, rampas, fortes, faróis e unidades militares. Proibido nas docas, barras e canais balizados.</p></div>
 <div class="law" style="background: #F6E7E1; border-color: #EBCFC3"><h3 style="color: #8E3A21">Proibido apanhar (entre outros)</h3><p>Enguia, lampreia, sável, savelha, salmão, meros, lavagante, lagostas, raia-curva, peixe-lua e várias espécies de tubarão. Na dúvida, devolve.</p></div>
+<div class="law" style="background: #F6E7E1; border-color: #EBCFC3"><h3 style="color: #8E3A21">Avencas (Parede): área protegida</h3><p>Só pesca à cana ou submarina, e só com o <strong>cartão “Pescador Sustentável”</strong>, que exige formação e é emitido pela DGRM. Apeado: <strong>10 m</strong> entre pescadores e <strong>uma linha com um anzol</strong>. Apanha e concursos proibidos (RCM n.º 64/2016, art. 85.º). Antes de ir, confirma as regras em vigor com a Capitania do Porto de Cascais (capitania.cascais@amn.pt, 214 830 136).</p></div>
 <div class="law" style="background: #F6F9FB"><h3>Outras regras</h3><p>Luzes para atrair peixe: não (só com toneira ou em boias). Drones para levar o isco: não. Minhoca apanhada por ti: até 0,5 L por dia.</p></div>
 </div>
-<p class="meta">Resumo informativo, não substitui a lei nem os editais da Capitania do Porto de Lisboa. Fontes: FAQ Pesca Lúdica 2026 da DGRM e Portaria n.º 330/2026/1 (Tejo). Medidas mínimas: tabela de espécies da DGRM (comprimento total, da ponta do focinho à ponta da cauda).</p>
+<p class="meta">Resumo informativo, não substitui a lei nem os editais da Capitania do Porto de Lisboa. Fontes: FAQ Pesca Lúdica 2026 da DGRM, Portaria n.º 330/2026/1 (Tejo) e RCM n.º 64/2016 (Avencas). Medidas mínimas: tabela de espécies da DGRM (comprimento total, da ponta do focinho à ponta da cauda).</p>
 </section>
 
 <!-- CTA -->
 <section class="on-dark" aria-labelledby="cta-title" style="border-radius: 28px; background: #0F3B57; color: #fff; padding: clamp(28px, 5vw, 56px); display: flex; flex-wrap: wrap; gap: 20px; align-items: center; justify-content: space-between">
-<div style="display: flex; flex-direction: column; gap: 10px; max-width: 640px"><h2 id="cta-title" class="h2">Vê a janela de hoje antes de sair</h2><p style="color: #C9DDEA">{{todayLabel}}: {{today.dia}} dez, coeficiente {{today.coef}}, {{today.nota}}. Próximo dia TOP: {{nextTop.dia}} dez ({{nextTop.sol}}).</p></div>
+<div style="display: flex; flex-direction: column; gap: 10px; max-width: 640px"><h2 id="cta-title" class="h2">Vê a janela de hoje antes de sair</h2><p style="color: #C9DDEA">Hoje, {{today.diaCurto}}: coeficiente {{today.coef}}, {{today.nota}}. Próximo dia TOP: {{nextTop.dia}} ({{nextTop.sol}}).</p></div>
 <a class="btn btn-light" href="#mares">Ver marés de hoje</a>
 </section>
 </main>
@@ -576,6 +699,19 @@ button{font:inherit;color:inherit}
 <p>Fotografias das espécies: Wikimedia Commons (autor e licença em cada ficha; imagens recortadas). Fotografias de ambiente: Pixabay. Desenhos e esquemas: guia “Há Peixe na Linha?”; perfil da praia redesenhado a partir do guia.</p>
 </div>
 </footer>
+
+<!-- ZOOM NÓS -->
+<sc-if value="{{kzOpen}}" hint-placeholder-val="{{ false }}">
+<div class="kz" role="dialog" aria-modal="true" aria-labelledby="kz-title" onKeyDown="{{kzKey}}" onClick="{{kzBackdrop}}">
+<div class="kz-panel">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px"><h2 id="kz-title" style="font-size: 20px">{{kz.nome}} · passo {{kz.n}} de 4</h2><button id="kz-close" class="icon-btn" aria-label="Fechar" onClick="{{kzClose}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></div>
+<img src="{{kz.img}}" alt="{{kz.t}}" style="width: 100%; height: auto; background: #fff; border-radius: 12px; border: 1px solid #E6EDF2">
+<p style="font-size: 18px; line-height: 1.5; margin: 0">{{kz.t}}</p>
+<div style="display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap"><span><sc-if value="{{kz.hasPrev}}" hint-placeholder-val="{{ true }}"><button class="btn btn-ghost" onClick="{{kzPrev}}">Passo anterior</button></sc-if></span><span><sc-if value="{{kz.hasNext}}" hint-placeholder-val="{{ true }}"><button class="btn btn-primary" onClick="{{kzNext}}">Passo seguinte</button></sc-if><sc-if value="{{kz.last}}" hint-placeholder-val="{{ false }}"><button class="btn btn-primary" onClick="{{kzClose}}">Concluído</button></sc-if></span></div>
+<p class="meta" style="margin: 0">Setas do teclado: mudar de passo. Esc: fechar.</p>
+</div>
+</div>
+</sc-if>
 
 <!-- DRAWER -->
 <sc-if value="{{drawerOpen}}" hint-placeholder-val="{{ false }}">
@@ -759,25 +895,98 @@ var HOOKS = [
   ['Octopus', 'anzol_octopus.png', 'Haste curta. Indicado para iscos em pasta.'],
   ['Fateixa (triplo)', 'anzol_fateixa.png', 'Três bicos. Iscos moles ou artificiais.']
 ];
+var KS = {
+  palomar: ['nos/palomar_1.svg', 'nos/palomar_2.svg', 'nos/palomar_3.svg', 'nos/palomar_4.svg'],
+  clinch: ['nos/clinch_1.svg', 'nos/clinch_2.svg', 'nos/clinch_3.svg', 'nos/clinch_4.svg'],
+  uni: ['nos/uni_1.svg', 'nos/uni_2.svg', 'nos/uni_3.svg', 'nos/uni_4.svg'],
+  snell: ['nos/snell_1.svg', 'nos/snell_2.svg', 'nos/snell_3.svg', 'nos/snell_4.svg'],
+  cirurgiao: ['nos/cirurgiao_1.svg', 'nos/cirurgiao_2.svg', 'nos/cirurgiao_3.svg', 'nos/cirurgiao_4.svg'],
+  sangue: ['nos/sangue_1.svg', 'nos/sangue_2.svg', 'nos/sangue_3.svg', 'nos/sangue_4.svg']
+};
+var KFOTOS = { palomar: 'https://commons.wikimedia.org/wiki/Category:Palomarknots', uni: 'https://commons.wikimedia.org/wiki/File:Uni_knot.jpg', sangue: 'https://commons.wikimedia.org/wiki/Category:Blood_knots' };
 var KNOTS = [
-  { nome: 'Nó Palomar', img: 'knot_palomar.png', uso: 'Linha ao anzol de argola ou ao destorcedor. Rápido.', steps: ['Dobra a ponta da linha, fazendo uma laçada, e passa-a pela argola.', 'Dá um nó simples, folgado, com a linha dobrada.', 'Passa o anzol por dentro da laçada.', 'Molha, puxa as duas pontas até apertar e corta o excesso.'] },
-  { nome: 'Nó Clinch melhorado', img: 'knot_clinch.png', uso: 'Linha ao anzol de argola.', steps: ['Passa a linha pela argola.', 'Enrola a ponta 5 a 7 vezes à volta da linha.', 'Mete a ponta na pequena laçada junto à argola e depois na laçada grande que se formou.', 'Molha, aperta devagar e corta o excesso.'] },
-  { nome: 'Nó Uni (Uniknot)', img: 'knot_uni.png', uso: 'Anzol ou destorcedor. Muito versátil.', steps: ['Passa a linha pela argola.', 'Volta com a ponta ao lado da linha, formando uma laçada.', 'Enrola a ponta 5 a 7 vezes à volta das duas linhas, por dentro da laçada (mais voltas com entrançado).', 'Molha, aperta as voltas, desliza o nó até à argola e corta.'] },
-  { nome: 'Empate de anzol (nó Snell)', img: 'knot_snell.png', uso: 'Para empatar anzóis, incluindo os de pata. Tração direita.', steps: ['Passa a linha duas vezes pela argola, formando uma laçada ao lado do anzol.', 'Enrola a laçada 5 a 10 vezes à volta da haste.', 'Segura as voltas com os dedos.', 'Molha, puxa até as voltas ficarem firmes e corta.'] },
-  { nome: 'Laçada de cirurgião', img: 'knot_cirurgiao.png', uso: 'Faz uma laçada na ponta da linha (para ligar estralhos).', steps: ['Dobra a ponta da linha sobre si mesma.', 'Dá um nó simples com a linha dobrada.', 'Passa a laçada outra vez pelo mesmo nó.', 'Molha, aperta e corta a ponta.'] },
-  { nome: 'Nó de sangue (Blood)', img: 'knot_sangue.png', uso: 'Une duas linhas.', steps: ['Põe as duas pontas lado a lado, em sentidos opostos.', 'Enrola cada ponta pelo menos 5 vezes à volta da outra linha.', 'Volta com as duas pontas ao meio e passa-as pela abertura, em sentidos opostos.', 'Molha, puxa as duas linhas e corta. Alternativa: Uni duplo (um nó Uni com cada linha à volta da outra).'] }
+  { k: 'palomar', nome: 'Nó Palomar', uso: 'Linha ao anzol de argola ou ao destorcedor. Rápido.', steps: ['Dobra a ponta da linha, fazendo uma laçada, e passa-a pela argola.', 'Dá um nó simples, folgado, com a linha dobrada.', 'Passa o anzol por dentro da laçada.', 'Molha, puxa as duas pontas até apertar e corta o excesso.'] },
+  { k: 'clinch', nome: 'Nó Clinch melhorado', uso: 'Linha ao anzol de argola.', steps: ['Passa a linha pela argola.', 'Enrola a ponta 5 a 7 vezes à volta da linha.', 'Mete a ponta na pequena laçada junto à argola e depois na laçada grande que se formou.', 'Molha, aperta devagar e corta o excesso.'] },
+  { k: 'uni', nome: 'Nó Uni (Uniknot)', uso: 'Anzol ou destorcedor. Muito versátil.', steps: ['Passa a linha pela argola.', 'Volta com a ponta ao lado da linha, formando uma laçada.', 'Enrola a ponta 5 a 7 vezes à volta das duas linhas, por dentro da laçada (mais voltas com entrançado).', 'Molha, aperta as voltas, desliza o nó até à argola e corta.'] },
+  { k: 'snell', nome: 'Empate de anzol (nó Snell)', uso: 'Para empatar anzóis, incluindo os de pata. Tração direita.', steps: ['Passa a linha duas vezes pela argola, formando uma laçada ao lado do anzol.', 'Enrola a laçada 5 a 10 vezes à volta da haste.', 'Segura as voltas com os dedos.', 'Molha, puxa até as voltas ficarem firmes e corta.'] },
+  { k: 'cirurgiao', nome: 'Laçada de cirurgião', uso: 'Faz uma laçada na ponta da linha (para ligar estralhos).', steps: ['Dobra a ponta da linha sobre si mesma.', 'Dá um nó simples com a linha dobrada.', 'Passa a laçada outra vez pelo mesmo nó.', 'Molha, aperta e corta a ponta.'] },
+  { k: 'sangue', nome: 'Nó de sangue (Blood)', uso: 'Une duas linhas. Alternativa: Uni duplo (um nó Uni com cada linha à volta da outra).', steps: ['Põe as duas pontas lado a lado, em sentidos opostos.', 'Enrola cada ponta pelo menos 5 vezes à volta da outra linha.', 'Volta com as duas pontas ao meio e passa-as pela abertura, em sentidos opostos.', 'Molha, puxa as duas linhas e corta.'] }
 ];
 var REG_MAR = 'Mar aberto: até 3 canas ou linhas e 9 anzóis no total.';
 var REG_TEJO = 'Estuário do Tejo: máximo 2 canas; 300 m de cais acostáveis; 100 m de pontões de atracação, rampas, fortes e faróis.';
-var SPOTS = [
-  { id: 'cova', z: 'costa', nome: 'Cova do Vapor / Trafaria', zona: 'Costa da Caparica · foz do Tejo', lat: [38, 39, 54], lon: [9, 15, 24], peixe: ['linguado', 'sargo', 'dourada'], isco: 'sardinha, caranguejo, camarão.', nota: 'Na foz: confirma de que lado da linha do estuário estás antes de montar a terceira cana.', regra: 'Para dentro da linha Torre do Bugio – Forte de São Julião aplicam-se as regras do estuário, mais apertadas. ' + REG_TEJO },
-  { id: 'saojoao', z: 'costa', nome: 'Praia de São João', zona: 'Costa da Caparica · mar aberto', lat: [38, 39, 33], lon: [9, 15, 23], peixe: ['robalo', 'sargo', 'linguado'], isco: 'casulo.', nota: 'Surfcasting. Areia, horizonte e tempo para rever decisões de vida.', regra: REG_MAR },
-  { id: 'pontoes', z: 'costa', nome: 'Pontões da Costa e da praia Nívea', zona: 'Costa da Caparica · mar aberto', lat: null, peixe: ['robalo', 'sargo'], isco: 'casulo e coreana.', nota: 'À boia ou com amostra. A rocha molhada não distingue doutorados de principiantes.', regra: REG_MAR + ' Sem coordenadas no guia: não aparece na carta.' },
-  { id: 'fonte', z: 'costa', nome: 'Praia da Fonte da Telha', zona: 'Costa da Caparica · mar aberto', lat: [38, 33, 37], lon: [9, 11, 28], peixe: ['robalo'], isco: 'casulo.', nota: 'Robalo de fundo. O mais a sul da lista. Bom para quem prefere conversar só com o mar.', regra: REG_MAR },
-  { id: 'dafundo', z: 'tejo', nome: 'Praia do Dafundo (Algés)', zona: 'Lisboa · estuário do Tejo', lat: [38, 41, 51], lon: [9, 14, 21], peixe: ['sargo', 'robalo', 'linguado', 'baila', 'safio', 'rainha', 'polvo'], isco: 'sardinha, camarão, minhoca, lingueirão, peito de frango.', nota: 'Sim, peito de frango. Não somos nós que fazemos o menu.', regra: REG_TEJO },
-  { id: 'torre', z: 'tejo', nome: 'Junto à Torre de Belém', zona: 'Lisboa · estuário do Tejo', lat: [38, 41, 34], lon: [9, 12, 33], peixe: ['robalo', 'corvina'], isco: 'coreana, caranguejo.', nota: 'De fundo. A Torre é um forte: a lei manda guardar 100 m.', regra: REG_TEJO },
-  { id: 'parque', z: 'tejo', nome: 'Parque das Nações', zona: 'Lisboa · estuário do Tejo', lat: [38, 47, 10], lon: [9, 5, 28], peixe: ['robalo', 'corvina', 'linguado'], isco: 'casulo, coreana.', nota: 'Longe da marina e dos pontões de atracação, por muito convidativos que pareçam.', regra: REG_TEJO }
+var REG_AMP = 'Área Marinha Protegida das Avencas: só pesca à cana ou submarina, com o cartão “Pescador Sustentável”; apeado, 10 m entre pescadores e uma linha com um anzol; apanha e concursos proibidos (RCM n.º 64/2016, art. 85.º).';
+var FG_SPOT = 'guia “Há Peixe na Linha?”.';
+function pp(n) { return 'pesca-pt.com, ' + (String(n).indexOf(',') >= 0 ? 'registos n.º ' : 'registo n.º ') + n + ' (de utilizadores, sem data).'; }
+var SGROUPS = [
+  { id: 'caparica', nome: 'Costa da Caparica', titulo: 'Costa da Caparica · mar aberto e foz' },
+  { id: 'lisboa', nome: 'Lisboa', titulo: 'Lisboa · estuário do Tejo' },
+  { id: 'oeiras', nome: 'Oeiras', titulo: 'Oeiras · saída do estuário' },
+  { id: 'cascais', nome: 'Cascais', titulo: 'Cascais e Estoril' },
+  { id: 'sintra', nome: 'Sintra', titulo: 'Sintra · Parque Natural Sintra-Cascais' },
+  { id: 'ericeira', nome: 'Ericeira', titulo: 'Ericeira e Ribamar' }
 ];
+var SPOTS = [
+  { id: 'cova', g: 'caparica', nome: 'Cova do Vapor / Trafaria', zona: 'Costa da Caparica · foz do Tejo', lat: 38.665, lon: -9.2567, peixe: ['linguado', 'sargo', 'dourada'], isco: 'sardinha, caranguejo, camarão.', nota: 'Na foz: confirma de que lado da linha do estuário estás antes de montar a terceira cana.', regra: 'Para dentro da linha Torre do Bugio – Forte de São Julião aplicam-se as regras do estuário, mais apertadas. ' + REG_TEJO, fonte: FG_SPOT },
+  { id: 'saojoao', g: 'caparica', nome: 'Praia de São João', zona: 'Costa da Caparica · mar aberto', lat: 38.6592, lon: -9.2564, peixe: ['robalo', 'sargo', 'linguado'], isco: 'casulo.', nota: 'Surfcasting. Areia, horizonte e tempo para rever decisões de vida.', regra: REG_MAR, fonte: FG_SPOT },
+  { id: 'pontoes', g: 'caparica', nome: 'Pontões da Costa e da praia Nívea', zona: 'Costa da Caparica · mar aberto', lat: null, peixe: ['robalo', 'sargo'], isco: 'casulo e coreana.', nota: 'À boia ou com amostra. A rocha molhada não distingue doutorados de principiantes.', regra: REG_MAR + ' Sem coordenadas no guia: não aparece no mapa.', fonte: FG_SPOT },
+  { id: 'fonte', g: 'caparica', nome: 'Praia da Fonte da Telha', zona: 'Costa da Caparica · mar aberto', lat: 38.5603, lon: -9.1911, peixe: ['robalo'], isco: 'casulo.', nota: 'Robalo de fundo. O mais a sul da lista. Bom para quem prefere conversar só com o mar.', regra: REG_MAR, fonte: FG_SPOT },
+  { id: 'dafundo', g: 'lisboa', nome: 'Praia do Dafundo (Algés)', zona: 'Lisboa · estuário do Tejo', lat: 38.6975, lon: -9.2392, peixe: ['sargo', 'robalo', 'linguado', 'baila', 'safio', 'rainha', 'polvo'], isco: 'sardinha, camarão, minhoca, lingueirão, peito de frango.', nota: 'Sim, peito de frango. Não somos nós que fazemos o menu.', regra: REG_TEJO, fonte: FG_SPOT },
+  { id: 'torre', g: 'lisboa', nome: 'Junto à Torre de Belém', zona: 'Lisboa · estuário do Tejo', lat: 38.6928, lon: -9.2092, peixe: ['robalo', 'corvina'], isco: 'coreana, caranguejo.', nota: 'De fundo. A Torre é um forte: a lei manda guardar 100 m.', regra: REG_TEJO, fonte: FG_SPOT },
+  { id: 'parque', g: 'lisboa', nome: 'Parque das Nações', zona: 'Lisboa · estuário do Tejo', lat: 38.7861, lon: -9.0911, peixe: ['robalo', 'corvina', 'linguado'], isco: 'casulo, coreana.', nota: 'Longe da marina e dos pontões de atracação, por muito convidativos que pareçam.', regra: REG_TEJO, fonte: FG_SPOT },
+  { id: 'oeiras', g: 'oeiras', nome: 'Oeiras: praia, pontão e paredão', zona: 'Oeiras · estuário do Tejo', lat: 38.6833, lon: -9.3132, peixe: ['sargo', 'robalo'], isco: 'lingueirão.', tec: 'Fundo, surfcasting e corrico com amostra de borracha.', nota: 'Um dos registos situa o pesqueiro entre a marina de Oeiras e o Bugio.', regra: 'Fica para dentro da linha Bugio – São Julião: valem as regras do estuário. ' + REG_TEJO, fonte: pp('224, 117, 432 e 600') },
+  { id: 'sjuliao', g: 'oeiras', nome: 'Forte de São Julião da Barra', zona: 'Oeiras · limite do estuário', lat: 38.6742, lon: -9.3244, peixe: ['sargo', 'tainha'], isco: 'sardinha, camarão, caranguejo.', tec: 'Bóia e fundo.', nota: 'Melhor altura, segundo o registo: maré a encher.', regra: 'O forte marca o limite do estuário do Tejo. ' + REG_TEJO, fonte: pp('39 e 176') },
+  { id: 'avencas', g: 'cascais', amp: true, nome: 'Avencas (Parede)', zona: 'Cascais · Área Marinha Protegida', lat: 38.6888, lon: -9.3619, peixe: ['sargo', 'tainha'], isco: 'sem dado no registo.', tec: 'Bóia.', regra: REG_AMP, fonte: pp(295) + ' Regras: RCM n.º 64/2016 e Câmara de Cascais (ambiente.cascais.pt).' },
+  { id: 'pontasal', g: 'cascais', nome: 'Ponta do Sal (Parede)', zona: 'Cascais · mar aberto', lat: 38.6922, lon: -9.3724, peixe: ['carapau', 'cavala'], isco: 'sardinha.', tec: 'Bóia.', regra: REG_MAR + ' Fica logo a oeste do limite da AMP das Avencas: confirma de que lado estás.', fonte: pp(24) },
+  { id: 'estoril', g: 'cascais', nome: 'Pontão do Estoril', zona: 'Cascais · mar aberto', lat: 38.7015, lon: -9.3983, peixe: ['sarguetas'], isco: 'camarão, coreana.', tec: 'Bóia.', regra: REG_MAR, fonte: pp(325) },
+  { id: 'humberto', g: 'cascais', nome: 'Cascais: Av. Rei Humberto II', zona: 'Cascais · mar aberto', lat: 38.6899, lon: -9.4244, peixe: ['robalo', 'sargo'], isco: 'camarão, lingueirão, sardinha.', tec: 'Corrico.', regra: REG_MAR, fonte: pp(385) },
+  { id: 'boca', g: 'cascais', nome: 'Boca do Inferno', zona: 'Cascais · mar aberto', lat: 38.6902, lon: -9.4285, peixe: ['carapau', 'cavala', 'agulha', 'lula'], isco: 'sardinha, camarão.', tec: 'Bóia e amostra.', regra: REG_MAR, fonte: pp('1271 e 1287') },
+  { id: 'carreira', g: 'cascais', nome: 'Carreira dos Polvos', zona: 'Cascais · Parque Natural Sintra-Cascais', lat: 38.7019, lon: -9.477, peixe: ['sargo'], isco: 'sardinha, ganso, coreana.', tec: 'Bóia.', regra: REG_MAR, fonte: pp(198) },
+  { id: 'raso', g: 'cascais', nome: 'Junto ao farol do Cabo Raso', zona: 'Cascais · Parque Natural Sintra-Cascais', lat: 38.709, lon: -9.4863, peixe: ['robalo'], isco: 'sem dado no registo.', tec: 'Corrico.', regra: REG_MAR, fonte: pp(254) },
+  { id: 'biscaia', g: 'sintra', nome: 'Biscaia e Adraga', zona: 'Parque Natural Sintra-Cascais', lat: 38.7692, lon: -9.4927, peixe: ['sargo', 'carapau', 'russadas', 'tainha', 'cavala'], isco: 'sardinha, amêijoa, camarão, caranguejo, minhocas.', tec: 'Bóia.', nota: 'Melhor altura, segundo o registo: enchente com vento de sul, sueste ou sudoeste.', regra: REG_MAR, fonte: pp('89 e 30') },
+  { id: 'pgrande', g: 'sintra', nome: 'Praia Grande: Ponta do Areal', zona: 'Sintra · mar aberto', lat: 38.8111, lon: -9.4812, peixe: ['robalo', 'sargo', 'dourada'], isco: 'sem dado no registo.', tec: 'Fundo.', regra: REG_MAR, fonte: pp(139) },
+  { id: 'ppequena', g: 'sintra', nome: 'Praia Pequena', zona: 'Sintra · mar aberto', lat: 38.8214, lon: -9.4734, peixe: ['dourada', 'sargo', 'robalo'], isco: 'sardinha, camarão, amêijoa.', tec: 'Fundo no areal; bóia ou chumbadinha nas pedras.', regra: REG_MAR, fonte: pp(61) },
+  { id: 'macas', g: 'sintra', nome: 'Praia das Maçãs – Azenhas do Mar', zona: 'Sintra · mar aberto', lat: 38.8348, lon: -9.4676, peixe: ['sargo', 'dourada'], isco: 'sem dado no registo.', tec: 'Fundo.', regra: REG_MAR, fonte: pp(218) },
+  { id: 'valbom', g: 'ericeira', nome: 'São Julião (Valbom)', zona: 'A sul da Ericeira · mar aberto', lat: 38.9346, lon: -9.4205, peixe: ['sargo'], isco: 'sem dado no registo.', tec: 'Bóia.', regra: REG_MAR, fonte: pp(209) },
+  { id: 'malhadinha', g: 'ericeira', nome: 'Praia da Malhadinha', zona: 'Ericeira · mar aberto', lat: 38.9486, lon: -9.4156, peixe: ['robalo', 'sargo'], isco: 'sardinha, camarão, mexilhão.', tec: 'Amostra.', regra: REG_MAR, fonte: pp(67) },
+  { id: 'psul', g: 'ericeira', nome: 'Praia do Sul', zona: 'Ericeira · mar aberto', lat: 38.956, lon: -9.4171, peixe: ['robalo', 'sargo'], isco: 'sardinha.', tec: 'Bóia (chumbadinha e bóia).', regra: REG_MAR, fonte: pp(64) },
+  { id: 'porto', g: 'ericeira', nome: 'Porto da Ericeira: Rochedo, Paredão Pequeno e Pontão', zona: 'Ericeira · porto', lat: 38.9647, lon: -9.4218, peixe: ['sargo', 'carapau', 'cavala'], isco: 'sardinha, camarão, mexilhão.', tec: 'Bóia.', regra: REG_MAR + ' Proibido a menos de 100 m de portos de abrigo. Nos molhes, a Capitania pode condicionar a pesca por edital.', fonte: pp('69, 234, 221 e 447') },
+  { id: 'ericnorte', g: 'ericeira', nome: 'Ericeira norte', zona: 'Ericeira · mar aberto', lat: 38.9759, lon: -9.4215, peixe: ['sargo', 'safio'], isco: 'sardinha, camarão.', tec: 'Surfcasting.', regra: REG_MAR, fonte: pp(602) },
+  { id: 'coxos', g: 'ericeira', nome: 'Praia dos Coxos (Ribamar)', zona: 'Ribamar · mar aberto', lat: 39.0041, lon: -9.4274, peixe: ['sargo', 'dourada', 'robalo', 'cavala'], isco: 'camarão, casulo, amêijoa, coreana.', tec: 'Fundo, amostra e bóia.', regra: REG_MAR, fonte: pp('271, 208 e 509') },
+  { id: 'slourenco', g: 'ericeira', nome: 'Praia de São Lourenço', zona: 'Ericeira · mar aberto', lat: 39.0145, lon: -9.4229, peixe: ['robalo'], isco: 'sem dado no registo.', tec: 'Corrico.', regra: REG_MAR, fonte: pp(240) }
+];
+var AMP_POLY = [[38.6931, -9.3675], [38.6861, -9.3542], [38.6825, -9.3558], [38.6897, -9.3697]];
+var CSPOTS = [
+  { id: 'caparica', label: 'Costa da Caparica', lat: 38.64, lon: -9.27 },
+  { id: 'cascais', label: 'Cascais', lat: 38.68, lon: -9.42 },
+  { id: 'guincho', label: 'Guincho', lat: 38.73, lon: -9.49 },
+  { id: 'ericeira', label: 'Ericeira', lat: 38.97, lon: -9.43 }
+];
+var CAL = [
+  { id: 'sargo', p: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], d: [4, 5, 6], t: 'pesca-se todo o ano; muitos preferem o inverno. Desova de abril a junho.' },
+  { id: 'robalo', p: [11, 12, 1, 2, 3, 4], d: [1, 2, 3], t: 'novembro a abril, de dia e na vazante (uma fonte); outubro a março no Tejo (outra fonte). Desova de janeiro a março, segundo uma fonte.' },
+  { id: 'choupa', p: [1, 2, 3, 4, 5], d: [], t: 'aproxima-se da costa de janeiro a maio ou junho.' },
+  { id: 'dourada', p: [], d: [12], t: 'uma fonte aponta a primavera, e o verão em Cascais e no Algarve (sem meses). Desova em dezembro, segundo uma fonte.' },
+  { id: 'tainha', p: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], d: [], t: 'pesca-se todo o ano.' }
+];
+var CAL_SEASON = [['bicudo', 'desova no fim do verão e no outono.'], ['corvina', 'desova no verão, entrando em zonas de estuário.'], ['linguado', 'desova na primavera e no verão.'], ['carapau', 'desova na primavera e no verão.']];
+var MESES = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
+var MES_AB = ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez'];
+var WDN = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
+var ZLABEL = { tejo: 'Lisboa e estuário', costa: 'Costa, da Caparica à Ericeira' };
+var ZNOTE = { tejo: 'Calibrado com a tabela de Lisboa do guia.', costa: 'Na costa usamos as horas calculadas para Cascais, sem correção local.' };
+var MOONC = { 'Lua nova': '#0B2233', 'Quarto crescente': '#A9C3D4', 'Lua cheia': '#FFFFFF', 'Quarto minguante': '#A9C3D4' };
+var COMPASS = ['N', 'NNE', 'NE', 'ENE', 'E', 'ESE', 'SE', 'SSE', 'S', 'SSO', 'SO', 'OSO', 'O', 'ONO', 'NO', 'NNO'];
+function compass(deg) { return COMPASS[Math.round(((deg % 360) + 360) % 360 / 22.5) % 16]; }
+function n1(x) { return (Math.round(x * 10) / 10).toFixed(1).replace('.', ','); }
+function pad(n) { return String(n).padStart(2, '0'); }
+function toDMS(v, pos, neg) { var a = Math.abs(v), d = Math.floor(a), m = Math.floor((a - d) * 60), s = Math.round(((a - d) * 60 - m) * 60); if (s === 60) { s = 0; m++; } if (m === 60) { m = 0; d++; } return d + '°' + pad(m) + '′' + pad(s) + '″' + (v >= 0 ? pos : neg); }
+function lisbonToday() {
+  try { var p = {}; new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Lisbon', year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(new Date()).forEach(function (x) { p[x.type] = x.value; }); return [+p.year, +p.month, +p.day]; }
+  catch (e) { var n = new Date(); return [n.getFullYear(), n.getMonth() + 1, n.getDate()]; }
+}
+function addDays(y, m, d, k) { var t = new Date(Date.UTC(y, m - 1, d + k)); return [t.getUTCFullYear(), t.getUTCMonth() + 1, t.getUTCDate()]; }
+function dim(y, m) { return new Date(Date.UTC(y, m, 0)).getUTCDate(); }
+function wd(y, m, d) { return WDN[new Date(Date.UTC(y, m - 1, d)).getUTCDay()]; }
 var CMP = [
   { id: 'sargos', label: 'Sargos', list: [
     { id: 'sargo', pins: [[45, 50, 'Bandas verticais escuras (somem nos maiores)'], [79, 47, 'Mancha escura junto à cauda']] },
@@ -807,33 +1016,131 @@ var KEY = [
   { titulo: 'Com barras verticais escuras', items: [['sargo', 'Barras escuras e mancha junto à cauda.'], ['bicudo', 'Focinho pontiagudo; 6 ou 7 barras alternadas.'], ['veado', '5 barras largas e escuras; lábios grossos.']] },
   { titulo: 'Sem barras no corpo', items: [['safia', 'Mancha grande na nuca e anel junto à cauda.'], ['alcorraz', 'Anel quase completo junto à cauda; pélvicas amareladas.'], ['senegal', 'Mancha no início da linha lateral.']] }
 ];
-var WD = ['Qua', 'Qui', 'Sex', 'Sáb', 'Dom', 'Seg', 'Ter'];
-var TIDES = [
-  ['07:42/17:15', [['02:44', 3.3], ['15:04', 3.1]], [['08:43', 0.8], ['20:51', 0.8]], 72, '00:44 - 04:44', '13:04 - 17:04', '-', 'Razoável'],
-  ['07:43/17:15', [['03:18', 3.3], ['15:38', 3.1]], [['09:19', 0.8], ['21:25', 0.9]], 70, '01:18 - 05:18', '13:38 - 17:38', 'Pôr', 'TOP'],
-  ['07:44/17:15', [['03:51', 3.3], ['16:11', 3.0]], [['09:55', 0.8], ['21:59', 0.9]], 67, '01:51 - 05:51', '14:11 - 18:11', 'Pôr', 'Boa'],
-  ['07:45/17:15', [['04:24', 3.2], ['16:46', 3.0]], [['10:30', 0.9], ['22:34', 1.0]], 63, '02:24 - 06:24', '14:46 - 18:46', 'Pôr', 'Boa'],
-  ['07:45/17:16', [['04:59', 3.2], ['17:23', 2.9]], [['11:07', 0.9], ['23:11', 1.1]], 58, '02:59 - 06:59', '15:23 - 19:23', 'Pôr', 'Boa'],
-  ['07:46/17:16', [['05:37', 3.1], ['18:04', 2.8]], [['11:46', 1.0], ['23:52', 1.1]], 53, '03:37 - 07:37', '16:04 - 20:04', 'Pôr', 'Boa'],
-  ['07:47/17:16', [['06:20', 3.0], ['18:52', 2.7]], [['12:30', 1.1]], 50, '04:20 - 08:20', '16:52 - 20:52', 'Nascer e pôr', 'Boa'],
-  ['07:47/17:16', [['07:10', 2.9], ['19:49', 2.7]], [['00:40', 1.2], ['13:22', 1.1]], 48, '05:10 - 09:10', '17:49 - 21:49', 'Nascer', 'Boa'],
-  ['07:48/17:17', [['08:08', 2.9], ['20:53', 2.7]], [['01:39', 1.3], ['14:22', 1.2]], 48, '06:08 - 10:08', '18:53 - 22:53', 'Nascer', 'Boa'],
-  ['07:49/17:17', [['09:13', 2.9], ['21:59', 2.8]], [['02:47', 1.3], ['15:28', 1.1]], 52, '07:13 - 11:13', '19:59 - 23:59', 'Nascer', 'Boa'],
-  ['07:49/17:18', [['10:19', 2.9], ['23:00', 2.9]], [['03:56', 1.2], ['16:31', 1.0]], 58, '08:19 - 12:19', '21:00 - 01:00', '-', 'Normal'],
-  ['07:50/17:18', [['11:22', 3.0], ['23:56', 3.1]], [['05:00', 1.1], ['17:28', 0.9]], 66, '09:22 - 13:22', '21:56 - 01:56', '-', 'Normal'],
-  ['07:50/17:18', [['12:21', 3.1]], [['05:57', 0.9], ['18:21', 0.8]], 75, '10:21 - 14:21', '-', '-', 'Razoável'],
-  ['07:51/17:19', [['00:50', 3.3], ['13:17', 3.3]], [['06:52', 0.7], ['19:13', 0.6]], 84, '22:50 - 02:50', '11:17 - 15:17', '-', 'Razoável'],
-  ['07:51/17:20', [['01:42', 3.4], ['14:11', 3.4]], [['07:45', 0.5], ['20:04', 0.5]], 90, '23:42 - 03:42', '12:11 - 16:11', '-', 'Razoável'],
-  ['07:52/17:20', [['02:34', 3.6], ['15:04', 3.5]], [['08:38', 0.4], ['20:54', 0.5]], 94, '00:34 - 04:34', '13:04 - 17:04', '-', 'Razoável'],
-  ['07:52/17:21', [['03:25', 3.7], ['15:55', 3.5]], [['09:29', 0.3], ['21:43', 0.5]], 95, '01:25 - 05:25', '13:55 - 17:55', 'Pôr', 'TOP'],
-  ['07:53/17:21', [['04:15', 3.7], ['16:45', 3.4]], [['10:20', 0.3], ['22:32', 0.5]], 91, '02:15 - 06:15', '14:45 - 18:45', 'Pôr', 'TOP'],
-  ['07:53/17:22', [['05:04', 3.7], ['17:34', 3.3]], [['11:09', 0.4], ['23:20', 0.6]], 84, '03:04 - 07:04', '15:34 - 19:34', 'Pôr', 'TOP'],
-  ['07:53/17:23', [['05:54', 3.6], ['18:24', 3.2]], [['11:59', 0.5]], 76, '03:54 - 07:54', '16:24 - 20:24', 'Nascer e pôr', 'TOP'],
-  ['07:53/17:23', [['06:44', 3.4], ['19:17', 3.0]], [['00:09', 0.8], ['12:49', 0.7]], 66, '04:44 - 08:44', '17:17 - 21:17', 'Nascer e pôr', 'Boa'],
-  ['07:54/17:24', [['07:38', 3.2], ['20:14', 2.8]], [['01:01', 0.9], ['13:43', 0.9]], 57, '05:38 - 09:38', '18:14 - 22:14', 'Nascer', 'Boa'],
-  ['07:54/17:25', [['08:37', 3.0], ['21:17', 2.8]], [['02:00', 1.1], ['14:44', 1.1]], 49, '06:37 - 10:37', '19:17 - 23:17', 'Nascer', 'Boa']
-];
-var MOON = { 9: ['Lua nova', '#0B2233'], 17: ['Quarto crescente', '#A9C3D4'], 24: ['Lua cheia', '#FFFFFF'], 30: ['Quarto minguante', '#A9C3D4'] };
+// Harmonic tide prediction for Cascais (TICON, Piccioni et al. 2018, CC BY 4.0)
+(function (root) {
+  var C = { // name: [amp cm, phase deg]
+    M2:[99.599,64.432],S2:[35.295,90.778],N2:[21.309,47.211],K2:[10.004,88.077],K1:[6.987,53.855],O1:[6.082,-46.672],P1:[2.234,43.507],Q1:[1.827,-98.485],
+    '2N2':[3.023,29.107],MU2:[3.773,21.064],NU2:[3.997,51.233],L2:[2.196,76.437],T2:[2.046,87.365],M4:[1.070,-173.434],MS4:[0.758,-90.302],MN4:[0.428,130.511],
+    M3:[0.406,-92.074],SA:[3.463,-82.740],SSA:[2.625,72.718],'2Q1':[0.352,-150.444],MSF:[0.372,87.711]
+  };
+  var D = Math.PI/180;
+  function astro(ms){
+    var jd = ms/86400000 + 2440587.5, T = (jd - 2451545.0)/36525;
+    var hours = ((ms/3600000) % 24 + 24) % 24;
+    return { T: 180 + 15*hours, s: 218.3164477 + 481267.88123421*T, h: 280.46646 + 36000.76983*T,
+      p: 83.3532465 + 4069.0137287*T, N: 125.04452 - 1934.136261*T, p1: 282.94 + 1.7192*T };
+  }
+  function args(a){
+    var T=a.T,s=a.s,h=a.h,p=a.p,p1=a.p1,N=a.N*D;
+    var fM2=1.0004-0.0373*Math.cos(N)+0.0002*Math.cos(2*N), uM2=-2.14*Math.sin(N);
+    var fK1=1.0060+0.1150*Math.cos(N)-0.0088*Math.cos(2*N)+0.0006*Math.cos(3*N), uK1=-8.86*Math.sin(N)+0.68*Math.sin(2*N)-0.07*Math.sin(3*N);
+    var fO1=1.0089+0.1871*Math.cos(N)-0.0147*Math.cos(2*N)+0.0014*Math.cos(3*N), uO1=10.80*Math.sin(N)-1.34*Math.sin(2*N)+0.19*Math.sin(3*N);
+    var fK2=1.0241+0.2863*Math.cos(N)+0.0083*Math.cos(2*N)-0.0015*Math.cos(3*N), uK2=-17.74*Math.sin(N)+0.68*Math.sin(2*N)-0.04*Math.sin(3*N);
+    var vM2=2*T+2*h-2*s, vS2=2*T, vN2=2*T+2*h-3*s+p;
+    return {
+      M2:[vM2,fM2,uM2], S2:[vS2,1,0], N2:[vN2,fM2,uM2], K2:[2*T+2*h,fK2,uK2], K1:[T+h-90,fK1,uK1], O1:[T+h-2*s+90,fO1,uO1], P1:[T-h+90,1,0],
+      Q1:[T+h-3*s+p+90,fO1,uO1], '2Q1':[T+h-4*s+2*p+90,fO1,uO1], '2N2':[2*T+2*h-4*s+2*p,fM2,uM2], MU2:[2*T+4*h-4*s,fM2,uM2], NU2:[2*T+4*h-3*s-p,fM2,uM2],
+      L2:[2*T+2*h-s-p+180,fM2,uM2], T2:[2*T-h+p1,1,0], M4:[2*vM2,fM2*fM2,2*uM2], MS4:[vM2+vS2,fM2,uM2], MN4:[vM2+vN2,fM2*fM2,2*uM2],
+      M3:[1.5*vM2,Math.pow(fM2,1.5),1.5*uM2], SA:[h,1,0], SSA:[2*h,1,0], MSF:[2*s-2*h,fM2,-uM2]
+    };
+  }
+  var Z0 = 2.0; // metres above chart datum, calibrated below
+  function height(ms){
+    var a = args(astro(ms)), z = 0;
+    for (var k in C){ var g=a[k]; if(!g) continue; z += g[1]*C[k][0]*Math.cos((g[0]+g[2]-C[k][1])*D); }
+    return TIDE.Z0 + z/100;
+  }
+  function extremes(startMs, endMs){
+    var step = 6*60000, out=[], prev=height(startMs-step), cur=height(startMs);
+    for (var t=startMs; t<=endMs; t+=step){
+      var nx = height(t+step);
+      if ((cur>prev && cur>=nx) || (cur<prev && cur<=nx)){
+        // refine with parabola
+        var a=prev,b=cur,c=nx,den=a-2*b+c, off = den? 0.5*(a-c)/den : 0;
+        var tm = t + off*step, hm = b - 0.25*(a-c)*off;
+        out.push({ t: tm, h: hm, high: cur>prev });
+      }
+      prev=cur; cur=nx;
+    }
+    return out;
+  }
+  var TIDE = { height: height, extremes: extremes, Z0: Z0 };
+  root.TIDE = TIDE;
+})(typeof window !== 'undefined' ? window : globalThis);
+;(function(root){
+  var D=Math.PI/180;
+  // NOAA solar position algorithm → sunrise/sunset (UTC ms) for a given UTC date
+  function sunTimes(y,m,d,lat,lon){
+    function calc(rise){
+      var N1=Math.floor(275*m/9),N2=Math.floor((m+9)/12),N3=(1+Math.floor((y-4*Math.floor(y/4)+2)/3));
+      var N=N1-(N2*N3)+d-30, lngHour=lon/15, t=N+((rise?6:18)-lngHour)/24;
+      var M=(0.9856*t)-3.289, L=M+(1.916*Math.sin(M*D))+(0.020*Math.sin(2*M*D))+282.634; L=(L%360+360)%360;
+      var RA=Math.atan(0.91764*Math.tan(L*D))/D; RA=(RA%360+360)%360;
+      RA=RA+(Math.floor(L/90)*90-Math.floor(RA/90)*90); RA/=15;
+      var sinDec=0.39782*Math.sin(L*D), cosDec=Math.cos(Math.asin(sinDec));
+      var cosH=(Math.cos(90.833*D)-(sinDec*Math.sin(lat*D)))/(cosDec*Math.cos(lat*D));
+      var H=rise?360-Math.acos(cosH)/D:Math.acos(cosH)/D; H/=15;
+      var T=H+RA-(0.06571*t)-6.622, UT=((T-lngHour)%24+24)%24;
+      return Date.UTC(y,m-1,d)+UT*3600000;
+    }
+    return {rise:calc(true),set:calc(false)};
+  }
+  // Moon: phase age (days) from mean new moon reference
+  function moonAge(ms){ // elongation-based age (days), low-precision lunar theory
+    var d=(ms/86400000+2440587.5)-2451545.0, r=function(x){return ((x%360)+360)%360;};
+    var g=r(357.529+0.98560028*d), ls=r(280.459+0.98564736*d+1.915*Math.sin(g*D)+0.020*Math.sin(2*g*D));
+    var L0=r(218.316+13.176396*d), Mm=r(134.963+13.064993*d), Dm=r(L0-ls);
+    var lm=L0+6.289*Math.sin(Mm*D)+1.274*Math.sin((2*Dm-Mm)*D)+0.658*Math.sin(2*Dm*D)-0.186*Math.sin(g*D)-0.059*Math.sin((2*Dm-2*Mm)*D)-0.057*Math.sin((2*Dm-g-Mm)*D);
+    return r(lm-ls)/360*29.530588853; }
+  root.ASTRO={sunTimes:sunTimes,moonAge:moonAge};
+})(typeof window !== 'undefined' ? window : globalThis);
+;(function(root){
+  var H=3600000, M=60000;
+  var ZONES = {
+    tejo: { nome: 'Lisboa e estuário', lat: 38.70, lon: -9.14, hwLag: 22*M, lwLag: 13*M, hi: [0.953, 2.129], lo: [0.980, 1.830] },
+    costa: { nome: 'Costa (Cascais a Ericeira)', lat: 38.70, lon: -9.42, hwLag: 0, lwLag: 0, hi: [0.953, 2.129], lo: [0.980, 1.830] }
+  };
+  var DTF = null;
+  function tzOffset(ms){ // Europe/Lisbon offset in ms
+    var dtf = DTF || (DTF = new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Lisbon',hour12:false,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'}));
+    var p={}; dtf.formatToParts(new Date(ms)).forEach(function(x){p[x.type]=x.value;});
+    var asUTC = Date.UTC(+p.year, +p.month-1, +p.day, +p.hour%24, +p.minute);
+    return Math.round((asUTC - Math.floor(ms/M)*M)/M)*M;
+  }
+  function localMidnight(y,m,d){ var guess=Date.UTC(y,m-1,d); return guess - tzOffset(guess); }
+  var cache = {};
+  function extremesAround(ms){
+    var key = Math.floor(ms/(10*86400000));
+    if (!cache[key]) { TIDE.Z0 = 0; cache[key] = TIDE.extremes(key*10*86400000 - 2*86400000, (key+1)*10*86400000 + 2*86400000); }
+    return cache[key];
+  }
+  function rangeAt(ms){
+    var ex = extremesAround(ms).filter(function(e){ return Math.abs(e.t-ms) < 13*H; }), rs=[];
+    for (var i=1;i<ex.length;i++) rs.push(Math.abs(ex[i].h-ex[i-1].h));
+    return rs.reduce(function(a,b){return a+b;},0)/rs.length;
+  }
+  function coef(dayStartMs){ return Math.round(26.86*rangeAt(dayStartMs+24*H) + 12.8); }
+  function dayInfo(y,m,d,zoneId){
+    var z = ZONES[zoneId||'tejo'], start = localMidnight(y,m,d), end = start + 24*H;
+    var ex = extremesAround(start+12*H).map(function(e){
+      var t = e.t + (e.high ? z.hwLag : z.lwLag), c = e.high ? z.hi : z.lo;
+      return { t: t, h: c[0]*e.h + c[1], high: e.high };
+    });
+    var today = ex.filter(function(e){ return e.t>=start && e.t<end; });
+    var near = ex.filter(function(e){ return e.t>=start-14*H && e.t<end+14*H; });
+    var sun = ASTRO.sunTimes(y,m,d,z.lat,z.lon);
+    var wins = today.filter(function(e){return e.high;}).map(function(e){ return { a: e.t-2*H, b: e.t+2*H, hw: e.t }; });
+    var luz = { rise: false, set: false };
+    wins.forEach(function(w){ if (sun.rise>=w.a && sun.rise<=w.b) luz.rise=true; if (sun.set>=w.a && sun.set<=w.b) luz.set=true; });
+    var c = coef(start), hasLuz = luz.rise||luz.set;
+    var nota = hasLuz && c>=70 ? 'TOP' : hasLuz ? 'Boa' : c>=70 ? 'Razoável' : 'Normal';
+    var syn=29.530588853, a0 = ASTRO.moonAge(start), a1 = ASTRO.moonAge(end), ph=null; if (a1 < a0) a1 += syn;
+    [[0,'Lua nova'],[syn/4,'Quarto crescente'],[syn/2,'Lua cheia'],[3*syn/4,'Quarto minguante'],[syn,'Lua nova']].forEach(function(q){ if (a0<=q[0] && a1>q[0]) ph=q[1]; });
+    return { start:start, extremes: today, near: near, sun: sun, wins: wins, luz: luz, coef: c, nota: nota, moon: ph, tz: tzOffset(start+12*H) };
+  }
+  root.TIDEDAY = { dayInfo: dayInfo, zones: ZONES, localMidnight: localMidnight, tzOffset: tzOffset };
+})(typeof window !== 'undefined' ? window : globalThis);
+
 var QUOTES = [
   ['Antes de lançar', 'Quem chega na baixa-mar vê o que os outros só adivinham.', 'Observa fundões, canais, bancos e rochas e marca o sítio para quando a água subir.'],
   ['Antes de lançar', 'O mar fala em intervalos.', 'Ondas espaçadas tendem a indicar mais fundo. Muito juntas, menos fundo.'],
@@ -861,38 +1168,20 @@ function draw(id) { return IMG[id] ? B + IMG[id] : null; }
 function thumb(id) { return photo(id) || draw(id); }
 function minShort(f) { return f.min ? 'mín. ' + f.min + ' cm' : 'mín. a confirmar'; }
 
-var EXT = (function () {
-  var e = [];
-  TIDES.forEach(function (d, i) {
-    d[1].forEach(function (x) { e.push({ t: i * 1440 + mins(x[0]), h: x[1] }); });
-    d[2].forEach(function (x) { e.push({ t: i * 1440 + mins(x[0]), h: x[1] }); });
-  });
-  e.sort(function (a, b) { return a.t - b.t; });
-  e.unshift({ t: e[0].t - 372, h: 0.8 });
-  e.push({ t: e[e.length - 1].t + 372, h: 1.1 });
-  return e;
-})();
-function tideAt(T) {
-  for (var k = 0; k < EXT.length - 1; k++) {
-    var a = EXT[k], b = EXT[k + 1];
-    if (T >= a.t && T <= b.t) { var f = (T - a.t) / (b.t - a.t); return a.h + (b.h - a.h) * (1 - Math.cos(Math.PI * f)) / 2; }
-  }
-  return 1.5;
-}
 var X0 = 36, XW = 594;
-function xOf(m) { return X0 + (m / 1440) * XW; }
-function yOf(h) { return 156 - (h / 4) * 136; }
+function xOf(m) { return X0 + (Math.max(0, Math.min(1440, m)) / 1440) * XW; }
+function yOf(h) { return 156 - (Math.max(0, Math.min(4.1, h)) / 4) * 136; }
+var NOTA_C = { TOP: ['#C2703F', '#0B2233'], Boa: ['#0F3B57', '#FFFFFF'], 'Razoável': ['#DCEAF3', '#0B2233'], Normal: ['#E6EDF2', '#0B2233'] };
 
 class Component extends DCLogic {
   constructor(props) {
     super(props);
-    var now = new Date(), y = now.getFullYear(), mo = now.getMonth(), d = now.getDate(), idx = 0;
-    this.isToday = (y === 2026 && mo === 11 && d >= 9);
-    if (this.isToday) idx = d - 9;
-    if (y > 2026) idx = 22;
-    this.todayIdx = idx;
-    this.state = { filter: 'all', query: '', fish: null, spot: 'saojoao', day: idx, bait: 'casulo', cmp: 'sargos', paused: false, menu: false };
+    var t = lisbonToday();
+    this.today = t;
+    this._memo = {};
+    this.state = { filter: 'all', query: '', fish: null, spot: 'saojoao', sf: 'all', zone: 'tejo', sel: t, vy: t[0], vm: t[1], bait: 'casulo', cmp: 'sargos', menu: false, cspot: 'caparica', cond: { status: 'idle' }, kz: null };
   }
+  componentDidMount() { this.loadCond(); this.syncMap(); }
   componentDidUpdate(pp, ps) {
     if (!ps.fish && this.state.fish) {
       this._ret = document.activeElement;
@@ -902,36 +1191,125 @@ class Component extends DCLogic {
     } else if (ps.fish && this.state.fish && ps.fish !== this.state.fish) {
       var dr = document.getElementById('ficha'); if (dr) dr.scrollTop = 0;
     }
+    if (!ps.kz && this.state.kz) { this._kret = document.activeElement; var k = document.getElementById('kz-close'); if (k) k.focus(); }
+    else if (ps.kz && !this.state.kz && this._kret && this._kret.focus) this._kret.focus();
+    this.syncMap();
+  }
+  info(y, m, d, z) {
+    var key = y + '-' + m + '-' + d + '-' + z;
+    if (!this._memo[key]) this._memo[key] = TIDEDAY.dayInfo(y, m, d, z);
+    return this._memo[key];
+  }
+  fmt(ms, tz) { var t = new Date(ms + tz); return pad(t.getUTCHours()) + ':' + pad(t.getUTCMinutes()); }
+  dayData(y, m, d, z) {
+    var I = this.info(y, m, d, z), tz = I.tz, f = (ms) => this.fmt(ms, tz);
+    var ex = (hi) => I.extremes.filter(function (e) { return e.high === hi; }).map(function (e) { return f(e.t) + ' (' + n1(e.h) + ' m)'; }).join(' · ') || '—';
+    var w = I.wins.map(function (x) { return f(x.a) + ' – ' + f(x.b); });
+    var luz = I.luz.rise && I.luz.set ? 'Nascer e pôr' : I.luz.rise ? 'Nascer' : I.luz.set ? 'Pôr' : 'Não';
+    var nc = NOTA_C[I.nota];
+    return { y: y, m: m, d: d, dia: wd(y, m, d) + ', ' + d + ' de ' + MESES[m - 1] + ' de ' + y, diaCurto: wd(y, m, d) + ' ' + d + ' ' + MES_AB[m - 1].toLowerCase(),
+      sol: f(I.sun.rise) + ' / ' + f(I.sun.set), pmTxt: ex(true), bmTxt: ex(false), coef: I.coef, nota: I.nota, notaBg: nc[0], notaFg: nc[1],
+      j1: w[0] || 'sem janela', j2: w[1] || 'sem segunda janela', luz: luz, moon: I.moon };
+  }
+  curve(y, m, d, z) {
+    var I = this.info(y, m, d, z), s0 = I.start, ex = I.near, pts = [];
+    var hAt = function (t) {
+      for (var k = 0; k < ex.length - 1; k++) { var a = ex[k], b = ex[k + 1]; if (t >= a.t && t <= b.t) { var q = (t - a.t) / (b.t - a.t); return a.h + (b.h - a.h) * (1 - Math.cos(Math.PI * q)) / 2; } }
+      return ex.length ? ex[0].h : 2;
+    };
+    for (var mm = 0; mm <= 1440; mm += 10) pts.push(xOf(mm).toFixed(1) + ' ' + yOf(hAt(s0 + mm * 60000)).toFixed(1));
+    var line = 'M' + pts.join(' L'), area = line + ' L' + xOf(1440).toFixed(1) + ' 156 L' + X0 + ' 156 Z';
+    var mn = function (ms) { return (ms - s0) / 60000; };
+    var wins = I.wins.map(function (w) { var a = xOf(mn(w.a)), b = xOf(mn(w.b)); return { x: a.toFixed(1), w: Math.max(0, b - a).toFixed(1) }; });
+    var sr = xOf(mn(I.sun.rise)), ss = xOf(mn(I.sun.set));
+    return { line: line, area: area, wins: wins, sr: sr.toFixed(1), ss: ss.toFixed(1), srT: (sr + 4).toFixed(1), ssT: (ss + 4).toFixed(1) };
+  }
+  pickDate(y, m, d) { this.setState({ sel: [y, m, d], vy: y, vm: m }); }
+  shiftMonth(k) { var y = this.state.vy, m = this.state.vm + k; if (m < 1) { m = 12; y--; } if (m > 12) { m = 1; y++; } this.setState({ vy: y, vm: m }); }
+  loadCond(want) {
+    var cs = byId(CSPOTS, want || this.state.cspot), id = cs.id;
+    this.setState({ cond: { status: 'loading', id: id } });
+    var q = 'latitude=' + cs.lat + '&longitude=' + cs.lon + '&timezone=Europe%2FLisbon&forecast_days=4';
+    var mar = fetch('https://marine-api.open-meteo.com/v1/marine?' + q + '&current=wave_height,wave_direction,wave_period,sea_surface_temperature&daily=wave_height_max').then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); });
+    var met = fetch('https://api.open-meteo.com/v1/forecast?' + q + '&current=wind_speed_10m,wind_direction_10m,wind_gusts_10m&daily=wind_speed_10m_max,wind_gusts_10m_max&wind_speed_unit=kmh').then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); });
+    Promise.all([mar, met]).then((res) => {
+      if (this.state.cspot !== id) return;
+      this.setState({ cond: { status: 'ok', id: id, mar: res[0], met: res[1], at: Date.now() } });
+    }).catch(() => { if (this.state.cspot === id) this.setState({ cond: { status: 'error', id: id } }); });
+  }
+  condVals() {
+    var c = this.state.cond, cs = byId(CSPOTS, this.state.cspot);
+    var out = { ok: c.status === 'ok', loading: c.status === 'loading' || c.status === 'idle', error: c.status === 'error', items: [], days: [], updated: cs.label + ' · a carregar' };
+    var t = this.today, I = this.info(t[0], t[1], t[2], 'costa'), now = Date.now(), nx = null;
+    for (var k = 0; k < I.near.length; k++) if (I.near[k].t > now) { nx = I.near[k]; break; }
+    if (c.status === 'error') out.updated = cs.label + ' · sem ligação à previsão';
+    if (c.status !== 'ok') return out;
+    var mc = c.mar.current || {}, wc = c.met.current || {}, md = c.mar.daily || {}, wdl = c.met.daily || {};
+    var v = function (x, f) { return x === null || x === undefined ? 'sem dado' : f(x); };
+    out.items = [
+      { k: 'Ondulação', v: v(mc.wave_height, function (x) { return n1(x) + ' m'; }), s: (mc.wave_period != null ? 'período ' + Math.round(mc.wave_period) + ' s' : '') + (mc.wave_direction != null ? ' · de ' + compass(mc.wave_direction) : '') },
+      { k: 'Vento', v: v(wc.wind_speed_10m, function (x) { return Math.round(x) + ' km/h'; }), s: (wc.wind_direction_10m != null ? 'de ' + compass(wc.wind_direction_10m) : '') + (wc.wind_gusts_10m != null ? ' · rajadas ' + Math.round(wc.wind_gusts_10m) + ' km/h' : '') },
+      { k: 'Água do mar', v: v(mc.sea_surface_temperature, function (x) { return n1(x) + ' °C'; }), s: 'à superfície' },
+      { k: 'Maré agora', v: nx ? (nx.high ? 'A encher' : 'A vazar') : 'sem dado', s: nx ? (nx.high ? 'preia-mar' : 'baixa-mar') + ' às ' + this.fmt(nx.t, I.tz) + ' (cálculo próprio)' : '' }
+    ];
+    var times = md.time || [];
+    out.days = times.slice(0, 4).map((ds, i) => {
+      var p = ds.split('-'), y = +p[0], m = +p[1], d = +p[2], dd = this.dayData(y, m, d, 'costa'), nc = NOTA_C[dd.nota];
+      var wmax = md.wave_height_max ? md.wave_height_max[i] : null, vmax = wdl.wind_speed_10m_max ? wdl.wind_speed_10m_max[i] : null, gmax = wdl.wind_gusts_10m_max ? wdl.wind_gusts_10m_max[i] : null;
+      return { dia: (i === 0 ? 'Hoje' : wd(y, m, d) + ' ' + d), onda: wmax == null ? 'sem dado' : n1(wmax) + ' m', vento: vmax == null ? 'sem dado' : Math.round(vmax) + ' km/h' + (gmax == null ? '' : ' (rajadas ' + Math.round(gmax) + ')'), nota: dd.nota, coef: dd.coef, cor: nc[0] === '#C2703F' ? '#9A3D20' : '#0B2233' };
+    });
+    var at = new Date(c.at);
+    out.updated = cs.label + ' · atualizado às ' + pad(at.getHours()) + ':' + pad(at.getMinutes());
+    return out;
+  }
+  syncMap() {
+    if (!window.L) return;
+    var el = document.getElementById('mapa');
+    if (!el) return;
+    var st = this.state, reduce = false;
+    try { reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+    if (!this._map || this._mapEl !== el) {
+      var map = L.map(el, { scrollWheelZoom: false, zoomControl: true, attributionControl: true });
+      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 18, attribution: '© colaboradores do <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' }).addTo(map);
+      L.polygon(AMP_POLY, { color: '#B3261E', weight: 2, fillColor: '#B3261E', fillOpacity: 0.12 }).addTo(map).bindTooltip('AMP das Avencas');
+      this._mk = {};
+      var n = 0;
+      SPOTS.forEach((s) => {
+        n++; if (s.lat == null) return;
+        var mk = L.marker([s.lat, s.lon], { title: n + '. ' + s.nome, alt: s.nome, keyboard: true, riseOnHover: true,
+          icon: L.divIcon({ className: 'lf-pin', html: '<span>' + n + '</span>', iconSize: [44, 44], iconAnchor: [22, 22] }) }).addTo(map);
+        mk.on('click', () => this.setState({ spot: s.id }));
+        this._mk[s.id] = mk;
+      });
+      map.fitBounds(SPOTS.filter(function (s) { return s.lat != null; }).map(function (s) { return [s.lat, s.lon]; }), { padding: [24, 24] });
+      this._map = map; this._mapEl = el; this._mSpot = null; this._mSf = 'all';
+    }
+    var map2 = this._map;
+    if (this._mSf !== st.sf) {
+      this._mSf = st.sf;
+      var pts = SPOTS.filter(function (s) { return s.lat != null && (st.sf === 'all' || s.g === st.sf); }).map(function (s) { return [s.lat, s.lon]; });
+      if (pts.length) map2.flyToBounds(pts, { padding: [40, 40], maxZoom: 13, animate: !reduce, duration: 0.6 });
+    }
+    if (this._mSpot !== st.spot) {
+      var prev = this._mk[this._mSpot]; if (prev && prev.getElement()) prev.getElement().classList.remove('on');
+      this._mSpot = st.spot;
+      var cur = this._mk[st.spot];
+      if (cur) { if (cur.getElement()) cur.getElement().classList.add('on'); cur.setZIndexOffset(1000); if (!map2.getBounds().pad(-0.1).contains(cur.getLatLng())) map2.panTo(cur.getLatLng(), { animate: !reduce }); }
+    }
+    Object.keys(this._mk).forEach((id) => { var s = byId(SPOTS, id), e = this._mk[id].getElement(); if (e) e.classList.toggle('dim', st.sf !== 'all' && s.g !== st.sf); });
   }
   open(id) { this.setState({ fish: id }); }
   fishLink(id) {
     var f = byId(FISH, id);
-    if (!f) return { nome: id, link: false, plain: true };
+    if (!f) return { nome: cap(id), link: false, plain: true };
     return { nome: f.curto || f.nome, thumb: thumb(f.id), link: true, plain: false, open: () => this.open(f.id) };
-  }
-  dayData(i) {
-    var d = TIDES[i], n = 9 + i;
-    return { n: n, dia: WD[i % 7] + ' ' + n, sol: d[0].replace('/', ' / '), pmTxt: fmtH(d[1]), bmTxt: fmtH(d[2]), coef: d[3], j1: d[4], j2: d[5] === '-' ? 'sem segunda janela' : d[5], luz: d[6] === '-' ? 'Não' : d[6], nota: d[7] };
-  }
-  curve(i) {
-    var start = i * 1440, pts = [];
-    for (var m = 0; m <= 1440; m += 10) pts.push(xOf(m).toFixed(1) + ' ' + yOf(tideAt(start + m)).toFixed(1));
-    var line = 'M' + pts.join(' L');
-    var area = line + ' L' + xOf(1440).toFixed(1) + ' 156 L' + X0 + ' 156 Z';
-    var d = TIDES[i], wins = [];
-    [d[4], d[5]].forEach(function (w, k) {
-      if (w === '-') return;
-      var p = w.split(' - '), a = mins(p[0]), b = mins(p[1]);
-      if (a < b) wins.push([a, b]); else if (k === 0) wins.push([0, b]); else wins.push([a, 1440]);
-    });
-    var s = d[0].split('/'), sr = xOf(mins(s[0])), ss = xOf(mins(s[1]));
-    return { line: line, area: area, wins: wins.map(function (w) { return { x: xOf(w[0]).toFixed(1), w: (xOf(w[1]) - xOf(w[0])).toFixed(1) }; }), sr: sr.toFixed(1), ss: ss.toFixed(1), srT: (sr + 4).toFixed(1), ssT: (ss + 4).toFixed(1) };
   }
 
   renderVals() {
     var st = this.state;
     var reduce = false;
     try { reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+    if (!this._booted) { this._booted = true; setTimeout(() => { if (this.state.cond.status === 'idle') this.loadCond(); }, 0); }
     var q = norm(st.query).trim();
     var filters = [{ id: 'all', label: 'Todas' }].concat(GROUPS.map(function (g) { return { id: g.id, label: g.nome }; })).map((c) => ({
       label: c.label, cls: st.filter === c.id ? 'on' : '', pressed: st.filter === c.id ? 'true' : 'false', pick: () => this.setState({ filter: c.id })
@@ -960,39 +1338,45 @@ class Component extends DCLogic {
         pins: c.pins.map(function (p, k) { return { x: p[0], y: p[1], t: p[2], n: k + 1 }; }), open: () => this.open(f.id) };
     });
 
-    var latMin = 38.53, latMax = 38.81, lonMin = -9.30, lonMax = -9.06;
+    // PESQUEIROS
     var mkSpot = (s) => {
       var i = SPOTS.indexOf(s), on = st.spot === s.id;
-      return { n: i + 1, nome: s.nome, cls: on ? 'on' : '', pressed: on ? 'true' : 'false',
-        peixeTxt: s.peixe.map(function (id) { var f = byId(FISH, id); return f ? (f.curto || f.nome) : id; }).join(', '), pick: () => this.setState({ spot: s.id }) };
+      return { n: i + 1, nome: s.nome, cls: on ? 'on' : '', pressed: on ? 'true' : 'false', dot: on ? '#C2703F' : (s.amp ? '#8E3A21' : '#0F3B57'),
+        peixeTxt: s.peixe.map(function (id) { var f = byId(FISH, id); return f ? (f.curto || f.nome) : cap(id); }).join(', '),
+        pick: () => { this.setState({ spot: s.id }); if (window.innerWidth <= 860) setTimeout(function () { var el = document.querySelector('.pes-det'); if (el) el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }); }, 50); } };
     };
-    var spotGroups = [
-      { titulo: 'Costa da Caparica · mar aberto e foz', spots: SPOTS.filter(function (s) { return s.z === 'costa'; }).map(mkSpot) },
-      { titulo: 'Lisboa · estuário do Tejo', spots: SPOTS.filter(function (s) { return s.z === 'tejo'; }).map(mkSpot) }
-    ];
-    var mapSpots = [];
+    var spotFilters = [{ id: 'all', nome: 'Todos' }].concat(SGROUPS).map((g) => ({ label: g.nome, cls: st.sf === g.id ? 'on' : '', pressed: st.sf === g.id ? 'true' : 'false', pick: () => { var cur = byId(SPOTS, st.spot), nx = { sf: g.id }; if (g.id !== 'all' && cur.g !== g.id) nx.spot = SPOTS.filter(function (x) { return x.g === g.id; })[0].id; this.setState(nx); } }));
+    var spotGroups = SGROUPS.filter(function (g) { return st.sf === 'all' || g.id === st.sf; }).map(function (g) { return { titulo: g.titulo, spots: SPOTS.filter(function (s) { return s.g === g.id; }).map(mkSpot) }; });
+    var latMin = 38.54, latMax = 39.03, lonMin = -9.52, lonMax = -9.07, mapSpots = [];
     SPOTS.forEach((s, i) => {
-      if (!s.lat) return;
-      var lat = dec(s.lat), lon = -dec(s.lon);
-      mapSpots.push({ n: i + 1, nome: s.nome, cls: st.spot === s.id ? 'on' : '', x: (((lon - lonMin) / (lonMax - lonMin)) * 100).toFixed(1), y: (((latMax - lat) / (latMax - latMin)) * 100).toFixed(1), pick: () => this.setState({ spot: s.id }) });
+      if (s.lat == null) return;
+      mapSpots.push({ n: i + 1, nome: s.nome, cls: (st.spot === s.id ? 'on' : '') + (st.sf !== 'all' && s.g !== st.sf ? ' dim' : ''), x: (((s.lon - lonMin) / (lonMax - lonMin)) * 100).toFixed(1), y: (((latMax - s.lat) / (latMax - latMin)) * 100).toFixed(1), pick: () => this.setState({ spot: s.id }) });
     });
     var sp = byId(SPOTS, st.spot);
-    var spot = { nome: sp.nome, zona: sp.zona, coords: sp.lat ? dms(sp.lat, 'N') + '  ' + dms(sp.lon, 'W') : 'Sem coordenadas no guia', isco: cap(sp.isco), nota: sp.nota, regra: sp.regra, peixe: sp.peixe.map((id) => this.fishLink(id)) };
+    var spot = { nome: sp.nome, zona: sp.zona, coords: sp.lat != null ? toDMS(sp.lat, 'N', 'S') + '  ' + toDMS(sp.lon, 'E', 'W') : 'Sem coordenadas no guia', isco: cap(sp.isco), tecnica: sp.tec || '', hasTec: !!sp.tec, nota: sp.nota || '', hasNota: !!sp.nota,
+      regra: sp.regra, fonte: sp.fonte, isAmp: !!sp.amp, peixe: sp.peixe.map((id) => this.fishLink(id)) };
 
-    var days = TIDES.map((d, i) => {
-      var on = st.day === i, num = 9 + i, mo = MOON[num];
-      return { n: num, coef: d[3], h: Math.round(d[3] * 1.45), color: d[3] >= 70 ? '#C2703F' : '#0F3B57', topTxt: d[7] === 'TOP' ? 'TOP' : '', cls: on ? 'on' : '', pressed: on ? 'true' : 'false',
-        hasMoon: !!mo, moonBg: mo ? mo[1] : '', moonLabel: mo ? mo[0] : '',
-        aria: WD[i % 7] + ' ' + num + ' de dezembro, coeficiente ' + d[3] + ', ' + d[7], pick: () => this.setState({ day: i }) };
-    });
-    var sel = this.dayData(st.day);
-    var nc = { TOP: ['#C2703F', '#0B2233'], Boa: ['#0F3B57', '#FFFFFF'], 'Razoável': ['#DCEAF3', '#0B2233'], Normal: ['#E6EDF2', '#0B2233'] }[sel.nota];
-    sel.notaBg = nc[0]; sel.notaFg = nc[1];
-    var today = this.dayData(this.todayIdx);
-    var nt = null;
-    for (var i = this.todayIdx + 1; i < TIDES.length; i++) if (TIDES[i][7] === 'TOP') { nt = this.dayData(i); break; }
-    var nextTop = { dia: '—', sol: 'sem mais dias TOP este mês' };
-    if (nt) nextTop = { dia: nt.dia, sol: nt.luz === 'Pôr' ? 'ao pôr do sol' : (nt.luz === 'Nascer e pôr' ? 'ao nascer e ao pôr do sol' : 'ao nascer do sol') };
+    // MARÉS
+    var z = st.zone, t0 = this.today, sl = st.sel;
+    var days = [], nd = dim(st.vy, st.vm), topCount = 0;
+    for (var d = 1; d <= nd; d++) {
+      var I = this.info(st.vy, st.vm, d, z), on = sl[0] === st.vy && sl[1] === st.vm && sl[2] === d, isT = t0[0] === st.vy && t0[1] === st.vm && t0[2] === d;
+      if (I.nota === 'TOP') topCount++;
+      days.push({ n: d, coef: I.coef, h: Math.round(Math.min(I.coef, 120) * 1.2), color: I.coef >= 70 ? '#C2703F' : '#0F3B57', topTxt: I.nota === 'TOP' ? 'TOP' : (isT ? 'hoje' : ''),
+        cls: (on ? 'on' : '') + (isT ? ' today' : ''), pressed: on ? 'true' : 'false', hasMoon: !!I.moon, moonBg: I.moon ? MOONC[I.moon] : '', moonLabel: I.moon || '',
+        aria: wd(st.vy, st.vm, d) + ', ' + d + ' de ' + MESES[st.vm - 1] + ', coeficiente ' + I.coef + ', ' + I.nota + (I.moon ? ', ' + I.moon : '') + (isT ? ', hoje' : ''),
+        pick: ((dd) => () => this.setState({ sel: [st.vy, st.vm, dd] }))(d) });
+    }
+    var sel = this.dayData(sl[0], sl[1], sl[2], z);
+    var isTodaySel = sl[0] === t0[0] && sl[1] === t0[1] && sl[2] === t0[2];
+    var today = this.dayData(t0[0], t0[1], t0[2], z);
+    var nt = null, top30 = 0;
+    for (var k = 1; k <= 60; k++) { var a = addDays(t0[0], t0[1], t0[2], k), Ik = this.info(a[0], a[1], a[2], z); if (Ik.nota === 'TOP') { if (!nt) nt = this.dayData(a[0], a[1], a[2], z); if (k <= 30) top30++; } }
+    var sunTxt = function (x) { return x.luz === 'Pôr' ? 'ao pôr do sol' : (x.luz === 'Nascer e pôr' ? 'ao nascer e ao pôr do sol' : 'ao nascer do sol'); };
+    var nextTop = nt ? { dia: nt.diaCurto, sol: sunTxt(nt), pick: () => this.pickDate(nt.y, nt.m, nt.d) } : { dia: 'nenhum nos próximos 60 dias', sol: '', pick: () => {} };
+    var upcoming = [];
+    for (var k2 = 0; k2 <= 45 && upcoming.length < 5; k2++) { var b = addDays(t0[0], t0[1], t0[2], k2), Ib = this.info(b[0], b[1], b[2], z); if (Ib.nota === 'TOP') { var ddb = this.dayData(b[0], b[1], b[2], z); upcoming.push({ dia: k2 === 0 ? 'Hoje' : ddb.diaCurto, sol: sunTxt(ddb), coef: ddb.coef, pick: ((x) => () => this.pickDate(x[0], x[1], x[2]))(b) }); } }
+    var topHead = today.nota === 'TOP' ? 'Hoje é dia TOP' : (nt ? 'Próximo dia TOP: ' + nt.diaCurto : 'Sem dias TOP à vista');
 
     var bsel = byId(BAITS, st.bait);
     var baits = BAITS.map((b) => ({ short: b.short || b.nome, img: B + IMG[b.id], cls: st.bait === b.id ? 'on' : '', pressed: st.bait === b.id ? 'true' : 'false', pick: () => this.setState({ bait: b.id }) }));
@@ -1002,24 +1386,40 @@ class Component extends DCLogic {
       var dark = i % 3 === 1;
       return { grupo: x[0], q: x[1], a: x[2], bg: dark ? '#0F3B57' : (i % 3 === 2 ? '#F6E7E1' : '#EEF3F7'), fg: dark ? '#FFFFFF' : '#0B2233', sub: dark ? '#C9DDEA' : '#3F5463', ey: dark ? '#F3C9B4' : '#0F3B57' };
     });
-    var scrollQ = function (dir) { var t = document.getElementById('quote-track'); if (t) t.scrollBy({ left: dir * Math.max(300, t.clientWidth * 0.8), behavior: reduce ? 'auto' : 'smooth' }); };
+    var scrollQ = function (dir) { var tr = document.getElementById('quote-track'); if (tr) tr.scrollBy({ left: dir * Math.max(300, tr.clientWidth * 0.8), behavior: reduce ? 'auto' : 'smooth' }); };
+
+    // CALENDÁRIO
+    var calMonths = MES_AB.map(function (ab, i) { return { ab: ab, full: MESES[i], cls: i + 1 === t0[1] ? 'now' : '' }; });
+    var cal = CAL.map((r) => {
+      var f = byId(FISH, r.id);
+      return { nome: f.curto || f.nome, open: () => this.open(f.id), cells: MES_AB.map(function (ab, i) { var m = i + 1, p = r.p.indexOf(m) >= 0, dd = r.d.indexOf(m) >= 0; return { cls: m === t0[1] ? 'now' : '', p: p ? 'on' : '', d: dd, title: MESES[i] + (p ? ': época indicada' : '') + (dd ? ', desova' : '') }; }) };
+    });
+    var calNotes = CAL.map(function (r) { var f = byId(FISH, r.id); return { nome: f.curto || f.nome, t: r.t }; }).concat(CAL_SEASON.map(function (r) { var f = byId(FISH, r[0]); return { nome: f ? (f.curto || f.nome) : cap(r[0]), t: r[1] }; }));
+
+    // NÓS
+    var knots = KNOTS.map((k, ki) => ({ nome: k.nome, uso: k.uso, hasFotos: !!KFOTOS[k.k], fotos: KFOTOS[k.k] || '',
+      steps: k.steps.map((t, j) => ({ n: j + 1, t: t, img: B + KS[k.k][j], zoom: () => this.setState({ kz: [ki, j] }) })) }));
+    var kz = {}, kzOpen = !!st.kz;
+    if (kzOpen) { var kk = KNOTS[st.kz[0]], kj = st.kz[1]; kz = { nome: kk.nome, n: kj + 1, t: kk.steps[kj], img: B + KS[kk.k][kj], hasPrev: kj > 0, hasNext: kj < 3, last: kj === 3 }; }
+    var kzMove = (dlt) => { var c = this.state.kz; if (!c) return; var j = c[1] + dlt; if (j < 0 || j > 3) return; this.setState({ kz: [c[0], j] }); };
 
     var fish = {};
     if (st.fish) {
       var fi = FISH.findIndex(function (x) { return x.id === st.fish; }), f = FISH[fi];
       var prev = FISH[(fi + FISH.length - 1) % FISH.length], next = FISH[(fi + 1) % FISH.length];
-      var fld = function (label, t) { return { label: label, text: cap(t), cls: t === SD ? 'muted' : '' }; };
+      var fld = function (label, tx) { return { label: label, text: cap(tx), cls: tx === SD ? 'muted' : '' }; };
       var fields = [fld('Reconhece', f.rec), fld('Onde anda', f.onde), fld('Come e iscos', f.come), fld('Reprodução', f.repro), fld('Melhor altura', f.alt)];
       if (f.tam) fields.push(fld('Tamanho', f.tam));
       var cr = CR[f.id] || null;
+      var fspots = SPOTS.filter(function (s) { return s.peixe.indexOf(f.id) >= 0; });
       fish = {
         nome: f.nome, sci: f.sci, grupoNome: byId(GROUPS, f.g).nome,
         hasPhoto: !!PH[f.id], photo: photo(f.id), hasImg: !!IMG[f.id], img: draw(f.id),
         credAutor: cr ? cr[0] : '', credLic: cr ? cr[1] : '', credUrl: cr ? 'https://commons.wikimedia.org/wiki/File:' + encodeURIComponent(cr[2]) : '', credNota: cr && cr[3] ? cr[3] : '',
         minBig: f.min ? f.min + ' cm' : 'a confirmar', hasMin: !!f.min, minPct: f.min ? Math.min(100, (f.min / 60) * 100).toFixed(1) : 0,
         hasNota: !!f.nota, nota: f.nota || '', fields: fields,
-        hasSpots: f.spots.length > 0, noSpots: f.spots.length === 0,
-        spots: f.spots.map((id) => ({ nome: byId(SPOTS, id).nome, go: () => this.setState({ fish: null, spot: id }) })),
+        hasSpots: fspots.length > 0, noSpots: fspots.length === 0,
+        spots: fspots.map((s) => ({ nome: s.nome, go: () => { this.setState({ fish: null, spot: s.id, sf: 'all' }); setTimeout(function () { var el = document.getElementById('pesqueiros'); if (el) el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); }, 60); } })),
         hasBaits: f.baits.length > 0, baits: f.baits.map(function (id) { var b = byId(BAITS, id); return { img: B + IMG[id], short: b.short || b.nome }; }),
         baitSrc: f.bsrc === 'm' ? 'Segundo a tabela “Quem come o quê” do guia.' : 'Iscos cuja ficha no guia indica este peixe.',
         hasAnzol: !!f.anzol, anzol: f.anzol || '', hasStats: !!f.stats, stats: f.stats || '', fonte: cap(f.fonte),
@@ -1028,24 +1428,41 @@ class Component extends DCLogic {
       this._prev = prev.id; this._next = next.id;
     }
 
+    var hasL = typeof window !== 'undefined' && !!window.L;
     return {
       menuCls: st.menu ? 'open' : '', menuExpanded: st.menu ? 'true' : 'false',
       toggleMenu: () => this.setState({ menu: !st.menu }), closeMenu: () => this.setState({ menu: false }),
       navItems: NAV.map(function (n) { return { href: n[0], label: n[1] }; }),
       tilt: (e) => { if (reduce) return; var el = e.currentTarget, r = el.getBoundingClientRect(); el.style.setProperty('--ry', ((((e.clientX - r.left) / r.width) - 0.5) * 6).toFixed(2) + 'deg'); el.style.setProperty('--rx', ((0.5 - ((e.clientY - r.top) / r.height)) * 6).toFixed(2) + 'deg'); },
       untilt: (e) => { e.currentTarget.style.setProperty('--rx', '0deg'); e.currentTarget.style.setProperty('--ry', '0deg'); },
-      topFish: topFish, strip: strip, fishCount: FISH.length,
+      topFish: topFish, strip: strip, fishCount: FISH.length, spotCount: SPOTS.length, top30: top30, topHead: topHead,
       filters: filters, fishList: fishList, query: st.query, hasResults: fishList.length > 0, noResults: fishList.length === 0,
       resultsLabel: fishList.length === FISH.length ? 'A mostrar as ' + FISH.length + ' espécies.' : 'A mostrar ' + fishList.length + ' de ' + FISH.length + ' espécies.',
       onSearch: (e) => this.setState({ query: e.target.value }),
       clearSearch: () => this.setState({ query: '', filter: 'all' }),
       keyCols: keyCols, cmpTabs: cmpTabs, cmpList: cmpList,
-      spotGroups: spotGroups, mapSpots: mapSpots, spot: spot,
-      days: days, sel: sel, selDayTag: st.day === this.todayIdx && this.isToday ? 'Hoje' : 'Dia escolhido', curve: this.curve(st.day),
-      today: today, todayLabel: this.isToday ? 'Hoje' : 'Primeiro dia do guia', nextTop: nextTop,
+      spotFilters: spotFilters, spotGroups: spotGroups, mapSpots: mapSpots, spot: spot, hasLeaflet: hasL, noLeaflet: !hasL,
+      tideZones: ['tejo', 'costa'].map((id) => ({ label: id === 'tejo' ? 'Lisboa e estuário' : 'Costa até à Ericeira', cls: st.zone === id ? 'on' : '', pressed: st.zone === id ? 'true' : 'false', pick: () => this.setState({ zone: id }) })),
+      zoneLabel: ZLABEL[z], zoneNote: ZNOTE[z],
+      monthLabel: cap(MESES[st.vm - 1]) + ' de ' + st.vy, prevMonth: () => this.shiftMonth(-1), nextMonth: () => this.shiftMonth(1),
+      selDate: sl[0] + '-' + pad(sl[1]) + '-' + pad(sl[2]),
+      onDate: (e) => { var v = String(e.target.value || '').split('-'); if (v.length === 3 && +v[0] >= 1990 && +v[0] <= 2060) this.pickDate(+v[0], +v[1], +v[2]); },
+      goToday: () => this.pickDate(t0[0], t0[1], t0[2]),
+      days: days, topCount: topCount, sel: sel, selDayTag: isTodaySel ? 'Hoje' : 'Dia escolhido', curve: this.curve(sl[0], sl[1], sl[2], z),
+      today: today, nextTop: nextTop, upcoming: upcoming, hasUpcoming: upcoming.length > 0, noUpcoming: upcoming.length === 0,
+      condSpots: CSPOTS.map((c) => ({ label: c.label, cls: st.cspot === c.id ? 'on' : '', pressed: st.cspot === c.id ? 'true' : 'false', pick: () => { if (st.cspot !== c.id) { this.setState({ cspot: c.id }); this.loadCond(c.id); } } })),
+      cond: this.condVals(), retryCond: () => this.loadCond(),
+      calMonths: calMonths, cal: cal, calNotes: calNotes,
       baits: baits, bait: bait,
       hooks: HOOKS.map(function (h) { return { nome: h[0], img: B + h[1], txt: h[2] }; }),
-      knots: KNOTS.map(function (k) { return { nome: k.nome, uso: k.uso, img: B + k.img, steps: k.steps.map(function (t, j) { return { n: j + 1, t: t }; }) }; }),
+      knots: knots, kzOpen: kzOpen, kz: kz,
+      kzClose: () => this.setState({ kz: null }), kzPrev: () => kzMove(-1), kzNext: () => kzMove(1),
+      kzBackdrop: (e) => { if (e.target === e.currentTarget) this.setState({ kz: null }); },
+      kzKey: (e) => {
+        if (e.key === 'Escape') { e.stopPropagation(); this.setState({ kz: null }); }
+        else if (e.key === 'ArrowLeft') kzMove(-1); else if (e.key === 'ArrowRight') kzMove(1);
+        else if (e.key === 'Tab') { var els = Array.prototype.filter.call(e.currentTarget.querySelectorAll('button'), function (x) { return !x.disabled && x.offsetParent !== null; }); if (!els.length) return; var fi2 = els[0], la = els[els.length - 1]; if (e.shiftKey && document.activeElement === fi2) { e.preventDefault(); la.focus(); } else if (!e.shiftKey && document.activeElement === la) { e.preventDefault(); fi2.focus(); } }
+      },
       quotes: quotes, qPrev: () => scrollQ(-1), qNext: () => scrollQ(1),
       drawerOpen: !!st.fish, fish: fish,
       closeFish: () => this.setState({ fish: null }),
@@ -1063,6 +1480,7 @@ class Component extends DCLogic {
     };
   }
 }
+
 
 DCMini.mount(Component, document.getElementById('app'), document.getElementById('tpl'));
 </script>

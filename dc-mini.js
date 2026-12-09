@@ -101,6 +101,7 @@
       if (!dom) { parent.appendChild(create(v)); continue; }
       if (!same(dom, v)) { parent.replaceChild(create(v), dom); continue; }
       if (v.t === 'text') { if (dom.data !== v.v) dom.data = v.v; continue; }
+      if (dom.hasAttribute && dom.hasAttribute('data-dc-keep')) continue;
       var cur = dom.attributes;
       for (var a = cur.length - 1; a >= 0; a--) { var nm = cur[a].name; if (!(nm in v.attrs)) dom.removeAttribute(nm); }
       for (var n in v.attrs) if (dom.getAttribute(n) !== v.attrs[n]) dom.setAttribute(n, v.attrs[n]);
