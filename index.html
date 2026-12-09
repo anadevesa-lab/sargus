@@ -1356,7 +1356,7 @@ class Component extends DCLogic {
       L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 18, attribution: '© colaboradores do <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' }).addTo(map);
       L.polygon(AMP_POLY, { color: '#B3261E', weight: 2, fillColor: '#B3261E', fillOpacity: 0.12 }).addTo(map).bindTooltip('AMP das Avencas');
       this._layer = L.layerGroup().addTo(map);
-      this._map = map; this._mapEl = el; this._mSpot = null; this._mSf = 'all';
+      this._map = map; this._mapEl = el; this._mSpot = st.spot; this._mSf = st.sf;
       map.on('zoomend', () => this.recluster());
       map.fitBounds(SPOTS.filter(function (s) { return s.lat != null; }).map(function (s) { return [s.lat, s.lon]; }), { padding: [24, 24] });
       this.recluster();
