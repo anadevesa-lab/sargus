@@ -1,0 +1,1070 @@
+<!doctype html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Há Peixe na Linha? Guia de surfcasting e pesca de costa</title>
+<meta name="description" content="Guia de pesca à cana em Lisboa e na Costa da Caparica, 9 a 31 de dezembro de 2026: 17 espécies com foto e medida mínima, pesqueiros, marés, iscos, nós e leis.">
+</head>
+<body style="margin:0">
+<noscript>Este guia precisa de JavaScript para funcionar.</noscript>
+<div id="app"></div>
+<template id="tpl"><x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#EEF3F7;color:#0B2233;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:#0F3B57}a:hover{color:#0B2233}
+*{box-sizing:border-box}
+h1,h2,h3,h4{font-family:"Plus Jakarta Sans",Inter,system-ui,sans-serif;font-weight:600;margin:0;line-height:1.15;text-wrap:balance}
+p{margin:0;text-wrap:pretty}
+button{font:inherit;color:inherit}
+.page{max-width:1320px;margin:0 auto;padding:0 24px}
+.eyebrow{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#0F3B57}
+.lede{font-size:17px;line-height:1.6;color:#3F5463;max-width:62ch}
+.meta{font-size:13px;line-height:1.5;color:#4A5D6B}
+.h2{font-size:clamp(28px,3.2vw,40px);letter-spacing:-.02em}
+.panel{background:#fff;border:1px solid #DCE6ED;border-radius:24px;box-shadow:0 1px 2px rgba(11,34,51,.04),0 8px 24px -16px rgba(11,34,51,.07)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;font-weight:600;font-size:15px;text-decoration:none;border:0;cursor:pointer;transition:transform 150ms cubic-bezier(.16,1,.3,1),opacity 150ms ease-out}
+.btn:hover{transform:translateY(-1px)}
+.btn:active{transform:scale(.98)}
+.btn-primary{background:#0F3B57;color:#fff}.btn-primary:hover{color:#fff}
+.btn-light{background:#fff;color:#0F3B57}.btn-light:hover{color:#0F3B57}
+.btn-ghost{background:transparent;color:#0F3B57;box-shadow:inset 0 0 0 1.5px #0F3B57}
+:focus-visible{outline:3px solid #0F3B57;outline-offset:3px;border-radius:6px}
+.on-dark :focus-visible{outline-color:#fff}
+.nav-link{font-size:15px;font-weight:500;color:#0B2233;text-decoration:none;min-height:44px;min-width:44px;justify-content:center;display:inline-flex;align-items:center;padding:0 4px}
+.nav-link:hover{color:#0F3B57;text-decoration:underline;text-underline-offset:6px}
+.menu-btn{display:none}
+.chip{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid #C9D7E1;background:#fff;font-size:14px;font-weight:500;cursor:pointer;transition:transform 150ms ease-out}
+.chip:hover{transform:translateY(-1px)}
+.chip.on{background:#0F3B57;border-color:#0F3B57;color:#fff}
+.card-btn{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;background:#fff;border:1px solid #DCE6ED;border-radius:20px;overflow:hidden;transition:transform 200ms cubic-bezier(.16,1,.3,1);transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));will-change:transform}
+.card-btn:focus-visible{outline:3px solid #0F3B57;outline-offset:3px}
+.card-btn .ph{overflow:hidden;aspect-ratio:3/2;background:#DCEAF3}
+.card-btn .ph img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 300ms cubic-bezier(.16,1,.3,1)}
+@media (hover:hover){.card-btn:hover .ph img{transform:scale(1.04)}}
+.min{font-size:14px;font-weight:600;color:#9A3D20;display:inline-flex;align-items:center;gap:6px}
+.min.pend{color:#4A5D6B;font-weight:500}
+.sci{font-style:italic;font-size:14px;color:#4A5D6B}
+.orb-btn{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:8px;min-width:104px;text-align:center;font-size:13px;font-weight:500;scroll-snap-align:start}
+.orb{width:88px;height:88px;border-radius:50%;background:#DCEAF3;display:grid;place-items:center;overflow:hidden;transition:transform 200ms cubic-bezier(.16,1,.3,1)}
+.orb img{width:76px;height:auto}
+.orb img.cover{width:100%;height:100%;object-fit:cover}
+@media (hover:hover){.orb-btn:hover .orb{transform:translateY(-3px)}}
+.icon-btn{all:unset;box-sizing:border-box;position:relative;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;cursor:pointer;background:#fff;box-shadow:inset 0 0 0 1.5px #C9D7E1;transition:transform 150ms ease-out}
+.icon-btn:hover{transform:translateY(-1px)}
+.icon-btn:focus-visible{outline:3px solid #0F3B57;outline-offset:3px}
+.tt{position:absolute;bottom:calc(100% + 8px);left:50%;transform:translate(-50%,4px);opacity:0;pointer-events:none;white-space:nowrap;background:#0B2233;color:#fff;font-size:12px;font-weight:500;padding:6px 8px;border-radius:6px;transition:opacity 150ms ease-out,transform 150ms ease-out;z-index:5}
+.icon-btn:hover .tt,.icon-btn:focus-visible .tt{opacity:1;transform:translate(-50%,0)}
+.field{display:grid;grid-template-columns:140px 1fr;gap:16px;padding:14px 0;border-top:1px solid #E6EDF2}
+.field dt{font-weight:600;font-size:14px}
+.field dd{margin:0;font-size:15px;line-height:1.55}
+.muted{color:#5D6F7C;font-style:italic}
+.link-chip{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:999px;background:#EEF3F7;font-size:14px;font-weight:500;color:#0B2233;text-decoration:none}
+.link-chip:hover{background:#DCEAF3;color:#0B2233}
+.link-chip:focus-visible{outline:3px solid #0F3B57;outline-offset:2px}
+.seg{display:inline-flex;gap:4px;padding:4px;border-radius:14px;background:#E2EBF1;flex-wrap:wrap}
+.seg button{all:unset;box-sizing:border-box;cursor:pointer;min-height:44px;padding:0 18px;border-radius:10px;font-weight:600;font-size:14px;color:#3F5463}
+.seg button.on{background:#fff;color:#0B2233;box-shadow:0 1px 2px rgba(11,34,51,.06)}
+.seg button:focus-visible{outline:3px solid #0F3B57;outline-offset:2px}
+.pin{position:absolute;width:24px;height:24px;margin:-12px 0 0 -12px;border-radius:50%;background:#9A3D20;color:#fff;font-size:12px;font-weight:600;display:grid;place-items:center;box-shadow:0 0 0 3px #fff}
+.num{flex:none;width:24px;height:24px;border-radius:50%;background:#9A3D20;color:#fff;font-size:12px;font-weight:600;display:grid;place-items:center}
+.spot-btn{all:unset;box-sizing:border-box;cursor:pointer;display:flex;gap:14px;align-items:center;width:100%;min-height:56px;padding:10px 14px;border-radius:14px}
+.spot-btn:hover{background:#EEF3F7}
+.spot-btn.on{background:#DCEAF3}
+.spot-btn:focus-visible{outline:3px solid #0F3B57;outline-offset:2px}
+.mpin{all:unset;position:absolute;transform:translate(-50%,-50%);width:44px;height:44px;display:grid;place-items:center;cursor:pointer}
+.mpin span{width:30px;height:30px;border-radius:50%;background:#fff;color:#0F3B57;font-size:13px;font-weight:600;display:grid;place-items:center;transition:transform 200ms cubic-bezier(.16,1,.3,1)}
+.mpin.on span{background:#E58A63;color:#0B2233;transform:scale(1.2)}
+.mpin:focus-visible span{outline:3px solid #fff;outline-offset:2px}
+.day{all:unset;box-sizing:border-box;cursor:pointer;flex:1 1 0;min-width:44px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px;height:100%;border-radius:8px}
+.day:hover{background:#EEF3F7}
+.day.on{background:#DCEAF3}
+.day:focus-visible{outline:3px solid #0F3B57;outline-offset:1px}
+.bar{width:70%;max-width:24px;border-radius:5px 5px 2px 2px;transform-origin:bottom}
+.bait-card{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;min-height:120px;padding:14px;border-radius:16px;background:#fff;border:1.5px solid #DCE6ED;text-align:center;font-size:14px;font-weight:600}
+.bait-card img{height:44px;width:auto;max-width:100%;object-fit:contain;transition:transform 200ms cubic-bezier(.16,1,.3,1)}
+@media (hover:hover){.bait-card:hover img{transform:scale(1.06)}}
+.bait-card.on{border-color:#0F3B57;box-shadow:inset 0 0 0 1px #0F3B57}
+.bait-card:focus-visible{outline:3px solid #0F3B57;outline-offset:2px}
+.tbl{width:100%;border-collapse:collapse;font-size:15px}
+.tbl th{text-align:left;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#4A5D6B;font-weight:600;padding:12px 16px;border-bottom:1.5px solid #0B2233}
+.tbl td{padding:13px 16px;border-bottom:1px solid #E6EDF2;vertical-align:top}
+.tbl td:first-child{font-weight:600;width:40%}
+.law{padding:26px;border-radius:20px;background:#fff;border:1px solid #DCE6ED;display:flex;flex-direction:column;gap:10px}
+.law h3{font-size:18px}
+.law p{font-size:15px;line-height:1.6;color:#22394A}
+.diagram{background:#F6F9FB;border:1px solid #E6EDF2;border-radius:16px;display:grid;place-items:center;padding:18px;overflow:hidden;min-width:0}
+.diagram img{max-width:100%}
+.quote-track{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding-bottom:8px;scrollbar-width:thin}
+.quote-card{flex:0 0 min(360px,86%);scroll-snap-align:start;border-radius:20px;padding:26px;display:flex;flex-direction:column;gap:12px;min-height:200px}
+.drawer-wrap{position:fixed;inset:0;z-index:60}
+.scrim{all:unset;position:absolute;inset:0;background:rgba(11,34,51,.55);cursor:pointer;animation:fade 200ms ease-out both}
+.drawer{position:absolute;top:0;right:0;bottom:0;width:min(600px,100%);background:#fff;overflow-y:auto;box-shadow:-1px 0 0 #DCE6ED,-24px 0 48px -32px rgba(11,34,51,.08);animation:slidein 300ms cubic-bezier(.16,1,.3,1) both}
+.mobile-menu{display:none}
+.fish-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}
+.hook-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+/* hero */
+.hero{position:relative;overflow:hidden;border-radius:28px;min-height:620px;background:#0F3B57;isolation:isolate}
+.layer{position:absolute;inset:0}
+.sky img{width:100%;height:100%;object-fit:cover;object-position:60% 40%;display:block}
+.scrim-l{position:absolute;inset:0;background:linear-gradient(90deg,rgba(238,243,247,.94) 0%,rgba(238,243,247,.80) 36%,rgba(238,243,247,0) 64%)}
+.rise{animation:rise 300ms cubic-bezier(.16,1,.3,1) both}
+@supports (animation-timeline: view()){
+.reveal{animation:revealUp linear both;animation-timeline:view();animation-range:entry 0% entry 30%}
+}
+@keyframes revealUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes growx{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes slidein{from{transform:translateX(100%)}to{transform:none}}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none !important;transition:none !important}}
+@media (max-width:1023px){.nav-desk{display:none !important}.menu-btn{display:inline-flex}.mobile-menu.open{display:flex}}
+@media (max-width:640px){.fish-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.fish-grid .card-btn span[style*="padding: 14px 16px 16px"]{padding:10px 12px 12px !important}.hook-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.chips{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;margin:0 -4px;padding-left:4px}.chips .chip{flex:none}.page{padding:0 16px}.field{grid-template-columns:1fr;gap:4px}.hero{min-height:680px}.scrim-l{background:linear-gradient(180deg,rgba(238,243,247,.95) 0%,rgba(238,243,247,.86) 55%,rgba(238,243,247,.2) 100%)}.hide-narrow{display:none !important}}
+</style>
+</helmet>
+<div style="min-height: 100vh; background: #EEF3F7; overflow-x: clip">
+
+<!-- NAV -->
+<header style="position: sticky; top: 0; z-index: 40; padding: 12px 16px 0">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 64px; padding: 8px 10px 8px 18px; background: rgba(255,255,255,0.92); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 1px solid #DCE6ED; border-radius: 18px">
+<a href="#topo" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: #0B2233; min-height: 44px">
+<svg width="36" height="36" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#0F3B57"></circle><circle cx="26" cy="13" r="5.5" fill="#E58A63"></circle><path d="M5 25c4-3 8-3 12 0s8 3 12 0 6-2 6-2" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"></path><path d="M5 30c4-3 8-3 12 0s8 3 12 0" fill="none" stroke="#A9C3D4" stroke-width="2" stroke-linecap="round"></path></svg>
+<span style="display: flex; flex-direction: column; line-height: 1.2"><span style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 600; font-size: 16px">Há Peixe na Linha?</span><span style="font-size: 12px; color: #4A5D6B">Surfcasting e pesca de costa</span></span>
+</a>
+<nav aria-label="Secções" class="nav-desk" style="display: flex; gap: 18px">
+<a class="nav-link" href="#especies">Espécies</a>
+<a class="nav-link" href="#distinguir">Distinguir</a>
+<a class="nav-link" href="#pesqueiros">Pesqueiros</a>
+<a class="nav-link" href="#mares">Marés</a>
+<a class="nav-link" href="#iscos">Iscos</a>
+<a class="nav-link" href="#material">Material e nós</a>
+<a class="nav-link" href="#leis">Leis</a>
+</nav>
+<div style="display: flex; gap: 8px; align-items: center">
+<a class="btn btn-primary hide-narrow" href="#mares">Ver marés de hoje</a>
+<button class="btn btn-ghost menu-btn" aria-expanded="{{menuExpanded}}" aria-controls="menu-movel" onClick="{{toggleMenu}}">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>Menu</button>
+</div>
+</div>
+<nav id="menu-movel" aria-label="Secções" class="mobile-menu {{menuCls}}" style="flex-direction: column; gap: 2px; margin-top: 8px; padding: 10px; background: #fff; border: 1px solid #DCE6ED; border-radius: 18px">
+<sc-for list="{{navItems}}" as="n" hint-placeholder-count="7"><a class="nav-link" style="padding: 0 12px; min-height: 48px" href="{{n.href}}" onClick="{{closeMenu}}">{{n.label}}</a></sc-for>
+</nav>
+</header>
+
+<main id="topo" class="page" style="display: flex; flex-direction: column; gap: 20px; padding-top: 20px">
+
+<!-- ROW 1 · HERO + MAIS PESCADOS -->
+<div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: stretch">
+<section class="hero" aria-labelledby="hero-title" style="flex: 7 1 620px; min-width: 0">
+<div class="layer sky" aria-hidden="true"><img src="assets/hero_surfcasting.webp" alt=""></div>
+<div class="scrim-l" aria-hidden="true"></div>
+<div class="hero-copy" style="position: relative; z-index: 2; display: flex; flex-direction: column; gap: 22px; padding: clamp(28px, 5vw, 56px); max-width: 600px; min-height: 620px; justify-content: space-between">
+<div style="display: flex; flex-direction: column; gap: 20px">
+<span class="eyebrow rise">Guia de surfcasting e pesca de costa</span>
+<h1 id="hero-title" class="rise" style="font-size: clamp(38px, 5vw, 62px); line-height: 1.06; letter-spacing: -0.025em; animation-delay: 30ms">Surfcasting em Lisboa: o que pescar, onde e quando lançar</h1>
+<p class="lede rise" style="color: #22394A; animation-delay: 60ms">17 espécies com foto e ficha, 7 pesqueiros entre a Costa da Caparica e o Tejo e as marés dia a dia.</p>
+<div class="rise" style="display: flex; gap: 12px; flex-wrap: wrap; animation-delay: 90ms">
+<a class="btn btn-primary" href="#distinguir">Distinguir os sargos</a>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 16px">
+<dl style="display: flex; gap: 32px; flex-wrap: wrap; margin: 0">
+<div><dt style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 600; font-size: 32px; line-height: 1.1">17</dt><dd class="meta" style="margin: 0; color: #22394A">espécies</dd></div>
+<div><dt style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 600; font-size: 32px; line-height: 1.1">7</dt><dd class="meta" style="margin: 0; color: #22394A">pesqueiros</dd></div>
+<div><dt style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 600; font-size: 32px; line-height: 1.1">5</dt><dd class="meta" style="margin: 0; color: #22394A">dias TOP</dd></div>
+</dl>
+</div>
+</div>
+<span class="meta" style="position: absolute; right: 14px; bottom: 10px; z-index: 3; color: #fff; font-size: 12px; text-shadow: 0 1px 2px rgba(0,0,0,.4)">Foto: Pixabay</span>
+</section>
+
+<aside style="flex: 5 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+<section class="panel" aria-labelledby="top-title" style="padding: 24px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap">
+<div style="display: flex; flex-direction: column; gap: 4px"><span class="eyebrow">Grande Lisboa</span><h2 id="top-title" style="font-size: 24px">Os mais pescados</h2></div>
+<a href="#especies" style="font-size: 14px; font-weight: 600; min-height: 44px; display: inline-flex; align-items: center">Ver as 17</a>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100px, 100%), 1fr)); gap: 10px">
+<sc-for list="{{topFish}}" as="t" hint-placeholder-count="3">
+<button class="card-btn" onClick="{{t.open}}" onMouseMove="{{tilt}}" onMouseLeave="{{untilt}}" aria-label="Abrir ficha: {{t.nome}}">
+<span class="ph" style="aspect-ratio: 4 / 3"><img src="{{t.photo}}" alt=""></span>
+<span style="padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 2px; text-align: left"><span style="font-weight: 600; font-size: 15px">{{t.nome}}</span><span style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 600; font-size: 22px; color: #0F3B57">{{t.stat}}</span><span class="meta">{{t.statLabel}}</span></span>
+</button>
+</sc-for>
+</div>
+<p class="meta">Estudo de pesca lúdica da DGRM (relatório 9, Grande Lisboa), todas as modalidades. O estudo não separa as outras espécies. Cefalópodes: 29 % e 139 t.</p>
+</section>
+<section class="panel" aria-labelledby="strip-title" style="padding: 24px; display: flex; flex-direction: column; gap: 14px; min-width: 0">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px"><h2 id="strip-title" style="font-size: 20px">Toca num peixe</h2><span class="meta">{{fishCount}} espécies</span></div>
+<div style="display: flex; gap: 6px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 6px">
+<sc-for list="{{strip}}" as="s" hint-placeholder-count="8">
+<button class="orb-btn" onClick="{{s.open}}"><span class="orb"><img class="{{s.imgCls}}" src="{{s.img}}" alt=""></span>{{s.curto}}</button>
+</sc-for>
+</div>
+</section>
+</aside>
+</div>
+
+<!-- ROW 2 · BEFORE / READ THE BEACH / TOP DAYS -->
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 20px">
+<section class="panel reveal" aria-labelledby="sair-title" style="padding: 28px; display: flex; flex-direction: column; gap: 16px">
+<span class="eyebrow">Segurança</span>
+<h2 id="sair-title" style="font-size: 26px">Antes de sair de casa</h2>
+<ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px">
+<li style="display: flex; gap: 12px"><span class="num" style="background: #0F3B57">1</span><span>Vê a ondulação, o vento e os avisos no IPMA e na Capitania.</span></li>
+<li style="display: flex; gap: 12px"><span class="num" style="background: #0F3B57">2</span><span>Com mar bravo, não vás, sobretudo para os pontões.</span></li>
+<li style="display: flex; gap: 12px"><span class="num" style="background: #0F3B57">3</span><span>Marés grandes de 23 a 27: atenção à água a subir atrás de ti.</span></li>
+<li style="display: flex; gap: 12px"><span class="num" style="background: #0F3B57">4</span><span>Pesca acompanhado e, de preferência, com colete.</span></li>
+</ul>
+<div style="margin-top: auto; padding: 14px 16px; border-radius: 14px; background: #F6E7E1; font-size: 14px; line-height: 1.5"><strong>Peixe-aranha:</strong> pode vir no anzol e os espinhos picam a sério. Não lhe pegues com a mão nua. Picada com reação forte: liga 112.</div>
+</section>
+
+<section class="panel reveal" aria-labelledby="praia-title" style="padding: 0; overflow: hidden; display: flex; flex-direction: column">
+<div style="position: relative; aspect-ratio: 16 / 7; overflow: hidden"><img src="assets/praia_lancamento.webp" alt="Pescador a lançar com cana de surfcasting numa praia de areia" style="width: 100%; height: 100%; object-fit: cover; display: block"><span style="position: absolute; right: 10px; bottom: 8px; font-size: 12px; color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,.5)">Foto: Pixabay</span></div>
+<div style="padding: 22px 24px 24px; display: flex; flex-direction: column; gap: 12px">
+<span class="eyebrow">Surfcasting · Costa da Caparica</span>
+<h2 id="praia-title" style="font-size: 24px">Ler a praia na baixa-mar</h2>
+<svg viewBox="0 0 600 230" role="img" aria-label="Perfil esquemático de uma praia de areia: praia, fundão ou canal, banco de areia e zona mais funda. Sobre o fundão a onda é espaçada, sobre o banco encurta e rebenta." style="width: 100%; height: auto; display: block">
+<rect width="600" height="230" fill="#F6F9FB"></rect>
+<path d="M0 98 H600 V230 H0 Z" fill="#9FB4BE"></path>
+<g ><path d="M120 96 Q 175 82 230 96 T 340 96" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"></path><path d="M450 96 Q 505 84 560 96 T 670 96" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"></path></g>
+<g ><path d="M352 96 q 10 -16 20 0 q 10 -16 20 0 q 10 -16 20 0" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"></path><circle cx="364" cy="86" r="2.2" fill="#fff"></circle><circle cx="384" cy="84" r="1.8" fill="#fff"></circle><circle cx="404" cy="87" r="2" fill="#fff"></circle></g>
+<path d="M0 54 C 40 62 70 80 92 90 S 120 110 140 128 S 168 176 200 178 L 268 176 C 300 176 320 120 352 112 S 410 108 426 122 S 468 150 500 156 S 560 172 600 178 V230 H0 Z" fill="#C2A878"></path>
+<g font-family="Inter, sans-serif" font-size="13" fill="#0B2233"><text x="18" y="38">praia</text><text x="176" y="30">fundão / canal</text><text x="338" y="30">banco de areia</text><text x="500" y="30">mais fundo</text></g>
+<g stroke="#0B2233" stroke-width="1"><line x1="34" y1="44" x2="34" y2="58"></line><line x1="228" y1="36" x2="228" y2="150"></line><line x1="384" y1="36" x2="384" y2="108"></line><line x1="538" y1="36" x2="538" y2="150"></line></g>
+<g font-family="Inter, sans-serif" font-size="12" fill="#0B2233"><text x="176" y="122">onda espaçada</text><text x="398" y="74">onda curta, rebenta</text></g>
+</svg>
+<p class="meta">Desenho esquemático, sem escala, de nenhuma praia em particular (guia, p. 3). Procura fundões, canais, bancos e zonas com rocha; volta ao sítio quando a água subir.</p>
+</div>
+</section>
+
+<section class="reveal on-dark" aria-labelledby="top-days" style="position: relative; border-radius: 24px; background: #0F3B57; color: #fff; padding: 28px; overflow: hidden; display: flex; flex-direction: column; gap: 16px; min-height: 420px">
+<svg  aria-hidden="true" style="position: absolute; left: 0; bottom: 0; width: 2000px; height: 120px; opacity: .3" viewBox="0 0 2000 120"><g fill="none" stroke="#C9DDEA" stroke-width="1"><path d="M0 30 Q 100 10 200 30 T 400 30 T 600 30 T 800 30 T 1000 30 T 1200 30 T 1400 30 T 1600 30 T 1800 30 T 2000 30"></path><path d="M0 60 Q 100 40 200 60 T 400 60 T 600 60 T 800 60 T 1000 60 T 1200 60 T 1400 60 T 1600 60 T 1800 60 T 2000 60"></path><path d="M0 90 Q 100 72 200 90 T 400 90 T 600 90 T 800 90 T 1000 90 T 1200 90 T 1400 90 T 1600 90 T 1800 90 T 2000 90"></path></g></svg>
+<span class="eyebrow" style="color: #F3C9B4">Quando lançar</span>
+<h2 id="top-days" style="font-size: 28px; position: relative">5 dias TOP: dia 10 e de 25 a 28</h2>
+<p style="color: #C9DDEA; font-size: 15px; line-height: 1.55; position: relative">A janela de 2 h antes às 2 h depois da preia-mar apanha o nascer ou o pôr do sol, com coeficiente 70 ou mais.</p>
+<div  style="position: relative; margin: 4px 0"><img src="assets/robalo.webp" alt="" style="width: 78%; max-width: 300px; height: auto; display: block"></div>
+<div style="position: relative; display: flex; flex-direction: column; gap: 4px; padding: 14px 16px; border-radius: 14px; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.16)">
+<span style="font-size: 13px; color: #C9DDEA">{{todayLabel}} · {{today.dia}} dez</span>
+<span style="font-weight: 600">Coeficiente {{today.coef}} · {{today.nota}}</span>
+<span style="font-size: 14px; color: #C9DDEA">Janelas: {{today.j1}} e {{today.j2}}</span>
+</div>
+<a class="btn btn-light" href="#mares" style="align-self: flex-start; position: relative">Ver o mês completo</a>
+</section>
+</div>
+
+<!-- ROW 3 · SABEDORIA -->
+<section class="panel" aria-labelledby="sab-title" style="padding: 28px; display: flex; flex-direction: column; gap: 18px">
+<div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap">
+<div style="display: flex; flex-direction: column; gap: 6px"><span class="eyebrow">Conselhos</span><h2 id="sab-title" class="h2">A sabedoria do velho do pontão</h2></div>
+<div style="display: flex; gap: 10px">
+<button class="icon-btn" aria-label="Ver conselhos anteriores" onClick="{{qPrev}}"><span class="tt" aria-hidden="true">Anteriores</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg></button>
+<button class="icon-btn" aria-label="Ver conselhos seguintes" onClick="{{qNext}}"><span class="tt" aria-hidden="true">Seguintes</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></button>
+</div>
+</div>
+<div id="quote-track" class="quote-track" tabindex="0" aria-label="Conselhos, desliza para ver mais">
+<sc-for list="{{quotes}}" as="q" hint-placeholder-count="4">
+<article class="quote-card" style="background: {{q.bg}}; color: {{q.fg}}">
+<span style="font-size: 12px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: {{q.ey}}">{{q.grupo}}</span>
+<p style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 600; font-size: 21px; line-height: 1.25">{{q.q}}</p>
+<p style="font-size: 15px; line-height: 1.55; color: {{q.sub}}">{{q.a}}</p>
+</article>
+</sc-for>
+</div>
+</section>
+
+<!-- ESPÉCIES -->
+<section id="especies" class="panel" aria-labelledby="esp-title" style="padding: clamp(24px, 4vw, 44px); display: flex; flex-direction: column; gap: 24px; scroll-margin-top: 100px">
+<div style="display: flex; flex-direction: column; gap: 10px">
+<span class="eyebrow">Espécies</span>
+<h2 id="esp-title" class="h2">17 espécies, cada uma com foto, desenho e ficha</h2>
+<p class="lede">Medida mínima, como se reconhece, onde anda, iscos, época, pesqueiros onde foi registada e a fonte de cada dado.</p>
+</div>
+<div style="display: flex; gap: 16px; flex-wrap: wrap; align-items: flex-end">
+<div style="display: flex; flex-direction: column; gap: 6px; flex: 1 1 260px; max-width: 360px">
+<label for="procurar" style="font-size: 14px; font-weight: 600">Procurar espécie</label>
+<div style="position: relative"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4A5D6B" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="position: absolute; left: 14px; top: 50%; transform: translateY(-50%)"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+<input id="procurar" type="search" value="{{query}}" onChange="{{onSearch}}" style="-webkit-appearance: none; appearance: none; width: 100%; min-height: 48px; padding: 0 14px 0 42px; border-radius: 12px; border: 1.5px solid #C9D7E1; font: inherit; font-size: 16px; background: #fff; color: #0B2233"></div>
+<span class="meta">Nome comum ou científico, com ou sem acentos.</span>
+</div>
+<div role="group" aria-label="Filtrar por grupo" class="chips" style="flex: 2 1 420px; min-width: 0">
+<sc-for list="{{filters}}" as="c" hint-placeholder-count="7"><button class="chip {{c.cls}}" aria-pressed="{{c.pressed}}" onClick="{{c.pick}}">{{c.label}}</button></sc-for>
+</div>
+</div>
+<p class="meta" aria-live="polite">{{resultsLabel}}</p>
+<div style="border: 1px solid #DCE6ED; border-radius: 20px; padding: 16px; background: #F6F9FB">
+<sc-if value="{{hasResults}}" hint-placeholder-val="{{ true }}">
+<div class="fish-grid">
+<sc-for list="{{fishList}}" as="f" hint-placeholder-count="12">
+<button class="card-btn" onClick="{{f.open}}" onMouseMove="{{tilt}}" onMouseLeave="{{untilt}}" aria-label="Abrir ficha: {{f.nome}}" style="animation: rise 300ms cubic-bezier(.16,1,.3,1) both; animation-delay: {{f.delay}}">
+<span class="ph"><sc-if value="{{f.hasPhoto}}" hint-placeholder-val="{{ true }}"><img src="{{f.photo}}" alt=""></sc-if><sc-if value="{{f.noPhoto}}" hint-placeholder-val="{{ false }}"><img src="{{f.img}}" alt="" style="object-fit: contain; padding: 16px"></sc-if></span>
+<span style="padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 4px; text-align: left">
+<span style="display: flex; justify-content: space-between; gap: 8px; align-items: baseline"><span style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 600; font-size: 17px">{{f.nome}}</span></span>
+<span class="sci">{{f.sci}}</span>
+<span class="min {{f.minCls}}" style="margin-top: 4px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8h18v8H3z"></path><path d="M7 8v3M11 8v4M15 8v3M19 8v4"></path></svg>{{f.minShort}}</span>
+</span>
+</button>
+</sc-for>
+</div>
+</sc-if>
+<sc-if value="{{noResults}}" hint-placeholder-val="{{ false }}">
+<div style="padding: 32px 16px; display: flex; flex-direction: column; align-items: flex-start; gap: 12px">
+<p style="font-weight: 600">Nenhuma espécie corresponde a “{{query}}”.</p>
+<p class="meta">Experimenta o nome comum (sargo, robalo) ou o científico (Diplodus).</p>
+<button class="btn btn-ghost" style="min-height: 44px" onClick="{{clearSearch}}">Limpar pesquisa e filtros</button>
+</div>
+</sc-if>
+</div>
+<p class="meta">Fotos: Wikimedia Commons, com autor e licença em cada ficha. Desenhos: guia “Há Peixe na Linha?”, não servem para identificação científica.</p>
+</section>
+
+<!-- DISTINGUIR -->
+<section id="distinguir" class="panel" aria-labelledby="dis-title" style="padding: clamp(24px, 4vw, 44px); display: flex; flex-direction: column; gap: 24px; scroll-margin-top: 100px">
+<div style="display: flex; flex-direction: column; gap: 10px">
+<span class="eyebrow">Identificar</span>
+<h2 id="dis-title" class="h2">Sargo, safia ou bicudo? Primeiro vê se tem barras</h2>
+<p class="lede">O IPMA separa os sargos em dois grupos: com e sem listas transversais no corpo. Depois, confirma um segundo sinal. Toca numa espécie para abrir a ficha.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: 16px">
+<sc-for list="{{keyCols}}" as="k" hint-placeholder-count="2">
+<div style="border: 1px solid #DCE6ED; border-radius: 20px; padding: 20px; background: #F6F9FB; display: flex; flex-direction: column; gap: 12px">
+<h3 style="font-size: 18px">{{k.titulo}}</h3>
+<sc-for list="{{k.items}}" as="i" hint-placeholder-count="3">
+<button class="spot-btn" style="background: #fff; border: 1px solid #DCE6ED" onClick="{{i.open}}">
+<img src="{{i.photo}}" alt="" style="width: 84px; height: 56px; object-fit: cover; border-radius: 10px; flex: none">
+<span style="display: flex; flex-direction: column; gap: 2px; text-align: left"><span style="font-weight: 600">{{i.nome}} <span class="min" style="font-size: 13px">· {{i.minShort}}</span></span><span style="font-size: 14px; color: #3F5463; line-height: 1.45">{{i.sinal}}</span></span>
+</button>
+</sc-for>
+</div>
+</sc-for>
+</div>
+<p class="meta">Nos sargos-legítimos grandes as bandas podem sumir (guia); no bicudo podem desaparecer depois de morto (Wikipédia). Por isso confirma sempre o segundo sinal. Fontes: IPMA, ficha “Sargos” (2022); Wikipédia; guia.</p>
+<div style="display: flex; flex-direction: column; gap: 14px; padding-top: 8px; border-top: 1px solid #E6EDF2">
+<h3 style="font-size: 20px; padding-top: 16px">Lado a lado, com os sinais marcados</h3>
+<div role="group" aria-label="Grupo a comparar" class="seg" style="align-self: flex-start">
+<sc-for list="{{cmpTabs}}" as="t" hint-placeholder-count="4"><button class="{{t.cls}}" aria-pressed="{{t.pressed}}" onClick="{{t.pick}}">{{t.label}}</button></sc-for>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr)); gap: 16px">
+<sc-for list="{{cmpList}}" as="c" hint-placeholder-count="4">
+<article style="border: 1px solid #DCE6ED; border-radius: 20px; overflow: hidden; display: flex; flex-direction: column; background: #fff; animation: rise 300ms cubic-bezier(.16,1,.3,1) both; animation-delay: {{c.delay}}">
+<div style="aspect-ratio: 3 / 2; background: #DCEAF3"><img src="{{c.photo}}" alt="Fotografia: {{c.nome}}" style="width: 100%; height: 100%; object-fit: cover; display: block"></div>
+<div style="padding: 18px; display: flex; flex-direction: column; gap: 12px; flex: 1">
+<div style="display: flex; justify-content: space-between; gap: 10px; align-items: baseline; flex-wrap: wrap"><div><h4 style="font-size: 18px">{{c.nome}}</h4><span class="sci">{{c.sci}}</span></div><span class="min {{c.minCls}}">{{c.minShort}}</span></div>
+<sc-if value="{{c.hasImg}}" hint-placeholder-val="{{ true }}">
+<div class="diagram" style="padding: 14px 12px"><div style="position: relative; width: 100%"><img src="{{c.img}}" alt="Desenho com os sinais numerados: {{c.nome}}" style="display: block; width: 100%; height: auto"><sc-for list="{{c.pins}}" as="p" hint-placeholder-count="2"><span class="pin" aria-hidden="true" style="left: {{p.x}}%; top: {{p.y}}%">{{p.n}}</span></sc-for></div></div>
+</sc-if>
+<ol style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px">
+<sc-for list="{{c.pins}}" as="p" hint-placeholder-count="2"><li style="display: flex; gap: 10px; font-size: 15px; line-height: 1.45"><span class="num">{{p.n}}</span><span>{{p.t}}</span></li></sc-for>
+</ol>
+<button class="btn btn-ghost" style="align-self: flex-start; min-height: 44px; padding: 0 18px; font-size: 14px; margin-top: auto" onClick="{{c.open}}">Abrir ficha</button>
+</div>
+</article>
+</sc-for>
+</div>
+</div>
+</section>
+
+<!-- PESQUEIROS -->
+<section id="pesqueiros" class="panel" aria-labelledby="pes-title" style="padding: clamp(24px, 4vw, 44px); display: flex; flex-direction: column; gap: 24px; scroll-margin-top: 100px">
+<div style="display: flex; flex-direction: column; gap: 10px">
+<span class="eyebrow">Pesqueiros</span>
+<h2 id="pes-title" class="h2">4 na Costa da Caparica, 3 no estuário do Tejo</h2>
+<p class="lede">Registos de utilizadores do pesca-pt.com, sem data: dizem que alguém pescou ali, não que o peixe lá esteja hoje. Confirma acessos e sinalização no local.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 24px; align-items: start">
+<div style="display: flex; flex-direction: column; gap: 16px">
+<sc-for list="{{spotGroups}}" as="g" hint-placeholder-count="2">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<h3 style="font-size: 14px; letter-spacing: .08em; text-transform: uppercase; color: #4A5D6B; padding: 0 14px 6px">{{g.titulo}}</h3>
+<sc-for list="{{g.spots}}" as="s" hint-placeholder-count="3">
+<button class="spot-btn {{s.cls}}" aria-pressed="{{s.pressed}}" onClick="{{s.pick}}">
+<span style="flex: none; width: 30px; height: 30px; border-radius: 50%; background: #0F3B57; color: #fff; display: grid; place-items: center; font-weight: 600; font-size: 13px">{{s.n}}</span>
+<span style="display: flex; flex-direction: column; text-align: left"><span style="font-weight: 600; font-size: 15px">{{s.nome}}</span><span class="meta">{{s.peixeTxt}}</span></span>
+</button>
+</sc-for>
+</div>
+</sc-for>
+</div>
+<div style="position: relative; aspect-ratio: 2 / 3; max-height: 620px; border-radius: 20px; background: #0F3B57; overflow: hidden" role="img" aria-label="Carta de posições dos pesqueiros, sem linha de costa">
+<div style="position: absolute; top: 0; bottom: 0; left: 20.8%; border-left: 1px solid rgba(201,221,234,.3)"></div>
+<div style="position: absolute; top: 0; bottom: 0; left: 55.6%; border-left: 1px solid rgba(201,221,234,.3)"></div>
+<div style="position: absolute; top: 0; bottom: 0; left: 90.3%; border-left: 1px solid rgba(201,221,234,.3)"></div>
+<div style="position: absolute; left: 0; right: 0; top: 21.4%; border-top: 1px solid rgba(201,221,234,.3)"></div>
+<div style="position: absolute; left: 0; right: 0; top: 51.2%; border-top: 1px solid rgba(201,221,234,.3)"></div>
+<div style="position: absolute; left: 0; right: 0; top: 81%; border-top: 1px solid rgba(201,221,234,.3)"></div>
+<span style="position: absolute; left: 10px; top: calc(21.4% + 6px); font-size: 12px; color: #C9DDEA">38°45′ N</span>
+<span style="position: absolute; left: 10px; top: calc(51.2% + 6px); font-size: 12px; color: #C9DDEA">38°40′ N</span>
+<span style="position: absolute; left: 10px; top: calc(81% + 6px); font-size: 12px; color: #C9DDEA">38°35′ N</span>
+<span style="position: absolute; left: calc(20.8% + 6px); bottom: 10px; font-size: 12px; color: #C9DDEA">9°15′ O</span>
+<span style="position: absolute; left: calc(55.6% + 6px); bottom: 10px; font-size: 12px; color: #C9DDEA">9°10′ O</span>
+<span style="position: absolute; right: 16px; top: 14px; color: #fff; font-weight: 600; font-size: 13px; display: flex; flex-direction: column; align-items: center; gap: 4px">N<span style="width: 2px; height: 18px; background: #fff"></span></span>
+<div style="position: absolute; right: 16px; bottom: 34px; display: flex; flex-direction: column; align-items: flex-end; gap: 4px; color: #fff; font-size: 12px">5 km<span style="width: 24%; min-width: 60px; height: 2px; background: #fff"></span></div>
+<sc-for list="{{mapSpots}}" as="m" hint-placeholder-count="6"><button class="mpin {{m.cls}}" style="left: {{m.x}}%; top: {{m.y}}%" onClick="{{m.pick}}" aria-label="{{m.nome}}"><span>{{m.n}}</span></button></sc-for>
+</div>
+<article style="border: 1px solid #C9D7E1; border-radius: 20px; padding: 26px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; flex-direction: column; gap: 6px"><span class="eyebrow" style="color: #9A3D20">{{spot.zona}}</span><h3 style="font-size: 24px">{{spot.nome}}</h3><span class="meta" style="font-variant-numeric: tabular-nums">{{spot.coords}}</span></div>
+<div style="display: flex; flex-direction: column; gap: 8px"><span style="font-size: 14px; font-weight: 600">Peixe registado</span>
+<div style="display: flex; gap: 8px; flex-wrap: wrap"><sc-for list="{{spot.peixe}}" as="p" hint-placeholder-count="3"><sc-if value="{{p.link}}" hint-placeholder-val="{{ true }}"><button class="link-chip" onClick="{{p.open}}"><img src="{{p.thumb}}" alt="" style="width: 26px; height: 26px; border-radius: 50%; object-fit: cover">{{p.nome}}</button></sc-if><sc-if value="{{p.plain}}" hint-placeholder-val="{{ false }}"><span class="link-chip" style="cursor: default">{{p.nome}}</span></sc-if></sc-for></div></div>
+<div style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 14px; font-weight: 600">Isco</span><span>{{spot.isco}}</span></div>
+<p style="font-style: italic; color: #22394A">{{spot.nota}}</p>
+<div style="padding: 14px 16px; border-radius: 12px; background: #EEF3F7; font-size: 14px; line-height: 1.5">{{spot.regra}}</div>
+</article>
+</div>
+<p class="meta">Carta só com posições, a partir das coordenadas do guia; sem linha de costa, não serve para navegar. Regras do estuário: Portaria n.º 330/2026/1.</p>
+</section>
+
+<!-- MARÉS -->
+<section id="mares" class="panel" aria-labelledby="mar-title" style="padding: clamp(24px, 4vw, 44px); display: flex; flex-direction: column; gap: 24px; scroll-margin-top: 100px">
+<div style="display: flex; flex-direction: column; gap: 10px">
+<span class="eyebrow">Marés e janelas</span>
+<h2 id="mar-title" class="h2">Toca num dia para ver as horas e a forma da maré</h2>
+<p class="lede">Lança das 2 h antes às 2 h depois da preia-mar. TOP: a janela apanha o nascer ou o pôr do sol e o coeficiente é 70 ou mais.</p>
+</div>
+<div style="border: 1px solid #DCE6ED; border-radius: 20px; padding: 20px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; font-size: 13px; color: #4A5D6B">
+<span style="font-weight: 600; color: #0B2233">Coeficiente de maré, 9 a 31 de dezembro</span>
+<span style="display: flex; gap: 16px; flex-wrap: wrap"><span style="display: inline-flex; align-items: center; gap: 6px"><span style="width: 12px; height: 12px; border-radius: 3px; background: #C2703F"></span>70 ou mais</span><span style="display: inline-flex; align-items: center; gap: 6px"><span style="width: 12px; height: 12px; border-radius: 3px; background: #0F3B57"></span>abaixo de 70</span><span style="display: inline-flex; align-items: center; gap: 6px"><span style="font-size: 12px; font-weight: 600; color: #9A3D20">TOP</span>dia TOP</span></span>
+</div>
+<div style="overflow-x: auto"><div style="display: flex; gap: 3px; height: 230px; min-width: 1080px">
+<sc-for list="{{days}}" as="d" hint-placeholder-count="23">
+<button class="day {{d.cls}}" aria-pressed="{{d.pressed}}" aria-label="{{d.aria}}" onClick="{{d.pick}}">
+<span style="font-size: 12px; font-weight: 600; color: #9A3D20; height: 16px">{{d.topTxt}}</span>
+<span style="font-size: 12px; color: #4A5D6B; font-variant-numeric: tabular-nums">{{d.coef}}</span>
+<span class="bar" style="height: {{d.h}}px; background: {{d.color}}"></span>
+<span style="font-size: 12px; font-weight: 600">{{d.n}}</span>
+<span style="height: 16px; display: grid; place-items: center"><sc-if value="{{d.hasMoon}}" hint-placeholder-val="{{ false }}"><span title="{{d.moonLabel}}" style="width: 12px; height: 12px; border-radius: 50%; background: {{d.moonBg}}; box-shadow: inset 0 0 0 1.5px #0B2233"></span></sc-if></span>
+</button>
+</sc-for>
+</div></div>
+<p class="meta">Lua nova dia 9, quarto crescente 17, lua cheia 24, quarto minguante 30. Coeficiente alto = mais amplitude e correntes mais fortes: leva chumbada que agarre.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(400px, 100%), 1fr)); gap: 16px">
+<article style="border: 1px solid #DCE6ED; border-radius: 20px; padding: 24px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 12px"><div style="display: flex; flex-direction: column; gap: 4px"><span class="eyebrow">{{selDayTag}}</span><h3 style="font-size: 26px">{{sel.dia}} de dezembro</h3></div><span style="padding: 8px 14px; border-radius: 999px; font-weight: 600; font-size: 14px; background: {{sel.notaBg}}; color: {{sel.notaFg}}">{{sel.nota}}</span></div>
+<dl style="margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px 20px">
+<div><dt class="meta">Coeficiente</dt><dd style="margin: 0; font-weight: 600; font-size: 20px">{{sel.coef}}</dd></div>
+<div><dt class="meta">Nasce / põe o sol</dt><dd style="margin: 0; font-weight: 600">{{sel.sol}}</dd></div>
+<div><dt class="meta">Preia-mar</dt><dd style="margin: 0; font-weight: 600">{{sel.pmTxt}}</dd></div>
+<div><dt class="meta">Baixa-mar</dt><dd style="margin: 0; font-weight: 600">{{sel.bmTxt}}</dd></div>
+<div><dt class="meta">Janela 1</dt><dd style="margin: 0; font-weight: 600">{{sel.j1}}</dd></div>
+<div><dt class="meta">Janela 2</dt><dd style="margin: 0; font-weight: 600">{{sel.j2}}</dd></div>
+<div style="grid-column: 1 / -1"><dt class="meta">Apanha o nascer ou o pôr do sol?</dt><dd style="margin: 0; font-weight: 600">{{sel.luz}}</dd></div>
+</dl>
+<p class="meta">Alturas em metros, hora de Portugal continental. Janela 1 às 22 h ou 23 h começa na véspera; janela depois da meia-noite acaba no dia seguinte.</p>
+</article>
+<article style="border: 1px solid #DCE6ED; border-radius: 20px; padding: 24px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap"><h3 style="font-size: 18px">Forma da maré · {{sel.dia}}</h3><span class="meta" style="display: inline-flex; gap: 6px; align-items: center"><span style="width: 14px; height: 10px; background: #F3DCCF"></span>janela de lançamento</span></div>
+<svg viewBox="0 0 640 200" role="img" aria-label="Curva da maré do dia {{sel.dia}}" style="width: 100%; height: auto">
+<g font-size="12" fill="#4A5D6B" font-family="Inter, sans-serif"><text x="0" y="24">4 m</text><text x="0" y="58">3 m</text><text x="0" y="92">2 m</text><text x="0" y="126">1 m</text><text x="0" y="160">0 m</text></g>
+<g stroke="#E6EDF2"><line x1="36" x2="640" y1="20" y2="20"></line><line x1="36" x2="640" y1="54" y2="54"></line><line x1="36" x2="640" y1="88" y2="88"></line><line x1="36" x2="640" y1="122" y2="122"></line><line x1="36" x2="640" y1="156" y2="156"></line></g>
+<sc-for list="{{curve.wins}}" as="w" hint-placeholder-count="2"><rect x="{{w.x}}" width="{{w.w}}" y="14" height="142" fill="#F3DCCF"></rect></sc-for>
+<path d="{{curve.area}}" fill="#DCEAF3"></path>
+<path d="{{curve.line}}" fill="none" stroke="#0F3B57" stroke-width="2.5" stroke-linejoin="round"></path>
+<line x1="{{curve.sr}}" x2="{{curve.sr}}" y1="14" y2="156" stroke="#9A3D20" stroke-dasharray="3 3"></line>
+<line x1="{{curve.ss}}" x2="{{curve.ss}}" y1="14" y2="156" stroke="#9A3D20" stroke-dasharray="3 3"></line>
+<text x="{{curve.srT}}" y="172" font-size="12" fill="#9A3D20" font-family="Inter, sans-serif">nascer</text>
+<text x="{{curve.ssT}}" y="172" font-size="12" fill="#9A3D20" font-family="Inter, sans-serif">pôr</text>
+<g font-size="12" fill="#4A5D6B" font-family="Inter, sans-serif"><text x="36" y="194">00h</text><text x="181" y="194">06h</text><text x="326" y="194">12h</text><text x="471" y="194">18h</text><text x="606" y="194">24h</text></g>
+</svg>
+<p class="meta">Curva interpolada entre as preia-mares e baixa-mares da tábua (tablademareas.com): mostra a forma, não a altura exata a cada hora. Previsões para pesca, não para navegação.</p>
+</article>
+</div>
+</section>
+
+<!-- ISCOS -->
+<section id="iscos" class="panel" aria-labelledby="isc-title" style="padding: clamp(24px, 4vw, 44px); display: flex; flex-direction: column; gap: 24px; scroll-margin-top: 100px">
+<div style="display: flex; flex-direction: column; gap: 10px"><span class="eyebrow">Iscos</span><h2 id="isc-title" class="h2">11 iscos: para que peixe, como iscar e como conservar</h2><p class="lede">Escolhe um isco. Os peixes deste guia que aparecem na lista abrem a ficha.</p></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr)); gap: 24px; align-items: start">
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 10px">
+<sc-for list="{{baits}}" as="b" hint-placeholder-count="11"><button class="bait-card {{b.cls}}" aria-pressed="{{b.pressed}}" onClick="{{b.pick}}"><img src="{{b.img}}" alt="">{{b.short}}</button></sc-for>
+</div>
+<article style="border: 1px solid #C9D7E1; border-radius: 20px; padding: 24px; display: flex; flex-direction: column; gap: 16px">
+<div class="diagram" style="min-height: 150px"><img src="{{bait.img}}" alt="Desenho: {{bait.nome}}" style="max-width: 78%; max-height: 120px; width: auto; height: auto"></div>
+<h3 style="font-size: 22px">{{bait.nome}}</h3>
+<div style="display: flex; flex-direction: column; gap: 8px"><span style="font-size: 14px; font-weight: 600">Para</span><div style="display: flex; gap: 8px; flex-wrap: wrap"><sc-for list="{{bait.para}}" as="p" hint-placeholder-count="4"><sc-if value="{{p.link}}" hint-placeholder-val="{{ true }}"><button class="link-chip" onClick="{{p.open}}"><img src="{{p.thumb}}" alt="" style="width: 26px; height: 26px; border-radius: 50%; object-fit: cover">{{p.nome}}</button></sc-if><sc-if value="{{p.plain}}" hint-placeholder-val="{{ false }}"><span class="link-chip" style="cursor: default">{{p.nome}}</span></sc-if></sc-for></div></div>
+<dl style="margin: 0"><div class="field" style="grid-template-columns: 110px 1fr"><dt>Como iscar</dt><dd>{{bait.como}}</dd></div><div class="field" style="grid-template-columns: 110px 1fr"><dt>Conservar</dt><dd>{{bait.cons}}</dd></div></dl>
+</article>
+</div>
+<p class="meta">Orientações de praticantes, sem garantias. Ovas de peixe como isco são proibidas. Fontes: apesca.pt, decathlon.pt, pesca-pt.com, katembe.com.pt.</p>
+</section>
+
+<!-- MATERIAL E NÓS -->
+<section id="material" class="panel" aria-labelledby="mat-title" style="padding: clamp(24px, 4vw, 44px); display: flex; flex-direction: column; gap: 28px; scroll-margin-top: 100px">
+<div style="display: flex; flex-direction: column; gap: 10px"><span class="eyebrow">Material e nós</span><h2 id="mat-title" class="h2">Cana de 4,20 a 4,50 m, chumbada de 120 a 200 g</h2></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(400px, 100%), 1fr)); gap: 24px; align-items: start">
+<div style="border: 1px solid #DCE6ED; border-radius: 20px; padding: 8px 8px 2px; overflow-x: auto">
+<table class="tbl"><caption class="meta" style="text-align: left; padding: 10px 16px">Recomendações de praticantes (apesca.pt, pescaportugal.pt), não regras.</caption>
+<thead><tr><th scope="col">Peça</th><th scope="col">O que usar</th></tr></thead>
+<tbody>
+<tr><td>Cana</td><td>4,20 a 4,50 m, para lançar 100 a 200 g</td></tr>
+<tr><td>Carreto</td><td>Grande, com muita capacidade de linha</td></tr>
+<tr><td>Linha monofilamento</td><td>0,30 a 0,60 mm</td></tr>
+<tr><td>Linha entrançada</td><td>Acima de 0,20 mm</td></tr>
+<tr><td>Cabo de choque</td><td>Troço mais grosso junto ao chumbo</td></tr>
+<tr><td>Chumbada</td><td>120 a 200 g</td></tr>
+<tr><td>Anzóis</td><td>N.º 1, 1/0, 2/0 e 3/0 (haste longa tipo Aberdeen)</td></tr>
+<tr><td>Espeto / estaca</td><td>Alto, para fixar bem na areia</td></tr>
+</tbody></table>
+</div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 10px"><div class="diagram" style="height: 280px"><img src="assets/mont_vertical.png" alt="Esquema da montagem vertical, com estralhos a várias alturas e chumbada em baixo" style="display: block; max-height: 240px; max-width: 100%; width: auto; height: auto"></div><figcaption><strong>Vertical.</strong> <span class="meta">Estralhos a várias alturas: cobre várias profundidades e ajuda a fugir aos caranguejos.</span></figcaption></figure>
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 10px"><div class="diagram" style="height: 280px"><img src="assets/mont_rabeira.png" alt="Esquema da montagem rabeira, com um estralho comprido" style="display: block; max-height: 240px; max-width: 100%; width: auto; height: auto"></div><figcaption><strong>Rabeira.</strong> <span class="meta">Um estralho comprido: boa com corrente lateral. Evita com vento forte.</span></figcaption></figure>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 14px">
+<h3 style="font-size: 20px">Chumbadas</h3>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: 12px">
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 8px"><div class="diagram" style="height: 150px"><img src="assets/chumb_garra.png" alt="Chumbada de garra" style="display: block; max-height: 112px; max-width: 100%; width: auto; height: auto"></div><figcaption><strong>De garra.</strong> <span class="meta">Agarra na areia quando há corrente.</span></figcaption></figure>
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 8px"><div class="diagram" style="height: 150px"><img src="assets/chumb_piramidal.png" alt="Chumbada piramidal" style="display: block; max-height: 112px; max-width: 100%; width: auto; height: auto"></div><figcaption><strong>Piramidal.</strong> <span class="meta">Para fundos calmos.</span></figcaption></figure>
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 8px"><div class="diagram" style="height: 150px"><img src="assets/chumb_lisa.png" alt="Chumbada lisa" style="display: block; max-height: 112px; max-width: 100%; width: auto; height: auto"></div><figcaption><strong>Lisa.</strong> <span class="meta">Para fundos calmos.</span></figcaption></figure>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 14px">
+<h3 style="font-size: 20px">Anzóis</h3>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(360px, 100%), 1fr)); gap: 16px; align-items: start">
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 10px"><div class="diagram" style="padding: 24px"><img src="assets/anzol_anatomia.png" alt="Anatomia do anzol: argola, haste, abertura, bico, barbela e curva" style="width: 100%; max-width: 280px; height: auto"></div><figcaption class="meta">Números: até ao 1, quanto menor o número, maior o anzol (4, 2, 1). Depois vêm 1/0, 2/0, 3/0, e aí quanto maior o número, maior o anzol. Grande demais falha toques; pequeno demais abre, parte ou é engolido.</figcaption></figure>
+<div class="hook-grid">
+<sc-for list="{{hooks}}" as="h" hint-placeholder-count="10"><figure style="margin: 0; border: 1px solid #E6EDF2; border-radius: 14px; padding: 12px; display: flex; flex-direction: column; gap: 8px"><div style="height: 84px; display: grid; place-items: center"><img src="{{h.img}}" alt="Anzol {{h.nome}}" style="max-height: 84px; width: auto"></div><figcaption style="font-size: 14px; line-height: 1.45"><strong>{{h.nome}}.</strong> <span style="color: #3F5463">{{h.txt}}</span></figcaption></figure></sc-for>
+</div>
+</div>
+<p class="meta">Esquemas do guia, não à escala. Associações a peixes: orientações gerais (pesca-pt.com/anzois). Cada bico conta para o limite legal: confirma antes de usar triplos.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 14px">
+<h3 style="font-size: 20px">6 nós para a caixa</h3>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(340px, 100%), 1fr)); gap: 16px">
+<sc-for list="{{knots}}" as="k" hint-placeholder-count="6">
+<article style="border: 1px solid #DCE6ED; border-radius: 20px; padding: 20px; display: flex; flex-direction: column; gap: 14px">
+<div><h4 style="font-size: 18px">{{k.nome}}</h4><p class="meta">{{k.uso}}</p></div>
+<div class="diagram" style="background: #fff; min-height: 150px"><img src="{{k.img}}" alt="Esquema do {{k.nome}}" style="width: 100%; max-width: 360px; height: auto"></div>
+<ol style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px"><sc-for list="{{k.steps}}" as="s" hint-placeholder-count="4"><li style="display: flex; gap: 10px; font-size: 15px; line-height: 1.45"><span class="num" style="background: #0F3B57">{{s.n}}</span><span>{{s.t}}</span></li></sc-for></ol>
+</article>
+</sc-for>
+</div>
+<p class="meta">Passos conforme scoutlife.org, westmarine.com, bassresource.com e onthewater.com. Esquemas simplificados de uma fase do nó: segue os passos escritos e testa o nó a puxar antes de lançar.</p>
+</div>
+</section>
+
+<!-- LEIS -->
+<section id="leis" class="panel" aria-labelledby="lei-title" style="padding: clamp(24px, 4vw, 44px); display: flex; flex-direction: column; gap: 24px; scroll-margin-top: 100px">
+<div style="display: flex; flex-direction: column; gap: 10px"><span class="eyebrow">Leis sem juridiquês</span><h2 id="lei-title" class="h2">Licença desde 2 €; pescar sem ela custa de 200 a 2000 €</h2></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 14px">
+<div class="law" style="background: #F6F9FB"><h3>Licença obrigatória</h3><p>Pesca apeada: <strong>2 € (dia), 4 € (mês), 8 € (ano)</strong>. Tira-se no Multibanco: Pagamento de Serviços / Estado / Licença de Pesca Lúdica / Águas Marítimas e Salobras. Menores de 16 acompanhados por titular não precisam. Sem licença: coima de <strong>200 a 2000 €</strong>.</p></div>
+<div class="law" style="background: #F6F9FB"><h3>Canas e anzóis</h3><p><strong>No mar (praias oceânicas):</strong> até 3 canas ou linhas e 9 anzóis no total. <strong>No estuário do Tejo:</strong> máximo 2 canas ou linhas; a portaria prevê 3 anzóis por linha com abertura mínima de 8 mm.</p></div>
+<div class="law" style="background: #F6F9FB"><h3>Quanto podes levar</h3><p><strong>10 kg por dia</strong> de peixes e cefalópodes, sem contar o maior exemplar. Peixe abaixo da medida volta logo à água. Vender o peixe: não.</p></div>
+<div class="law" style="background: #F6F9FB"><h3>Distâncias</h3><p><strong>5 m</strong> de outro pescador (salvo se ele concordar). <strong>100 m</strong> de docas, portos de abrigo, estaleiros, aquiculturas e esgotos assinalados. <strong>No Tejo:</strong> 300 m de cais acostáveis e terminais; 100 m de pontões de atracação, rampas, fortes, faróis e unidades militares. Proibido nas docas, barras e canais balizados.</p></div>
+<div class="law" style="background: #F6E7E1; border-color: #EBCFC3"><h3 style="color: #8E3A21">Proibido apanhar (entre outros)</h3><p>Enguia, lampreia, sável, savelha, salmão, meros, lavagante, lagostas, raia-curva, peixe-lua e várias espécies de tubarão. Na dúvida, devolve.</p></div>
+<div class="law" style="background: #F6F9FB"><h3>Outras regras</h3><p>Luzes para atrair peixe: não (só com toneira ou em boias). Drones para levar o isco: não. Minhoca apanhada por ti: até 0,5 L por dia.</p></div>
+</div>
+<p class="meta">Resumo informativo, não substitui a lei nem os editais da Capitania do Porto de Lisboa. Fontes: FAQ Pesca Lúdica 2026 da DGRM e Portaria n.º 330/2026/1 (Tejo). Medidas mínimas: tabela de espécies da DGRM (comprimento total, da ponta do focinho à ponta da cauda).</p>
+</section>
+
+<!-- CTA -->
+<section class="on-dark" aria-labelledby="cta-title" style="border-radius: 28px; background: #0F3B57; color: #fff; padding: clamp(28px, 5vw, 56px); display: flex; flex-wrap: wrap; gap: 20px; align-items: center; justify-content: space-between">
+<div style="display: flex; flex-direction: column; gap: 10px; max-width: 640px"><h2 id="cta-title" class="h2">Vê a janela de hoje antes de sair</h2><p style="color: #C9DDEA">{{todayLabel}}: {{today.dia}} dez, coeficiente {{today.coef}}, {{today.nota}}. Próximo dia TOP: {{nextTop.dia}} dez ({{nextTop.sol}}).</p></div>
+<a class="btn btn-light" href="#mares">Ver marés de hoje</a>
+</section>
+</main>
+
+<footer style="padding: 48px 0 56px">
+<div class="page" style="display: flex; flex-direction: column; gap: 14px; font-size: 13px; line-height: 1.6; color: #4A5D6B">
+<span style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 600; font-size: 16px; color: #0B2233">Há Peixe na Linha? · Guia de surfcasting e pesca de costa</span>
+<p>Fichas do guia: IPMA, FishBase, Wikipédia (ferreira), pescadomar.webnode.pt, pesca-pt.com (choupa), apesca.pt, katembe.com.pt, casafavais.com, segredosdepesca.com. Sargos bicudo, veado, alcorraz e do-senegal: DGRM (medidas), IPMA ficha “Sargos” (2022), Wikipédia e FishBase. Pesqueiros: pesca-pt.com. Capturas: DGRM, relatório 9 (Grande Lisboa). Marés: tablademareas.com. Leis: DGRM e Portaria n.º 330/2026/1.</p>
+<p>Fotografias das espécies: Wikimedia Commons (autor e licença em cada ficha; imagens recortadas). Fotografias de ambiente: Pixabay. Desenhos e esquemas: guia “Há Peixe na Linha?”; perfil da praia redesenhado a partir do guia.</p>
+</div>
+</footer>
+
+<!-- DRAWER -->
+<sc-if value="{{drawerOpen}}" hint-placeholder-val="{{ false }}">
+<div class="drawer-wrap">
+<button class="scrim" aria-label="Fechar ficha" tabindex="-1" onClick="{{closeFish}}"></button>
+<div id="ficha" class="drawer" role="dialog" aria-modal="true" aria-labelledby="ficha-title" onKeyDown="{{drawerKey}}">
+<div style="position: sticky; top: 0; z-index: 2; display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 16px 12px 24px; background: rgba(255,255,255,.96); border-bottom: 1px solid #E6EDF2">
+<span class="eyebrow">{{fish.grupoNome}}</span>
+<button id="ficha-close" class="icon-btn" aria-label="Fechar ficha" onClick="{{closeFish}}"><span class="tt" aria-hidden="true" style="bottom: auto; top: calc(100% + 8px)">Fechar</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+</div>
+<sc-if value="{{fish.hasPhoto}}" hint-placeholder-val="{{ true }}">
+<figure style="margin: 0"><div style="aspect-ratio: 3 / 2; background: #DCEAF3"><img src="{{fish.photo}}" alt="Fotografia: {{fish.nome}}" style="width: 100%; height: 100%; object-fit: cover; display: block"></div>
+<figcaption class="meta" style="padding: 8px 24px 0">{{fish.credNota}}Foto: {{fish.credAutor}} · {{fish.credLic}} · <a href="{{fish.credUrl}}" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption></figure>
+</sc-if>
+<div style="padding: 20px 24px 28px; display: flex; flex-direction: column; gap: 18px">
+<div style="display: flex; flex-direction: column; gap: 4px"><h2 id="ficha-title" style="font-size: 34px; letter-spacing: -0.02em">{{fish.nome}}</h2><span class="sci" style="font-size: 16px">{{fish.sci}}</span></div>
+<div style="display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap"><span style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 40px; font-weight: 600; color: #9A3D20; line-height: 1.1">{{fish.minBig}}</span><span style="font-size: 14px; color: #22394A">medida mínima (DGRM)</span></div>
+<sc-if value="{{fish.hasMin}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<div style="position: relative; height: 12px; border-radius: 6px; background: #EEF3F7; overflow: hidden"><div style="height: 100%; width: {{fish.minPct}}%; background: #C2703F; border-radius: 6px 0 0 6px; transform-origin: left; animation: growx 300ms cubic-bezier(.16,1,.3,1) both"></div></div>
+<div style="display: flex; justify-content: space-between; font-size: 12px; color: #4A5D6B; font-variant-numeric: tabular-nums"><span>0</span><span>15</span><span>30</span><span>45</span><span>60 cm</span></div>
+</div>
+</sc-if>
+<sc-if value="{{fish.hasNota}}" hint-placeholder-val="{{ false }}"><p style="padding: 12px 14px; border-radius: 12px; background: #EEF3F7; font-size: 15px">{{fish.nota}}</p></sc-if>
+<sc-if value="{{fish.hasImg}}" hint-placeholder-val="{{ true }}"><div class="diagram"><img src="{{fish.img}}" alt="Desenho do guia: {{fish.nome}}" style="width: 100%; max-width: 380px; height: auto"></div></sc-if>
+<dl style="margin: 0"><sc-for list="{{fish.fields}}" as="x" hint-placeholder-count="6"><div class="field"><dt>{{x.label}}</dt><dd class="{{x.cls}}">{{x.text}}</dd></div></sc-for></dl>
+<div style="display: flex; flex-direction: column; gap: 10px"><h3 style="font-size: 16px">Onde já foi registado</h3>
+<sc-if value="{{fish.hasSpots}}" hint-placeholder-val="{{ true }}"><div style="display: flex; gap: 8px; flex-wrap: wrap"><sc-for list="{{fish.spots}}" as="s" hint-placeholder-count="3"><a class="link-chip" href="#pesqueiros" onClick="{{s.go}}">{{s.nome}}</a></sc-for></div></sc-if>
+<sc-if value="{{fish.noSpots}}" hint-placeholder-val="{{ false }}"><p class="muted" style="font-size: 14px">Sem registo nos pesqueiros deste guia.</p></sc-if>
+</div>
+<sc-if value="{{fish.hasBaits}}" hint-placeholder-val="{{ true }}"><div style="display: flex; flex-direction: column; gap: 10px"><h3 style="font-size: 16px">Iscos indicados</h3><div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 8px"><sc-for list="{{fish.baits}}" as="b" hint-placeholder-count="4"><div style="display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 10px 6px; border-radius: 12px; background: #EEF3F7; font-size: 13px; font-weight: 600; text-align: center"><img src="{{b.img}}" alt="" style="height: 26px; width: auto; max-width: 100%">{{b.short}}</div></sc-for></div><span class="meta">{{fish.baitSrc}}</span></div></sc-if>
+<sc-if value="{{fish.hasAnzol}}" hint-placeholder-val="{{ false }}"><div style="display: flex; flex-direction: column; gap: 6px"><h3 style="font-size: 16px">Anzol</h3><p style="font-size: 15px">{{fish.anzol}}</p></div></sc-if>
+<sc-if value="{{fish.hasStats}}" hint-placeholder-val="{{ false }}"><div style="display: flex; flex-direction: column; gap: 6px; padding: 16px; border-radius: 14px; background: #EEF3F7"><h3 style="font-size: 16px">Na Grande Lisboa</h3><p style="font-size: 15px">{{fish.stats}}</p><span class="meta">DGRM, relatório 9, todas as modalidades e toda a região.</span></div></sc-if>
+<p class="meta" style="padding-top: 12px; border-top: 1px solid #E6EDF2"><strong>Fontes:</strong> {{fish.fonte}}</p>
+</div>
+<div style="position: sticky; bottom: 0; display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 12px 16px; background: rgba(255,255,255,.96); border-top: 1px solid #E6EDF2">
+<button class="btn btn-ghost" style="min-height: 44px; padding: 0 16px; font-size: 14px" onClick="{{prevFish}}">← {{fish.prevNome}}</button>
+<span class="meta" style="font-variant-numeric: tabular-nums">{{fish.pos}}</span>
+<button class="btn btn-primary" style="min-height: 44px; padding: 0 16px; font-size: 14px" onClick="{{nextFish}}">{{fish.nextNome}} →</button>
+</div>
+</div>
+</div>
+</sc-if>
+</div>
+</x-dc></template>
+<script src="dc-mini.js"></script>
+<script>
+
+var B = 'assets/';
+var IMG = {
+  robalo: 'robalo.webp', baila: 'baila.webp', sargo: 'sargo.webp', safia: 'safia.webp',
+  dourada: 'dourada.webp', ferreira: 'ferreira.webp', choupa: 'choupa.webp', corvina: 'corvina.webp',
+  linguado: 'linguado.webp', solha: 'solha.webp', safio: 'safio.webp', carapau: 'carapau.webp',
+  tainha: 'tainha.webp', casulo: 'casulo.webp', coreana: 'coreana.webp', ganso: 'ganso.webp',
+  sardinha: 'sardinha.webp', cavala: 'cavala.webp', choco: 'choco.webp', lingueirao: 'lingueirao.webp',
+  ameijoa: 'ameijoa.webp', mexilhao: 'mexilhao.webp', camarao: 'camarao.webp', caranguejo: 'caranguejo.webp'
+};
+var PH = {
+  alcorraz: 'alcorraz_foto.webp', baila: 'baila_foto.webp', bicudo: 'bicudo_foto.webp', choupa: 'choupa_foto.webp',
+  corvina: 'corvina_foto.webp', dourada: 'dourada_foto.webp', ferreira: 'ferreira_foto.webp', linguado: 'linguado_foto.webp',
+  robalo: 'robalo_foto.webp', safia: 'safia_foto.webp', safio: 'safio_foto.webp', sargo: 'sargo_foto.webp',
+  solha: 'solha_foto.webp', tainha: 'tainha_foto.webp', veado: 'veado_foto.webp', carapau: 'carapau_foto.webp',
+  senegal: 'senegal_foto.webp'
+};
+var CR = {
+  robalo: ['Miguel Mendez', 'CC BY 2.0', 'Sealife,_Bray,_Ireland._(6985874908).jpg', 'Em aquário. '],
+  baila: ['Fernando Lisón Martín', 'CC BY-SA 2.5 ES', 'Dicentrarchus_punctatus.jpg'],
+  sargo: ['Diego Delso', 'CC BY-SA 4.0', 'Sargo_común_(Diplodus_sargus),_Madeira,_Portugal,_2019-05-31,_DD_29.jpg'],
+  safia: ['Diego Delso', 'CC BY-SA 4.0', 'Mojarra_(Diplodus_vulgaris),_Parque_natural_de_la_Arrábida,_Portugal,_2020-07-31,_DD_20.jpg', 'Arrábida. '],
+  bicudo: ['Julien Renoult', 'CC BY 4.0', 'Diplodus_puntazzo_87357945.jpg'],
+  veado: ['Diego Delso', 'CC BY-SA 4.0', 'Sargo_real_(Diplodus_cervinus),_franja_marina_Teno-Rasca,_Tenerife,_España,_2022-01-09,_DD_49.jpg'],
+  alcorraz: ['Roberto Pillon', 'CC BY 3.0', 'Diplodus_annularis_Minorca.jpg'],
+  senegal: ['Franz Steindachner', 'Domínio público', 'Diplodus_bellottii_-_Steindachner.jpg', 'Ilustração científica de 1882 (não há fotografia nítida livre). '],
+  dourada: ['Julien Renoult', 'CC BY 4.0', "Sparus_aurata,_Alpes-Maritimes,_Provence-Alpes-Côte_d'Azur,_FR_imported_from_iNaturalist_photo_207799710.jpg"],
+  ferreira: ['Marrabbio2', 'CC BY 3.0', 'Mormora.jpg', 'Em aquário. '],
+  choupa: ['Diego Delso', 'CC BY-SA 4.0', 'Chopa_(Spondyliosoma_cantharus),_Parque_natural_de_la_Arrábida,_Portugal,_2020-07-21,_DD_57.jpg', 'Arrábida. '],
+  corvina: ['Dguendel', 'CC BY 4.0', 'Lisbon,_Oceanarium,_Argyrosomus_regius.JPG', 'Oceanário de Lisboa. '],
+  linguado: ['Hans Hillewaert', 'CC BY-SA 4.0', 'Solea_solea_1.jpg'],
+  solha: ['Hans Hillewaert', 'CC BY-SA 4.0', 'Platichthys_flesus_1.jpg'],
+  safio: ['West Brom 4ever', 'Domínio público', 'European_conger.jpg'],
+  carapau: ['Diego Delso', 'CC BY-SA 4.0', 'Jurel_(Trachurus_trachurus),_Parque_natural_de_la_Arrábida,_Portugal,_2023-07-28,_DD_42.jpg', 'Arrábida. '],
+  tainha: ['Roberto Pillon', 'CC BY 3.0', 'Chelon_labrosus.jpg', 'Chelon labrosus, uma das tainhas. ']
+};
+var SD = 'sem dado nas fontes consultadas.';
+var FG = 'guia “Há Peixe na Linha?” (IPMA, FishBase, Wikipédia, pescadomar, pesca-pt, apesca, katembe, casafavais, segredosdepesca). Medida: DGRM.';
+var GROUPS = [
+  { id: 'sargos', nome: 'Sargos' }, { id: 'robalos', nome: 'Robalo e baila' }, { id: 'espar', nome: 'Dourada e outros esparídeos' },
+  { id: 'pedra', nome: 'Estuário e areia' }, { id: 'baixo', nome: 'Fundo e noite' }, { id: 'tainha', nome: 'A resistente' }
+];
+var FISH = [
+  { id: 'sargo', nome: 'Sargo-legítimo', curto: 'Sargo', sci: 'Diplodus sargus', g: 'sargos', min: 17,
+    rec: 'prateado, bandas verticais escuras que somem nos maiores, mancha junto à cauda.', onde: 'rocha, por vezes areia, até 50 m.',
+    come: 'amêijoa, berbigão, camarão, lingueirão, minhocas, caranguejo, mexilhão.', repro: 'abril a junho.', alt: 'todo o ano; muitos preferem o inverno. Os maiores, em marés vivas junto à rocha.',
+    nota: 'Não confundir com o sargo-veado, cujo mínimo é 27 cm.', spots: ['cova', 'saojoao', 'pontoes', 'dafundo'], baits: ['casulo', 'coreana', 'sardinha', 'choco', 'lingueirao', 'ameijoa', 'mexilhao', 'camarao', 'caranguejo'], bsrc: 'm',
+    anzol: 'Para sargo, anzóis pequenos (katembe.com.pt).', stats: '77 % dos pescadores dizem ter apanhado sargo em 12 meses; capturas totais estimadas de 393 t (cerca de 250 t na pesca apeada). No outono as capturas sobem.', fonte: FG },
+  { id: 'safia', nome: 'Safia (sargo-safia)', curto: 'Safia', sci: 'Diplodus vulgaris', g: 'sargos', min: 17,
+    rec: 'mancha escura grande na nuca e anel escuro junto à cauda. Sem as bandas do legítimo.', onde: 'fundos de rocha, às vezes areia, quase sempre até 30 m.',
+    come: 'crustáceos, minhocas e moluscos.', repro: SD, alt: SD, spots: [], baits: [], fonte: FG },
+  { id: 'bicudo', nome: 'Sargo-bicudo', curto: 'Bicudo', sci: 'Diplodus puntazzo', g: 'sargos', min: 22, img: null,
+    rec: 'focinho pontiagudo; 6 ou 7 barras verticais na parte de cima do corpo, alternadamente escuras e claras (podem desaparecer depois de morto); barra escura que quase rodeia o pedúnculo da cauda; mancha escura na base da peitoral; margem da cauda negra.',
+    onde: 'águas costeiras e salobras, em fundos de rocha ou areia, até 150 m (sobretudo até 60 m). Os adultos aparecem muitas vezes na rebentação. Menos frequente na costa atlântica ibérica.',
+    come: 'algas, vermes, moluscos e camarões.', repro: 'fim do verão e outono.', alt: SD, tam: 'comum 30 cm; máximo publicado 60 cm.',
+    nota: 'Difere do sargo-legítimo pelo focinho mais pontiagudo e pelo número de dentes molares (IPMA).', spots: [], baits: [],
+    fonte: 'medida: DGRM, tabela de espécies (peixes). Sinais: IPMA, ficha “Sargos” (2022), e Wikipédia (Diplodus puntazzo). Habitat, alimentação, reprodução e tamanho: FishBase.' },
+  { id: 'veado', nome: 'Sargo-veado', curto: 'Veado', sci: 'Diplodus cervinus', g: 'sargos', min: 27, img: null,
+    rec: 'corpo oval e alto; prateado ou cinzento-dourado com 5 barras verticais escuras e largas; zona escura à volta dos olhos e faces; ponta do focinho escura; lábios grossos; pequena mancha escura no topo da base da peitoral; barbatanas pélvicas escuras.',
+    onde: 'fundos de rocha da plataforma, dos 30 aos 80 m, e até 300 m em fundos de lodo. Anda em grupos de 4 ou 5.', come: 'omnívoro: pequenos invertebrados e algas.', repro: SD, alt: SD, tam: 'comum 35 cm; máximo publicado 55 cm.',
+    nota: 'A medida mínima mais alta dos sargos: 27 cm.', spots: [], baits: [],
+    fonte: 'medida: DGRM. Sinais: Wikipédia (Diplodus cervinus). Habitat, alimentação e tamanho: FishBase.' },
+  { id: 'alcorraz', nome: 'Sargo-alcorraz (mucharra)', curto: 'Alcorraz', sci: 'Diplodus annularis', g: 'sargos', min: 14, img: null,
+    rec: 'sem listas transversais no corpo do adulto; prateado-acinzentado com tom amarelado; anel escuro quase completo no pedúnculo da cauda, logo atrás das barbatanas dorsal e anal; barbatanas pélvicas amareladas. Os juvenis têm barras escuras e o anel completo.',
+    onde: 'dos 0 aos 90 m, em fundos de rocha, areia e pradarias marinhas.', come: SD, repro: SD, alt: SD, tam: 'comum 13 cm; máximo publicado 28 cm.',
+    nota: 'Não tem mancha no início da linha lateral, ao contrário do sargo-do-senegal (IPMA).', spots: [], baits: [],
+    fonte: 'medida: DGRM (“sargo mucharra alcorraz”). Sinais: IPMA, ficha “Sargos” (2022), e Wikipédia (Diplodus annularis).' },
+  { id: 'senegal', nome: 'Sargo-do-senegal (mucharra-branca)', curto: 'Do-senegal', sci: 'Diplodus bellottii', g: 'sargos', min: 12, img: null,
+    rec: 'sem listas transversais no corpo; mancha no início da linha lateral.', onde: 'plataforma continental até 100 m, sobretudo dos 30 aos 50 m, em vários tipos de fundo; por vezes em grandes cardumes.',
+    come: 'pequenos moluscos e crustáceos do fundo.', repro: SD, alt: SD, tam: 'comum 15 cm de comprimento padrão; máximo 30 cm.',
+    nota: 'A FishBase dá Cádis (Espanha) como limite norte da distribuição: na zona deste guia deve ser raro.', spots: [], baits: [],
+    fonte: 'medida: DGRM (“sargo mucharra branca”). Sinais: IPMA, ficha “Sargos” (2022). Habitat, distribuição e tamanho: FishBase.' },
+  { id: 'robalo', nome: 'Robalo-legítimo', curto: 'Robalo', sci: 'Dicentrarchus labrax', g: 'robalos', min: 36,
+    rec: 'esguio, duas barbatanas dorsais separadas, mancha escura difusa no opérculo.', onde: 'costa e estuários, areia e pedra baixa, rebentação com espuma.',
+    come: 'sardinha, caranguejo, camarão, lula, polvo, lingueirão, casulo, ganso, mexilhão e amostras.', repro: 'janeiro a março, segundo uma fonte.',
+    alt: 'de novembro a abril, de dia e na vazante (uma fonte). Outra indica outubro a março no Tejo. Dezembro conta.', nota: 'Captura comunicada na app RecFishing.',
+    spots: ['saojoao', 'pontoes', 'fonte', 'dafundo', 'torre', 'parque'], baits: ['casulo', 'coreana', 'ganso', 'sardinha', 'choco', 'lingueirao', 'mexilhao', 'camarao', 'caranguejo'], bsrc: 'm',
+    anzol: 'Japonês e wide gape aparecem associados ao robalo (orientação geral, pesca-pt.com).',
+    stats: '47 % dos pescadores dizem ter apanhado robalo em 12 meses; capturas totais estimadas de 270 t (cerca de 251 t na pesca apeada). A maioria pesa até 1 kg (74 % no outono).', fonte: FG },
+  { id: 'baila', nome: 'Baila', sci: 'Dicentrarchus punctatus', g: 'robalos', min: null,
+    rec: 'parece um robalo, com pintas escuras no dorso e flancos e uma mancha negra nítida no opérculo.', onde: 'fundos de areia, vasa e rocha; também entra em rios. Comum com cerca de 30 cm.',
+    come: 'sobretudo camarões e moluscos, e algum peixe.', repro: SD, alt: SD, nota: 'Medida mínima a confirmar: não consta da tabela da DGRM.', spots: ['dafundo'], baits: [], fonte: FG },
+  { id: 'dourada', nome: 'Dourada', sci: 'Sparus aurata', g: 'espar', min: 19,
+    rec: 'faixa dourada entre os olhos e mancha escura no início da linha lateral.', onde: 'areia e rocha com algas, perto da costa.',
+    come: 'caranguejo mole, sardinha, lingueirão, amêijoa, camarão, casulo.', repro: 'dezembro, segundo uma fonte.', alt: 'uma fonte aponta a primavera, e o verão em Cascais e no Algarve.',
+    nota: 'Em Portugal só há uma espécie chamada dourada.', spots: ['cova'], baits: ['casulo', 'coreana', 'sardinha', 'lingueirao', 'ameijoa', 'camarao', 'caranguejo'], bsrc: 'm', stats: 'Capturas totais estimadas de 111 t na Grande Lisboa.', fonte: FG },
+  { id: 'ferreira', nome: 'Ferreira', sci: 'Lithognathus mormyrus', g: 'espar', min: 15,
+    rec: 'prateada, focinho comprido e cerca de 14 bandas verticais finas.', onde: 'areia e vasa, baías e estuários.',
+    come: 'minhocas, bivalves, caranguejos e outros bichos do fundo; ganso.', repro: 'muda de macho para fêmea com a idade.', alt: SD, spots: [], baits: ['ganso'], bsrc: 'p', fonte: FG },
+  { id: 'choupa', nome: 'Choupa', sci: 'Spondyliosoma cantharus', g: 'espar', min: 23,
+    rec: 'cinzenta prateada, riscas amareladas interrompidas nos flancos, corpo oval.', onde: 'rocha, areia e pradarias marinhas. Muitas vezes em cardume.',
+    come: 'casulo, minhoca, amêijoa, camarão, lingueirão.', repro: 'aproxima-se da costa de janeiro a maio ou junho.', alt: 'a aproximação à costa começa em janeiro.', spots: [], baits: ['ganso', 'lingueirao', 'ameijoa'], bsrc: 'p', fonte: FG },
+  { id: 'corvina', nome: 'Corvina-legítima', curto: 'Corvina', sci: 'Argyrosomus regius', g: 'pedra', min: 42,
+    rec: 'boca grande e oblíqua, laranja-amarelada por dentro.', onde: 'areia ou cascalho, de 5 a 50 m ou mais.',
+    come: 'caranguejo vivo, camarão, sardinha, lula, choco.', repro: 'no verão, entrando em zonas de estuário.', alt: SD, nota: 'Se aparecer, é dia de festa.',
+    spots: ['torre', 'parque'], baits: ['casulo', 'sardinha', 'choco', 'camarao', 'caranguejo'], bsrc: 'm', anzol: 'Carlisle e beak aparecem associados à corvina (orientação geral, pesca-pt.com).', fonte: FG },
+  { id: 'linguado', nome: 'Linguado', sci: 'Solea solea', g: 'pedra', min: 24,
+    rec: 'oval, os dois olhos no lado direito, mancha escura na ponta da peitoral.', onde: 'areia, meio enterrado, da beirinha ao fundo.',
+    come: 'ganso, casulo, minhoca e bivalves.', repro: 'primavera e verão.', alt: SD, spots: ['cova', 'saojoao', 'dafundo', 'parque'], baits: ['casulo', 'coreana', 'ganso', 'sardinha'], bsrc: 'm', fonte: FG },
+  { id: 'solha', nome: 'Solha-das-pedras', curto: 'Solha', sci: 'Platichthys flesus', g: 'baixo', min: 22,
+    rec: 'quase em losango, verde-acastanhada, fila de tubérculos ósseos junto às barbatanas.', onde: SD, come: SD, repro: SD, alt: SD, nota: 'A solha-legítima é 27 cm.', spots: [], baits: [], fonte: FG },
+  { id: 'safio', nome: 'Safio (congro)', curto: 'Safio', sci: 'Conger conger', g: 'baixo', min: 58,
+    rec: 'corpo de enguia, cinzento, barbatana a contornar a cauda.', onde: 'fundos de rocha, em tocas.',
+    come: 'sardinha, lula, cavala, choco.', repro: SD, alt: 'come de noite.', spots: ['dafundo'], baits: ['casulo', 'sardinha', 'cavala'], bsrc: 'p', anzol: 'Anzol grande, 8/0 ou mais (katembe.com.pt), e baixada resistente.', fonte: FG },
+  { id: 'carapau', nome: 'Carapau', sci: 'Trachurus trachurus', g: 'baixo', min: 15,
+    rec: 'olho grande e fila de escudos duros ao longo da linha lateral.', onde: 'grandes cardumes junto a zonas costeiras de areia.',
+    come: 'camarão, pedaços de peixe, amostras.', repro: 'primavera e verão.', alt: SD, spots: [], baits: [], fonte: FG },
+  { id: 'tainha', nome: 'Tainha', sci: 'Família Mugilidae', g: 'tainha', min: 20,
+    rec: 'corpo cilíndrico, escamas grandes, riscas ao comprido.', onde: 'costa, estuários e rios. O Tejo é sugerido.',
+    come: 'casulo, ganso, camarão, filete de sardinha, bolas de pão.', repro: 'as fontes divergem.', alt: 'pesca-se todo o ano.', spots: [], baits: [], fonte: FG }
+];
+var BAITS = [
+  { id: 'casulo', nome: 'Casulo', para: ['robalo', 'corvina', 'sargo', 'dourada', 'linguado', 'safio'], como: 'com agulha, a começar pela cabeça, duas minhocas a tapar o anzol. Três para peixe maior.', cons: 'no tubo original, embrulhado em jornal, ou descascado e congelado em água salgada.' },
+  { id: 'coreana', nome: 'Coreana (ganso coreano)', short: 'Coreana', para: ['robalo', 'dourada', 'sargo', 'peixes chatos'], como: 'atravessar pela cabeça, para se mexer na água. É frágil em lançamentos fortes.', cons: 'usar viva.' },
+  { id: 'ganso', nome: 'Ganso (ganso nacional)', short: 'Ganso', para: ['linguado', 'ferreira', 'besugo', 'sargueta', 'choupa'], como: 'mais rijo que a coreana.', cons: 'aguenta alguns dias no frigorífico.' },
+  { id: 'sardinha', nome: 'Sardinha', para: ['robalo', 'sargo', 'dourada', 'safio', 'peixes chatos'], como: 'inteira, em metades, filetes ou pedaços. Também serve de engodo.', cons: 'usar fresca.' },
+  { id: 'cavala', nome: 'Cavala ou sarda', short: 'Cavala', para: ['sargo', 'outros esparídeos', 'safio'], como: 'para sargo, filete de uns 7 por 2 cm em V, atravessado uma vez pela ponta. Cabeças e rabos para safio.', cons: 'fresca. Perde força ao fim de um dia ou ao sol.' },
+  { id: 'choco', nome: 'Choco e lula', short: 'Choco/lula', para: ['robalo', 'corvina', 'sargo'], como: 'em tiras, ou inteiros se forem pequenos. Aguentam bem o lançamento.', cons: 'usar frescos.' },
+  { id: 'lingueirao', nome: 'Lingueirão (navalha)', short: 'Lingueirão', para: ['sargo', 'dourada', 'choupa', 'pargo'], como: 'inteiro ou em pedaços à medida do anzol.', cons: 'fresco. Se congelado, cobrir com sal grosso ao descongelar.' },
+  { id: 'ameijoa', nome: 'Amêijoa e berbigão', short: 'Amêijoa', para: ['sargo', 'dourada', 'choupa', 'pargo'], como: 'só o miolo, preso com fio elástico fino.', cons: 'congelar com um pouco de sal.' },
+  { id: 'mexilhao', nome: 'Mexilhão', para: ['sargo', 'robalo'], como: 'tirar as barbas, iscar primeiro as partes duras e acabar na mole. Ferrar depressa.', cons: 'usar fresco.' },
+  { id: 'camarao', nome: 'Camarão (o pequeno é a camarinha)', short: 'Camarão', para: ['robalo', 'sargo', 'dourada'], como: 'com ou sem casca, em pedaços que tapem o anzol. A camarinha vai viva.', cons: 'fresco ou congelado.' },
+  { id: 'caranguejo', nome: 'Caranguejo (como o pilado)', short: 'Caranguejo', para: ['robalo', 'dourada', 'corvina'], como: 'pilado vivo, a entrar pelo olho. No de dois cascos, tirar o primeiro.', cons: 'de preferência vivo.' }
+];
+var HOOKS = [
+  ['Aberdeen', 'anzol_aberdeen.png', 'Arame fino, uso geral. Muito usado para peixes chatos.'],
+  ['Porta-isco', 'anzol_portaisco.png', 'Farpas na haste que não deixam o isco escorregar.'],
+  ["O'Shaughnessy", 'anzol_oshaughnessy.png', 'Arame grosso e forte, para peixes maiores.'],
+  ['Circle', 'anzol_circle.png', 'Haste curta, bico virado para dentro. Não é preciso ferrar.'],
+  ['Japonês', 'anzol_japones.png', 'Usado em competição. Associado ao robalo.'],
+  ['Carlisle', 'anzol_carlisle.png', 'Haste longa contra dentes. Associado à corvina.'],
+  ['Beak', 'anzol_beak.png', 'Bico curvo e muito forte. Associado à corvina.'],
+  ['Wide gape', 'anzol_widegape.png', 'Abertura larga, o isco vivo mexe mais. Robalo.'],
+  ['Octopus', 'anzol_octopus.png', 'Haste curta. Indicado para iscos em pasta.'],
+  ['Fateixa (triplo)', 'anzol_fateixa.png', 'Três bicos. Iscos moles ou artificiais.']
+];
+var KNOTS = [
+  { nome: 'Nó Palomar', img: 'knot_palomar.png', uso: 'Linha ao anzol de argola ou ao destorcedor. Rápido.', steps: ['Dobra a ponta da linha, fazendo uma laçada, e passa-a pela argola.', 'Dá um nó simples, folgado, com a linha dobrada.', 'Passa o anzol por dentro da laçada.', 'Molha, puxa as duas pontas até apertar e corta o excesso.'] },
+  { nome: 'Nó Clinch melhorado', img: 'knot_clinch.png', uso: 'Linha ao anzol de argola.', steps: ['Passa a linha pela argola.', 'Enrola a ponta 5 a 7 vezes à volta da linha.', 'Mete a ponta na pequena laçada junto à argola e depois na laçada grande que se formou.', 'Molha, aperta devagar e corta o excesso.'] },
+  { nome: 'Nó Uni (Uniknot)', img: 'knot_uni.png', uso: 'Anzol ou destorcedor. Muito versátil.', steps: ['Passa a linha pela argola.', 'Volta com a ponta ao lado da linha, formando uma laçada.', 'Enrola a ponta 5 a 7 vezes à volta das duas linhas, por dentro da laçada (mais voltas com entrançado).', 'Molha, aperta as voltas, desliza o nó até à argola e corta.'] },
+  { nome: 'Empate de anzol (nó Snell)', img: 'knot_snell.png', uso: 'Para empatar anzóis, incluindo os de pata. Tração direita.', steps: ['Passa a linha duas vezes pela argola, formando uma laçada ao lado do anzol.', 'Enrola a laçada 5 a 10 vezes à volta da haste.', 'Segura as voltas com os dedos.', 'Molha, puxa até as voltas ficarem firmes e corta.'] },
+  { nome: 'Laçada de cirurgião', img: 'knot_cirurgiao.png', uso: 'Faz uma laçada na ponta da linha (para ligar estralhos).', steps: ['Dobra a ponta da linha sobre si mesma.', 'Dá um nó simples com a linha dobrada.', 'Passa a laçada outra vez pelo mesmo nó.', 'Molha, aperta e corta a ponta.'] },
+  { nome: 'Nó de sangue (Blood)', img: 'knot_sangue.png', uso: 'Une duas linhas.', steps: ['Põe as duas pontas lado a lado, em sentidos opostos.', 'Enrola cada ponta pelo menos 5 vezes à volta da outra linha.', 'Volta com as duas pontas ao meio e passa-as pela abertura, em sentidos opostos.', 'Molha, puxa as duas linhas e corta. Alternativa: Uni duplo (um nó Uni com cada linha à volta da outra).'] }
+];
+var REG_MAR = 'Mar aberto: até 3 canas ou linhas e 9 anzóis no total.';
+var REG_TEJO = 'Estuário do Tejo: máximo 2 canas; 300 m de cais acostáveis; 100 m de pontões de atracação, rampas, fortes e faróis.';
+var SPOTS = [
+  { id: 'cova', z: 'costa', nome: 'Cova do Vapor / Trafaria', zona: 'Costa da Caparica · foz do Tejo', lat: [38, 39, 54], lon: [9, 15, 24], peixe: ['linguado', 'sargo', 'dourada'], isco: 'sardinha, caranguejo, camarão.', nota: 'Na foz: confirma de que lado da linha do estuário estás antes de montar a terceira cana.', regra: 'Para dentro da linha Torre do Bugio – Forte de São Julião aplicam-se as regras do estuário, mais apertadas. ' + REG_TEJO },
+  { id: 'saojoao', z: 'costa', nome: 'Praia de São João', zona: 'Costa da Caparica · mar aberto', lat: [38, 39, 33], lon: [9, 15, 23], peixe: ['robalo', 'sargo', 'linguado'], isco: 'casulo.', nota: 'Surfcasting. Areia, horizonte e tempo para rever decisões de vida.', regra: REG_MAR },
+  { id: 'pontoes', z: 'costa', nome: 'Pontões da Costa e da praia Nívea', zona: 'Costa da Caparica · mar aberto', lat: null, peixe: ['robalo', 'sargo'], isco: 'casulo e coreana.', nota: 'À boia ou com amostra. A rocha molhada não distingue doutorados de principiantes.', regra: REG_MAR + ' Sem coordenadas no guia: não aparece na carta.' },
+  { id: 'fonte', z: 'costa', nome: 'Praia da Fonte da Telha', zona: 'Costa da Caparica · mar aberto', lat: [38, 33, 37], lon: [9, 11, 28], peixe: ['robalo'], isco: 'casulo.', nota: 'Robalo de fundo. O mais a sul da lista. Bom para quem prefere conversar só com o mar.', regra: REG_MAR },
+  { id: 'dafundo', z: 'tejo', nome: 'Praia do Dafundo (Algés)', zona: 'Lisboa · estuário do Tejo', lat: [38, 41, 51], lon: [9, 14, 21], peixe: ['sargo', 'robalo', 'linguado', 'baila', 'safio', 'rainha', 'polvo'], isco: 'sardinha, camarão, minhoca, lingueirão, peito de frango.', nota: 'Sim, peito de frango. Não somos nós que fazemos o menu.', regra: REG_TEJO },
+  { id: 'torre', z: 'tejo', nome: 'Junto à Torre de Belém', zona: 'Lisboa · estuário do Tejo', lat: [38, 41, 34], lon: [9, 12, 33], peixe: ['robalo', 'corvina'], isco: 'coreana, caranguejo.', nota: 'De fundo. A Torre é um forte: a lei manda guardar 100 m.', regra: REG_TEJO },
+  { id: 'parque', z: 'tejo', nome: 'Parque das Nações', zona: 'Lisboa · estuário do Tejo', lat: [38, 47, 10], lon: [9, 5, 28], peixe: ['robalo', 'corvina', 'linguado'], isco: 'casulo, coreana.', nota: 'Longe da marina e dos pontões de atracação, por muito convidativos que pareçam.', regra: REG_TEJO }
+];
+var CMP = [
+  { id: 'sargos', label: 'Sargos', list: [
+    { id: 'sargo', pins: [[45, 50, 'Bandas verticais escuras (somem nos maiores)'], [79, 47, 'Mancha escura junto à cauda']] },
+    { id: 'safia', pins: [[45, 22, 'Mancha escura grande na nuca'], [78, 47, 'Anel escuro junto à cauda']] },
+    { id: 'bicudo', pins: [[0, 0, 'Focinho pontiagudo'], [0, 0, '6 ou 7 barras alternadas, escuras e claras'], [0, 0, 'Barra escura quase à volta do pedúnculo da cauda']] },
+    { id: 'veado', pins: [[0, 0, '5 barras verticais escuras e largas'], [0, 0, 'Zona escura à volta dos olhos; focinho de ponta escura'], [0, 0, 'Lábios grossos']] },
+    { id: 'alcorraz', pins: [[0, 0, 'Sem barras no adulto'], [0, 0, 'Anel escuro quase completo junto à cauda'], [0, 0, 'Barbatanas pélvicas amareladas']] },
+    { id: 'senegal', pins: [[0, 0, 'Sem barras'], [0, 0, 'Mancha no início da linha lateral']] }
+  ] },
+  { id: 'espar', label: 'Dourada e parentes', list: [
+    { id: 'dourada', pins: [[13, 22, 'Faixa dourada entre os olhos'], [31, 28, 'Mancha escura no início da linha lateral']] },
+    { id: 'ferreira', pins: [[4, 45, 'Focinho comprido'], [52, 45, 'Cerca de 14 bandas verticais finas']] },
+    { id: 'choupa', pins: [[60, 55, 'Riscas amareladas interrompidas nos flancos; corpo oval']] }
+  ] },
+  { id: 'robalos', label: 'Robalo e parecidos', list: [
+    { id: 'robalo', pins: [[42, 10, 'Duas barbatanas dorsais separadas'], [22, 45, 'Mancha escura difusa no opérculo']] },
+    { id: 'baila', pins: [[58, 42, 'Pintas escuras no dorso e flancos'], [23, 28, 'Mancha negra nítida no opérculo']] },
+    { id: 'tainha', pins: [[52, 55, 'Escamas grandes e riscas ao comprido; corpo cilíndrico']] },
+    { id: 'carapau', pins: [[10, 38, 'Olho grande'], [62, 50, 'Fila de escudos duros ao longo da linha lateral']] }
+  ] },
+  { id: 'chatos', label: 'Peixes chatos', list: [
+    { id: 'linguado', pins: [[86, 22, 'Os dois olhos no lado direito'], [69, 58, 'Mancha escura na ponta da peitoral']] },
+    { id: 'solha', pins: [[46, 20, 'Fila de tubérculos ósseos junto às barbatanas'], [84, 30, 'Forma quase em losango, verde-acastanhada']] }
+  ] }
+];
+var KEY = [
+  { titulo: 'Com barras verticais escuras', items: [['sargo', 'Barras escuras e mancha junto à cauda.'], ['bicudo', 'Focinho pontiagudo; 6 ou 7 barras alternadas.'], ['veado', '5 barras largas e escuras; lábios grossos.']] },
+  { titulo: 'Sem barras no corpo', items: [['safia', 'Mancha grande na nuca e anel junto à cauda.'], ['alcorraz', 'Anel quase completo junto à cauda; pélvicas amareladas.'], ['senegal', 'Mancha no início da linha lateral.']] }
+];
+var WD = ['Qua', 'Qui', 'Sex', 'Sáb', 'Dom', 'Seg', 'Ter'];
+var TIDES = [
+  ['07:42/17:15', [['02:44', 3.3], ['15:04', 3.1]], [['08:43', 0.8], ['20:51', 0.8]], 72, '00:44 - 04:44', '13:04 - 17:04', '-', 'Razoável'],
+  ['07:43/17:15', [['03:18', 3.3], ['15:38', 3.1]], [['09:19', 0.8], ['21:25', 0.9]], 70, '01:18 - 05:18', '13:38 - 17:38', 'Pôr', 'TOP'],
+  ['07:44/17:15', [['03:51', 3.3], ['16:11', 3.0]], [['09:55', 0.8], ['21:59', 0.9]], 67, '01:51 - 05:51', '14:11 - 18:11', 'Pôr', 'Boa'],
+  ['07:45/17:15', [['04:24', 3.2], ['16:46', 3.0]], [['10:30', 0.9], ['22:34', 1.0]], 63, '02:24 - 06:24', '14:46 - 18:46', 'Pôr', 'Boa'],
+  ['07:45/17:16', [['04:59', 3.2], ['17:23', 2.9]], [['11:07', 0.9], ['23:11', 1.1]], 58, '02:59 - 06:59', '15:23 - 19:23', 'Pôr', 'Boa'],
+  ['07:46/17:16', [['05:37', 3.1], ['18:04', 2.8]], [['11:46', 1.0], ['23:52', 1.1]], 53, '03:37 - 07:37', '16:04 - 20:04', 'Pôr', 'Boa'],
+  ['07:47/17:16', [['06:20', 3.0], ['18:52', 2.7]], [['12:30', 1.1]], 50, '04:20 - 08:20', '16:52 - 20:52', 'Nascer e pôr', 'Boa'],
+  ['07:47/17:16', [['07:10', 2.9], ['19:49', 2.7]], [['00:40', 1.2], ['13:22', 1.1]], 48, '05:10 - 09:10', '17:49 - 21:49', 'Nascer', 'Boa'],
+  ['07:48/17:17', [['08:08', 2.9], ['20:53', 2.7]], [['01:39', 1.3], ['14:22', 1.2]], 48, '06:08 - 10:08', '18:53 - 22:53', 'Nascer', 'Boa'],
+  ['07:49/17:17', [['09:13', 2.9], ['21:59', 2.8]], [['02:47', 1.3], ['15:28', 1.1]], 52, '07:13 - 11:13', '19:59 - 23:59', 'Nascer', 'Boa'],
+  ['07:49/17:18', [['10:19', 2.9], ['23:00', 2.9]], [['03:56', 1.2], ['16:31', 1.0]], 58, '08:19 - 12:19', '21:00 - 01:00', '-', 'Normal'],
+  ['07:50/17:18', [['11:22', 3.0], ['23:56', 3.1]], [['05:00', 1.1], ['17:28', 0.9]], 66, '09:22 - 13:22', '21:56 - 01:56', '-', 'Normal'],
+  ['07:50/17:18', [['12:21', 3.1]], [['05:57', 0.9], ['18:21', 0.8]], 75, '10:21 - 14:21', '-', '-', 'Razoável'],
+  ['07:51/17:19', [['00:50', 3.3], ['13:17', 3.3]], [['06:52', 0.7], ['19:13', 0.6]], 84, '22:50 - 02:50', '11:17 - 15:17', '-', 'Razoável'],
+  ['07:51/17:20', [['01:42', 3.4], ['14:11', 3.4]], [['07:45', 0.5], ['20:04', 0.5]], 90, '23:42 - 03:42', '12:11 - 16:11', '-', 'Razoável'],
+  ['07:52/17:20', [['02:34', 3.6], ['15:04', 3.5]], [['08:38', 0.4], ['20:54', 0.5]], 94, '00:34 - 04:34', '13:04 - 17:04', '-', 'Razoável'],
+  ['07:52/17:21', [['03:25', 3.7], ['15:55', 3.5]], [['09:29', 0.3], ['21:43', 0.5]], 95, '01:25 - 05:25', '13:55 - 17:55', 'Pôr', 'TOP'],
+  ['07:53/17:21', [['04:15', 3.7], ['16:45', 3.4]], [['10:20', 0.3], ['22:32', 0.5]], 91, '02:15 - 06:15', '14:45 - 18:45', 'Pôr', 'TOP'],
+  ['07:53/17:22', [['05:04', 3.7], ['17:34', 3.3]], [['11:09', 0.4], ['23:20', 0.6]], 84, '03:04 - 07:04', '15:34 - 19:34', 'Pôr', 'TOP'],
+  ['07:53/17:23', [['05:54', 3.6], ['18:24', 3.2]], [['11:59', 0.5]], 76, '03:54 - 07:54', '16:24 - 20:24', 'Nascer e pôr', 'TOP'],
+  ['07:53/17:23', [['06:44', 3.4], ['19:17', 3.0]], [['00:09', 0.8], ['12:49', 0.7]], 66, '04:44 - 08:44', '17:17 - 21:17', 'Nascer e pôr', 'Boa'],
+  ['07:54/17:24', [['07:38', 3.2], ['20:14', 2.8]], [['01:01', 0.9], ['13:43', 0.9]], 57, '05:38 - 09:38', '18:14 - 22:14', 'Nascer', 'Boa'],
+  ['07:54/17:25', [['08:37', 3.0], ['21:17', 2.8]], [['02:00', 1.1], ['14:44', 1.1]], 49, '06:37 - 10:37', '19:17 - 23:17', 'Nascer', 'Boa']
+];
+var MOON = { 9: ['Lua nova', '#0B2233'], 17: ['Quarto crescente', '#A9C3D4'], 24: ['Lua cheia', '#FFFFFF'], 30: ['Quarto minguante', '#A9C3D4'] };
+var QUOTES = [
+  ['Antes de lançar', 'Quem chega na baixa-mar vê o que os outros só adivinham.', 'Observa fundões, canais, bancos e rochas e marca o sítio para quando a água subir.'],
+  ['Antes de lançar', 'O mar fala em intervalos.', 'Ondas espaçadas tendem a indicar mais fundo. Muito juntas, menos fundo.'],
+  ['Antes de lançar', 'A luz que muda abre o apetite.', 'Faz coincidir a janela da maré com o nascer ou o pôr do sol.'],
+  ['Com a cana na mão', 'Um nó seco é um nó a pensar em partir.', 'Molha antes de apertar e puxa-o para testar antes de lançar.'],
+  ['Com a cana na mão', 'Isco cansado, peixe desinteressado.', 'Usa-o fresco, tapa bem o anzol e verifica-o com frequência.'],
+  ['Com a cana na mão', 'Se o caranguejo janta primeiro, sobe a mesa.', 'Uma montagem vertical afasta parte do isco do fundo.'],
+  ['Com a cana na mão', 'Contra a corrente, garra.', 'Se a chumbada anda a passear, troca para uma que agarre.'],
+  ['O que se leva para casa', 'A fita métrica não negoceia.', 'Abaixo da medida, volta à água, logo e com cuidado.'],
+  ['O que se leva para casa', 'O bom pesqueiro fica como o encontraste.', 'Linhas, anzóis e embalagens vão contigo.'],
+  ['O que se leva para casa', 'A memória do pescador exagera. O caderno não.', 'Anota dia, maré, vento, isco e resultado. Em poucos meses tens o teu próprio guia.'],
+  ['O que se leva para casa', 'Nenhum robalo vale uma onda nas costas.', 'Nunca vires costas ao mar. Na dúvida, fica em terra.']
+];
+var NAV = [['#especies', 'Espécies'], ['#distinguir', 'Distinguir'], ['#pesqueiros', 'Pesqueiros'], ['#mares', 'Marés'], ['#iscos', 'Iscos'], ['#material', 'Material e nós'], ['#leis', 'Leis']];
+
+function byId(list, id) { for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i]; return null; }
+function mins(s) { var p = s.split(':'); return (+p[0]) * 60 + (+p[1]); }
+function fmtH(arr) { return arr.map(function (x) { return x[0] + ' (' + String(x[1]).replace('.', ',') + ' m)'; }).join(' · '); }
+function dec(a) { return a[0] + a[1] / 60 + a[2] / 3600; }
+function dms(a, h) { return a[0] + '°' + String(a[1]).padStart(2, '0') + '′' + String(a[2]).padStart(2, '0') + '″' + h; }
+function norm(s) { return String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase(); }
+function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+function photo(id) { return PH[id] ? B + PH[id] : null; }
+function draw(id) { return IMG[id] ? B + IMG[id] : null; }
+function thumb(id) { return photo(id) || draw(id); }
+function minShort(f) { return f.min ? 'mín. ' + f.min + ' cm' : 'mín. a confirmar'; }
+
+var EXT = (function () {
+  var e = [];
+  TIDES.forEach(function (d, i) {
+    d[1].forEach(function (x) { e.push({ t: i * 1440 + mins(x[0]), h: x[1] }); });
+    d[2].forEach(function (x) { e.push({ t: i * 1440 + mins(x[0]), h: x[1] }); });
+  });
+  e.sort(function (a, b) { return a.t - b.t; });
+  e.unshift({ t: e[0].t - 372, h: 0.8 });
+  e.push({ t: e[e.length - 1].t + 372, h: 1.1 });
+  return e;
+})();
+function tideAt(T) {
+  for (var k = 0; k < EXT.length - 1; k++) {
+    var a = EXT[k], b = EXT[k + 1];
+    if (T >= a.t && T <= b.t) { var f = (T - a.t) / (b.t - a.t); return a.h + (b.h - a.h) * (1 - Math.cos(Math.PI * f)) / 2; }
+  }
+  return 1.5;
+}
+var X0 = 36, XW = 594;
+function xOf(m) { return X0 + (m / 1440) * XW; }
+function yOf(h) { return 156 - (h / 4) * 136; }
+
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    var now = new Date(), y = now.getFullYear(), mo = now.getMonth(), d = now.getDate(), idx = 0;
+    this.isToday = (y === 2026 && mo === 11 && d >= 9);
+    if (this.isToday) idx = d - 9;
+    if (y > 2026) idx = 22;
+    this.todayIdx = idx;
+    this.state = { filter: 'all', query: '', fish: null, spot: 'saojoao', day: idx, bait: 'casulo', cmp: 'sargos', paused: false, menu: false };
+  }
+  componentDidUpdate(pp, ps) {
+    if (!ps.fish && this.state.fish) {
+      this._ret = document.activeElement;
+      var c = document.getElementById('ficha-close'); if (c) c.focus();
+    } else if (ps.fish && !this.state.fish) {
+      if (this._ret && this._ret.focus) this._ret.focus();
+    } else if (ps.fish && this.state.fish && ps.fish !== this.state.fish) {
+      var dr = document.getElementById('ficha'); if (dr) dr.scrollTop = 0;
+    }
+  }
+  open(id) { this.setState({ fish: id }); }
+  fishLink(id) {
+    var f = byId(FISH, id);
+    if (!f) return { nome: id, link: false, plain: true };
+    return { nome: f.curto || f.nome, thumb: thumb(f.id), link: true, plain: false, open: () => this.open(f.id) };
+  }
+  dayData(i) {
+    var d = TIDES[i], n = 9 + i;
+    return { n: n, dia: WD[i % 7] + ' ' + n, sol: d[0].replace('/', ' / '), pmTxt: fmtH(d[1]), bmTxt: fmtH(d[2]), coef: d[3], j1: d[4], j2: d[5] === '-' ? 'sem segunda janela' : d[5], luz: d[6] === '-' ? 'Não' : d[6], nota: d[7] };
+  }
+  curve(i) {
+    var start = i * 1440, pts = [];
+    for (var m = 0; m <= 1440; m += 10) pts.push(xOf(m).toFixed(1) + ' ' + yOf(tideAt(start + m)).toFixed(1));
+    var line = 'M' + pts.join(' L');
+    var area = line + ' L' + xOf(1440).toFixed(1) + ' 156 L' + X0 + ' 156 Z';
+    var d = TIDES[i], wins = [];
+    [d[4], d[5]].forEach(function (w, k) {
+      if (w === '-') return;
+      var p = w.split(' - '), a = mins(p[0]), b = mins(p[1]);
+      if (a < b) wins.push([a, b]); else if (k === 0) wins.push([0, b]); else wins.push([a, 1440]);
+    });
+    var s = d[0].split('/'), sr = xOf(mins(s[0])), ss = xOf(mins(s[1]));
+    return { line: line, area: area, wins: wins.map(function (w) { return { x: xOf(w[0]).toFixed(1), w: (xOf(w[1]) - xOf(w[0])).toFixed(1) }; }), sr: sr.toFixed(1), ss: ss.toFixed(1), srT: (sr + 4).toFixed(1), ssT: (ss + 4).toFixed(1) };
+  }
+
+  renderVals() {
+    var st = this.state;
+    var reduce = false;
+    try { reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+    var q = norm(st.query).trim();
+    var filters = [{ id: 'all', label: 'Todas' }].concat(GROUPS.map(function (g) { return { id: g.id, label: g.nome }; })).map((c) => ({
+      label: c.label, cls: st.filter === c.id ? 'on' : '', pressed: st.filter === c.id ? 'true' : 'false', pick: () => this.setState({ filter: c.id })
+    }));
+    var shown = FISH.filter(function (f) {
+      if (st.filter !== 'all' && f.g !== st.filter) return false;
+      if (!q) return true;
+      return norm(f.nome + ' ' + (f.curto || '') + ' ' + f.sci).indexOf(q) >= 0;
+    });
+    var fishList = shown.map((f, i) => ({
+      nome: f.nome, sci: f.sci, photo: photo(f.id), img: draw(f.id), hasPhoto: !!PH[f.id], noPhoto: !PH[f.id],
+      delay: Math.min(i * 15, 180) + 'ms', minShort: minShort(f), minCls: f.min ? '' : 'pend', open: () => this.open(f.id)
+    }));
+
+    var topFish = [['sargo', '77 %', 'disseram ter apanhado · 393 t'], ['robalo', '47 %', 'disseram ter apanhado · 270 t'], ['dourada', '111 t', 'capturas estimadas']].map((t) => {
+      var f = byId(FISH, t[0]); return { nome: f.curto || f.nome, photo: photo(f.id), stat: t[1], statLabel: t[2], open: () => this.open(f.id) };
+    });
+    var strip = FISH.map((f) => ({ curto: f.curto || f.nome, img: draw(f.id) || photo(f.id), imgCls: IMG[f.id] ? '' : 'cover', open: () => this.open(f.id) }));
+
+    var keyCols = KEY.map((k) => ({ titulo: k.titulo, items: k.items.map((it) => { var f = byId(FISH, it[0]); return { nome: f.nome, photo: photo(f.id), minShort: minShort(f), sinal: it[1], open: () => this.open(f.id) }; }) }));
+    var grp = byId(CMP, st.cmp);
+    var cmpTabs = CMP.map((t) => ({ label: t.label, cls: st.cmp === t.id ? 'on' : '', pressed: st.cmp === t.id ? 'true' : 'false', pick: () => this.setState({ cmp: t.id }) }));
+    var cmpList = grp.list.map((c, i) => {
+      var f = byId(FISH, c.id);
+      return { nome: f.nome, sci: f.sci, photo: thumb(f.id), img: draw(f.id), hasImg: !!IMG[f.id], delay: Math.min(i * 30, 180) + 'ms', minShort: minShort(f), minCls: f.min ? '' : 'pend',
+        pins: c.pins.map(function (p, k) { return { x: p[0], y: p[1], t: p[2], n: k + 1 }; }), open: () => this.open(f.id) };
+    });
+
+    var latMin = 38.53, latMax = 38.81, lonMin = -9.30, lonMax = -9.06;
+    var mkSpot = (s) => {
+      var i = SPOTS.indexOf(s), on = st.spot === s.id;
+      return { n: i + 1, nome: s.nome, cls: on ? 'on' : '', pressed: on ? 'true' : 'false',
+        peixeTxt: s.peixe.map(function (id) { var f = byId(FISH, id); return f ? (f.curto || f.nome) : id; }).join(', '), pick: () => this.setState({ spot: s.id }) };
+    };
+    var spotGroups = [
+      { titulo: 'Costa da Caparica · mar aberto e foz', spots: SPOTS.filter(function (s) { return s.z === 'costa'; }).map(mkSpot) },
+      { titulo: 'Lisboa · estuário do Tejo', spots: SPOTS.filter(function (s) { return s.z === 'tejo'; }).map(mkSpot) }
+    ];
+    var mapSpots = [];
+    SPOTS.forEach((s, i) => {
+      if (!s.lat) return;
+      var lat = dec(s.lat), lon = -dec(s.lon);
+      mapSpots.push({ n: i + 1, nome: s.nome, cls: st.spot === s.id ? 'on' : '', x: (((lon - lonMin) / (lonMax - lonMin)) * 100).toFixed(1), y: (((latMax - lat) / (latMax - latMin)) * 100).toFixed(1), pick: () => this.setState({ spot: s.id }) });
+    });
+    var sp = byId(SPOTS, st.spot);
+    var spot = { nome: sp.nome, zona: sp.zona, coords: sp.lat ? dms(sp.lat, 'N') + '  ' + dms(sp.lon, 'W') : 'Sem coordenadas no guia', isco: cap(sp.isco), nota: sp.nota, regra: sp.regra, peixe: sp.peixe.map((id) => this.fishLink(id)) };
+
+    var days = TIDES.map((d, i) => {
+      var on = st.day === i, num = 9 + i, mo = MOON[num];
+      return { n: num, coef: d[3], h: Math.round(d[3] * 1.45), color: d[3] >= 70 ? '#C2703F' : '#0F3B57', topTxt: d[7] === 'TOP' ? 'TOP' : '', cls: on ? 'on' : '', pressed: on ? 'true' : 'false',
+        hasMoon: !!mo, moonBg: mo ? mo[1] : '', moonLabel: mo ? mo[0] : '',
+        aria: WD[i % 7] + ' ' + num + ' de dezembro, coeficiente ' + d[3] + ', ' + d[7], pick: () => this.setState({ day: i }) };
+    });
+    var sel = this.dayData(st.day);
+    var nc = { TOP: ['#C2703F', '#0B2233'], Boa: ['#0F3B57', '#FFFFFF'], 'Razoável': ['#DCEAF3', '#0B2233'], Normal: ['#E6EDF2', '#0B2233'] }[sel.nota];
+    sel.notaBg = nc[0]; sel.notaFg = nc[1];
+    var today = this.dayData(this.todayIdx);
+    var nt = null;
+    for (var i = this.todayIdx + 1; i < TIDES.length; i++) if (TIDES[i][7] === 'TOP') { nt = this.dayData(i); break; }
+    var nextTop = { dia: '—', sol: 'sem mais dias TOP este mês' };
+    if (nt) nextTop = { dia: nt.dia, sol: nt.luz === 'Pôr' ? 'ao pôr do sol' : (nt.luz === 'Nascer e pôr' ? 'ao nascer e ao pôr do sol' : 'ao nascer do sol') };
+
+    var bsel = byId(BAITS, st.bait);
+    var baits = BAITS.map((b) => ({ short: b.short || b.nome, img: B + IMG[b.id], cls: st.bait === b.id ? 'on' : '', pressed: st.bait === b.id ? 'true' : 'false', pick: () => this.setState({ bait: b.id }) }));
+    var bait = { nome: bsel.nome, img: B + IMG[bsel.id], como: cap(bsel.como), cons: cap(bsel.cons), para: bsel.para.map((id) => this.fishLink(id)) };
+
+    var quotes = QUOTES.map(function (x, i) {
+      var dark = i % 3 === 1;
+      return { grupo: x[0], q: x[1], a: x[2], bg: dark ? '#0F3B57' : (i % 3 === 2 ? '#F6E7E1' : '#EEF3F7'), fg: dark ? '#FFFFFF' : '#0B2233', sub: dark ? '#C9DDEA' : '#3F5463', ey: dark ? '#F3C9B4' : '#0F3B57' };
+    });
+    var scrollQ = function (dir) { var t = document.getElementById('quote-track'); if (t) t.scrollBy({ left: dir * Math.max(300, t.clientWidth * 0.8), behavior: reduce ? 'auto' : 'smooth' }); };
+
+    var fish = {};
+    if (st.fish) {
+      var fi = FISH.findIndex(function (x) { return x.id === st.fish; }), f = FISH[fi];
+      var prev = FISH[(fi + FISH.length - 1) % FISH.length], next = FISH[(fi + 1) % FISH.length];
+      var fld = function (label, t) { return { label: label, text: cap(t), cls: t === SD ? 'muted' : '' }; };
+      var fields = [fld('Reconhece', f.rec), fld('Onde anda', f.onde), fld('Come e iscos', f.come), fld('Reprodução', f.repro), fld('Melhor altura', f.alt)];
+      if (f.tam) fields.push(fld('Tamanho', f.tam));
+      var cr = CR[f.id] || null;
+      fish = {
+        nome: f.nome, sci: f.sci, grupoNome: byId(GROUPS, f.g).nome,
+        hasPhoto: !!PH[f.id], photo: photo(f.id), hasImg: !!IMG[f.id], img: draw(f.id),
+        credAutor: cr ? cr[0] : '', credLic: cr ? cr[1] : '', credUrl: cr ? 'https://commons.wikimedia.org/wiki/File:' + encodeURIComponent(cr[2]) : '', credNota: cr && cr[3] ? cr[3] : '',
+        minBig: f.min ? f.min + ' cm' : 'a confirmar', hasMin: !!f.min, minPct: f.min ? Math.min(100, (f.min / 60) * 100).toFixed(1) : 0,
+        hasNota: !!f.nota, nota: f.nota || '', fields: fields,
+        hasSpots: f.spots.length > 0, noSpots: f.spots.length === 0,
+        spots: f.spots.map((id) => ({ nome: byId(SPOTS, id).nome, go: () => this.setState({ fish: null, spot: id }) })),
+        hasBaits: f.baits.length > 0, baits: f.baits.map(function (id) { var b = byId(BAITS, id); return { img: B + IMG[id], short: b.short || b.nome }; }),
+        baitSrc: f.bsrc === 'm' ? 'Segundo a tabela “Quem come o quê” do guia.' : 'Iscos cuja ficha no guia indica este peixe.',
+        hasAnzol: !!f.anzol, anzol: f.anzol || '', hasStats: !!f.stats, stats: f.stats || '', fonte: cap(f.fonte),
+        prevNome: prev.curto || prev.nome, nextNome: next.curto || next.nome, pos: (fi + 1) + ' de ' + FISH.length
+      };
+      this._prev = prev.id; this._next = next.id;
+    }
+
+    return {
+      menuCls: st.menu ? 'open' : '', menuExpanded: st.menu ? 'true' : 'false',
+      toggleMenu: () => this.setState({ menu: !st.menu }), closeMenu: () => this.setState({ menu: false }),
+      navItems: NAV.map(function (n) { return { href: n[0], label: n[1] }; }),
+      tilt: (e) => { if (reduce) return; var el = e.currentTarget, r = el.getBoundingClientRect(); el.style.setProperty('--ry', ((((e.clientX - r.left) / r.width) - 0.5) * 6).toFixed(2) + 'deg'); el.style.setProperty('--rx', ((0.5 - ((e.clientY - r.top) / r.height)) * 6).toFixed(2) + 'deg'); },
+      untilt: (e) => { e.currentTarget.style.setProperty('--rx', '0deg'); e.currentTarget.style.setProperty('--ry', '0deg'); },
+      topFish: topFish, strip: strip, fishCount: FISH.length,
+      filters: filters, fishList: fishList, query: st.query, hasResults: fishList.length > 0, noResults: fishList.length === 0,
+      resultsLabel: fishList.length === FISH.length ? 'A mostrar as ' + FISH.length + ' espécies.' : 'A mostrar ' + fishList.length + ' de ' + FISH.length + ' espécies.',
+      onSearch: (e) => this.setState({ query: e.target.value }),
+      clearSearch: () => this.setState({ query: '', filter: 'all' }),
+      keyCols: keyCols, cmpTabs: cmpTabs, cmpList: cmpList,
+      spotGroups: spotGroups, mapSpots: mapSpots, spot: spot,
+      days: days, sel: sel, selDayTag: st.day === this.todayIdx && this.isToday ? 'Hoje' : 'Dia escolhido', curve: this.curve(st.day),
+      today: today, todayLabel: this.isToday ? 'Hoje' : 'Primeiro dia do guia', nextTop: nextTop,
+      baits: baits, bait: bait,
+      hooks: HOOKS.map(function (h) { return { nome: h[0], img: B + h[1], txt: h[2] }; }),
+      knots: KNOTS.map(function (k) { return { nome: k.nome, uso: k.uso, img: B + k.img, steps: k.steps.map(function (t, j) { return { n: j + 1, t: t }; }) }; }),
+      quotes: quotes, qPrev: () => scrollQ(-1), qNext: () => scrollQ(1),
+      drawerOpen: !!st.fish, fish: fish,
+      closeFish: () => this.setState({ fish: null }),
+      prevFish: () => this.setState({ fish: this._prev }),
+      nextFish: () => this.setState({ fish: this._next }),
+      drawerKey: (e) => {
+        if (e.key === 'Escape') { e.stopPropagation(); this.setState({ fish: null }); return; }
+        if (e.key !== 'Tab') return;
+        var els = Array.prototype.filter.call(e.currentTarget.querySelectorAll('a[href], button, [tabindex]:not([tabindex="-1"])'), function (x) { return x.offsetParent !== null; });
+        if (!els.length) return;
+        var first = els[0], last = els[els.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      }
+    };
+  }
+}
+
+DCMini.mount(Component, document.getElementById('app'), document.getElementById('tpl'));
+</script>
+</body>
+</html>
