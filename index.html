@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Há Peixe na Linha? Guia de surfcasting e pesca de costa</title>
 <meta name="description" content="Guia de surfcasting e pesca de costa, da Costa da Caparica à Ericeira: 17 espécies com foto e medida mínima, 27 pesqueiros no mapa, marés e melhores dias para qualquer data, condições do mar, iscos, nós passo a passo e leis.">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
 <script src="vendor/leaflet/leaflet.js"></script>
 </head>
@@ -153,6 +154,14 @@ button{font:inherit;color:inherit}
 .hcol.win{background:#F3DCCF}
 .hcol.now{box-shadow:inset 0 0 0 2px #0F3B57}
 .hsol{color:#8E3A21;font-weight:600;font-size:12px !important}
+.cta-fish{position:relative;overflow:hidden;border-radius:28px;background:#0F3B57;color:#fff;padding:clamp(28px,5vw,56px);min-height:300px;display:flex;align-items:center}
+.cta-copy{position:relative;z-index:1;display:flex;flex-direction:column;gap:12px;max-width:560px}
+.cta-art{position:absolute;right:-30px;top:50%;transform:translateY(-50%) rotate(-4deg);width:min(460px,46%);height:auto;pointer-events:none}
+@media (max-width:760px){.cta-fish{flex-direction:column;align-items:flex-start;padding-top:220px}.cta-art{top:0;right:-16px;transform:rotate(-4deg);width:230px}}
+.sab-art{position:absolute;right:-40px;top:-24px;width:420px;height:auto;opacity:.07;pointer-events:none}
+@media (max-width:760px){.sab-art{width:260px;right:-60px}}
+.law-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(250px,100%),1fr));gap:14px}
+@media (min-width:1100px){.law-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .lf-cl{background:none;border:none}
 .lf-cl span{width:40px;height:40px;margin:4px;border-radius:50%;background:#fff;color:#0F3B57;font:700 15px/40px Inter,sans-serif;text-align:center;display:block;box-shadow:0 0 0 3px #0F3B57,0 0 0 6px rgba(15,59,87,.18),0 2px 8px rgba(11,34,51,.3)}
 .lf-cl.on span{box-shadow:0 0 0 3px #C2703F,0 0 0 6px rgba(194,112,63,.25),0 2px 8px rgba(11,34,51,.3)}
@@ -181,7 +190,18 @@ button{font:inherit;color:inherit}
 <header style="position: sticky; top: 0; z-index: 40; padding: 12px 16px 0">
 <div style="display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 64px; padding: 8px 10px 8px 18px; background: rgba(255,255,255,0.92); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 1px solid #DCE6ED; border-radius: 18px">
 <a href="#topo" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: #0B2233; min-height: 44px">
-<svg width="36" height="36" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#0F3B57"></circle><circle cx="26" cy="13" r="5.5" fill="#E58A63"></circle><path d="M5 25c4-3 8-3 12 0s8 3 12 0 6-2 6-2" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"></path><path d="M5 30c4-3 8-3 12 0s8 3 12 0" fill="none" stroke="#A9C3D4" stroke-width="2" stroke-linecap="round"></path></svg>
+<svg width="40" height="40" viewBox="0 0 64 64" aria-hidden="true">
+<circle cx="32" cy="32" r="32" fill="#0F3B57"/>
+<g fill="none" stroke-linecap="round" stroke-linejoin="round">
+<path d="M42 6 V27" stroke="#F3C9B4" stroke-width="2.4"/>
+<path d="M42 27 C42 46 56 46 56 35 L52 39" stroke="#E58A63" stroke-width="3.6"/>
+<path d="M42.5 35 C35.5 24 20 23 14 33.5 C20 44 35.5 45 42.5 35" stroke="#fff" stroke-width="3.6"/>
+<path d="M14 33.5 L6.5 27 V40 Z" stroke="#fff" stroke-width="3.4"/>
+<path d="M27.5 27.8 C25 31 25 36 27.5 39.4" stroke="#fff" stroke-width="2.4"/>
+<path d="M18 53 q3.5 -2.6 7 0 t7 0 t7 0" stroke="#7FB2D0" stroke-width="2.4"/>
+</g>
+<circle cx="36" cy="31.6" r="2.4" fill="#fff"/>
+</svg>
 <span style="display: flex; flex-direction: column; line-height: 1.2"><span style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 600; font-size: 16px">Há Peixe na Linha?</span><span style="font-size: 12px; color: #4A5D6B">Surfcasting e pesca de costa</span></span>
 </a>
 <nav aria-label="Secções" class="nav-desk" style="display: flex; gap: 18px">
@@ -314,7 +334,8 @@ button{font:inherit;color:inherit}
 </div>
 
 <!-- ROW 3 · SABEDORIA -->
-<section class="panel" aria-labelledby="sab-title" style="padding: 28px; display: flex; flex-direction: column; gap: 18px">
+<section class="panel" aria-labelledby="sab-title" style="padding: 28px; display: flex; flex-direction: column; gap: 18px; position: relative; overflow: hidden">
+<img class="sab-art" src="assets/gravura_azul.webp" alt="" loading="lazy">
 <div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap">
 <div style="display: flex; flex-direction: column; gap: 6px"><span class="eyebrow">Conselhos</span><h2 id="sab-title" class="h2">A sabedoria do velho do pontão</h2></div>
 <div style="display: flex; gap: 10px">
@@ -369,6 +390,7 @@ button{font:inherit;color:inherit}
 </sc-if>
 <sc-if value="{{noResults}}" hint-placeholder-val="{{ false }}">
 <div style="padding: 32px 16px; display: flex; flex-direction: column; align-items: flex-start; gap: 12px">
+<img src="assets/gravura_azul.webp" alt="" style="width: 180px; height: auto; opacity: .5">
 <p style="font-weight: 600">Nenhuma espécie corresponde a “{{query}}”.</p>
 <p class="meta">Experimenta o nome comum (sargo, robalo) ou o científico (Diplodus).</p>
 <button class="btn btn-ghost" style="min-height: 44px" onClick="{{clearSearch}}">Limpar pesquisa e filtros</button>
@@ -708,8 +730,8 @@ button{font:inherit;color:inherit}
 <!-- LEIS -->
 <section id="leis" class="panel" aria-labelledby="lei-title" style="padding: clamp(24px, 4vw, 44px); display: flex; flex-direction: column; gap: 24px; scroll-margin-top: 100px">
 <div style="display: flex; flex-direction: column; gap: 10px"><span class="eyebrow">Leis sem juridiquês</span><h2 id="lei-title" class="h2">Licença desde 2 €; pescar sem ela custa de 200 a 2000 €</h2></div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 14px">
-<div class="law" style="background: #F6F9FB"><h3>Licença obrigatória</h3><p>Pesca apeada: <strong>2 € (dia), 4 € (mês), 8 € (ano)</strong>. Tira-se no Multibanco: Pagamento de Serviços / Estado / Licença de Pesca Lúdica / Águas Marítimas e Salobras. Menores de 16 acompanhados por titular não precisam. Sem licença: coima de <strong>200 a 2000 €</strong>.</p></div>
+<div class="law-grid">
+<div class="law law-main" style="background: #F6F9FB"><h3>Licença obrigatória</h3><p>Pesca apeada: <strong>2 € (dia), 4 € (mês), 8 € (ano)</strong>. Tira-se no Multibanco: Pagamento de Serviços / Estado / Licença de Pesca Lúdica / Águas Marítimas e Salobras. Menores de 16 acompanhados por titular não precisam. Sem licença: coima de <strong>200 a 2000 €</strong>.</p></div>
 <div class="law" style="background: #F6F9FB"><h3>Canas e anzóis</h3><p><strong>No mar (praias oceânicas):</strong> até 3 canas ou linhas e 9 anzóis no total. <strong>No estuário do Tejo:</strong> máximo 2 canas ou linhas; a portaria prevê 3 anzóis por linha com abertura mínima de 8 mm.</p></div>
 <div class="law" style="background: #F6F9FB"><h3>Quanto podes levar</h3><p><strong>10 kg por dia</strong> de peixes e cefalópodes, sem contar o maior exemplar. Peixe abaixo da medida volta logo à água. Vender o peixe: não.</p></div>
 <div class="law" style="background: #F6F9FB"><h3>Distâncias</h3><p><strong>5 m</strong> de outro pescador (salvo se ele concordar). <strong>100 m</strong> de docas, portos de abrigo, estaleiros, aquiculturas e esgotos assinalados. <strong>No Tejo:</strong> 300 m de cais acostáveis e terminais; 100 m de pontões de atracação, rampas, fortes, faróis e unidades militares. Proibido nas docas, barras e canais balizados.</p></div>
@@ -722,17 +744,28 @@ button{font:inherit;color:inherit}
 </section>
 
 <!-- CTA -->
-<section class="on-dark" aria-labelledby="cta-title" style="border-radius: 28px; background: #0F3B57; color: #fff; padding: clamp(28px, 5vw, 56px); display: flex; flex-wrap: wrap; gap: 20px; align-items: center; justify-content: space-between">
-<div style="display: flex; flex-direction: column; gap: 10px; max-width: 640px"><h2 id="cta-title" class="h2">Vê a janela de hoje antes de sair</h2><p style="color: #C9DDEA">Hoje, {{today.diaCurto}}: coeficiente {{today.coef}}, {{today.nota}}. Próximo dia TOP: {{nextTop.dia}} ({{nextTop.sol}}).</p></div>
-<a class="btn btn-light" href="#mares">Ver marés de hoje</a>
+<section class="on-dark cta-fish" aria-labelledby="cta-title">
+<img class="cta-art" src="assets/peixe_laranja.webp" alt="" loading="lazy">
+<div class="cta-copy"><span class="eyebrow" style="color: #F3C9B4">Antes de sair</span><h2 id="cta-title" class="h2">Vê a janela de hoje antes de sair</h2><p style="color: #C9DDEA">Hoje, {{today.diaCurto}}: coeficiente {{today.coef}}, {{today.nota}}. Próximo dia TOP: {{nextTop.dia}} ({{nextTop.sol}}).</p><a class="btn btn-light" href="#mares" style="align-self: flex-start">Ver marés de hoje</a></div>
 </section>
 </main>
 
 <footer style="padding: 48px 0 56px">
 <div class="page" style="display: flex; flex-direction: column; gap: 14px; font-size: 13px; line-height: 1.6; color: #4A5D6B">
-<span style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 600; font-size: 16px; color: #0B2233">Há Peixe na Linha? · Guia de surfcasting e pesca de costa</span>
+<span style="display: flex; align-items: center; gap: 12px; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 600; font-size: 16px; color: #0B2233"><svg width="44" height="44" viewBox="0 0 64 64" aria-hidden="true">
+<circle cx="32" cy="32" r="32" fill="#0F3B57"/>
+<g fill="none" stroke-linecap="round" stroke-linejoin="round">
+<path d="M42 6 V27" stroke="#F3C9B4" stroke-width="2.4"/>
+<path d="M42 27 C42 46 56 46 56 35 L52 39" stroke="#E58A63" stroke-width="3.6"/>
+<path d="M42.5 35 C35.5 24 20 23 14 33.5 C20 44 35.5 45 42.5 35" stroke="#fff" stroke-width="3.6"/>
+<path d="M14 33.5 L6.5 27 V40 Z" stroke="#fff" stroke-width="3.4"/>
+<path d="M27.5 27.8 C25 31 25 36 27.5 39.4" stroke="#fff" stroke-width="2.4"/>
+<path d="M18 53 q3.5 -2.6 7 0 t7 0 t7 0" stroke="#7FB2D0" stroke-width="2.4"/>
+</g>
+<circle cx="36" cy="31.6" r="2.4" fill="#fff"/>
+</svg>Há Peixe na Linha? · Guia de surfcasting e pesca de costa</span>
 <p>Fichas do guia: IPMA, FishBase, Wikipédia (ferreira), pescadomar.webnode.pt, pesca-pt.com (choupa), apesca.pt, katembe.com.pt, casafavais.com, segredosdepesca.com. Sargos bicudo, veado, alcorraz e do-senegal: DGRM (medidas), IPMA ficha “Sargos” (2022), Wikipédia e FishBase. Pesqueiros: pesca-pt.com. Capturas: DGRM, relatório 9 (Grande Lisboa). Marés: tablademareas.com. Leis: DGRM e Portaria n.º 330/2026/1.</p>
-<p>Fotografias das espécies: Wikimedia Commons (autor e licença em cada ficha; imagens recortadas). Fotografias de ambiente: Pixabay. Desenhos e esquemas: guia “Há Peixe na Linha?”; perfil da praia redesenhado a partir do guia.</p>
+<p>Fotografias das espécies: Wikimedia Commons (autor e licença em cada ficha; imagens recortadas). Fotografias de ambiente: Pixabay. Ilustrações decorativas de peixes (sem valor de identificação): fornecidas pela autora. Desenhos e esquemas: guia “Há Peixe na Linha?”; perfil da praia redesenhado a partir do guia.</p>
 </div>
 </footer>
 
