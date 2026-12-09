@@ -204,7 +204,7 @@ button{font:inherit;color:inherit}
 <h1 id="hero-title" class="rise" style="font-size: clamp(38px, 5vw, 62px); line-height: 1.06; letter-spacing: -0.025em; animation-delay: 30ms">Surfcasting em Lisboa: o que pescar, onde e quando lançar</h1>
 <p class="lede rise" style="color: #22394A; animation-delay: 60ms">{{fishCount}} espécies com foto e ficha, {{spotCount}} pesqueiros da Costa da Caparica à Ericeira e as marés para qualquer dia.</p>
 <div class="rise" style="display: flex; gap: 12px; flex-wrap: wrap; animation-delay: 90ms">
-<a class="btn btn-primary" href="#distinguir">Distinguir os sargos</a>
+<a class="btn btn-primary" href="#distinguir">Distinguir peixes parecidos</a>
 </div>
 </div>
 <div style="display: flex; flex-direction: column; gap: 16px">
@@ -253,7 +253,7 @@ button{font:inherit;color:inherit}
 <ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px">
 <li style="display: flex; gap: 12px"><span class="num" style="background: #0F3B57">1</span><span>Vê a ondulação, o vento e os avisos no IPMA e na Capitania.</span></li>
 <li style="display: flex; gap: 12px"><span class="num" style="background: #0F3B57">2</span><span>Com mar bravo, não vás, sobretudo para os pontões.</span></li>
-<li style="display: flex; gap: 12px"><span class="num" style="background: #0F3B57">3</span><span>Marés grandes de 23 a 27: atenção à água a subir atrás de ti.</span></li>
+<li style="display: flex; gap: 12px"><span class="num" style="background: #0F3B57">3</span><span>{{bigTxt}}</span></li>
 <li style="display: flex; gap: 12px"><span class="num" style="background: #0F3B57">4</span><span>Pesca acompanhado e, de preferência, com colete.</span></li>
 </ul>
 <div style="margin-top: auto; padding: 14px 16px; border-radius: 14px; background: #F6E7E1; font-size: 14px; line-height: 1.5"><strong>Peixe-aranha:</strong> pode vir no anzol e os espinhos picam a sério. Não lhe pegues com a mão nua. Picada com reação forte: liga 112.</div>
@@ -275,6 +275,14 @@ button{font:inherit;color:inherit}
 <g font-family="Inter, sans-serif" font-size="12" fill="#0B2233"><text x="176" y="122">onda espaçada</text><text x="398" y="74">onda curta, rebenta</text></g>
 </svg>
 <p class="meta">Desenho esquemático, sem escala, de nenhuma praia em particular (guia, p. 3). Procura fundões, canais, bancos e zonas com rocha; volta ao sítio quando a água subir.</p>
+<h3 style="font-size: 16px; margin-top: 4px">Já com o mar a subir</h3>
+<ul style="margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 8px; font-size: 15px; line-height: 1.5; color: #22394A">
+<li><strong>Onda sem espuma branca</strong> passa sobre o mais fundo: os canais. Onde a onda rebenta, o fundo sobe.</li>
+<li><strong>O peixe come ao longo do banco de areia</strong>, contra a corrente. Lança logo para lá do ponto onde a onda mais distante começa a branquear.</li>
+<li><strong>Sonda com o chumbo:</strong> lança o mais longe que puderes e recolhe devagar. Onde o chumbo parece afundar, o fundo é mais mole, e é aí que o peixe procura comida. Onde saltita, não.</li>
+<li><strong>Escolhe a zona pelo mar:</strong> pontas com pouca ondulação, trechos retos com mar formado, enseadas com mar mexido.</li>
+</ul>
+<p class="meta">Fonte: webpesca.it, “Come pescare a surfcasting” (F. Andrenacci, 2023), baseado no livro de Sandro Meloni. Escrito para praias italianas.</p>
 </div>
 </section>
 
@@ -380,7 +388,7 @@ button{font:inherit;color:inherit}
 <section id="distinguir" class="panel" aria-labelledby="dis-title" style="padding: clamp(24px, 4vw, 44px); display: flex; flex-direction: column; gap: 24px; scroll-margin-top: 100px">
 <div style="display: flex; flex-direction: column; gap: 10px">
 <span class="eyebrow">Identificar</span>
-<h2 id="dis-title" class="h2">Sargo, safia ou bicudo? Primeiro vê se tem barras</h2>
+<h2 id="dis-title" class="h2">Sargos, robalos, douradas e chatos: compara os parecidos antes de levar</h2>
 <p class="lede">O IPMA separa os sargos em dois grupos: com e sem listas transversais no corpo. Depois, confirma um segundo sinal. Toca numa espécie para abrir a ficha.</p>
 </div>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: 16px">
@@ -1376,6 +1384,9 @@ class Component extends DCLogic {
     var nextTop = nt ? { dia: nt.diaCurto, sol: sunTxt(nt), pick: () => this.pickDate(nt.y, nt.m, nt.d) } : { dia: 'nenhum nos próximos 60 dias', sol: '', pick: () => {} };
     var upcoming = [];
     for (var k2 = 0; k2 <= 45 && upcoming.length < 5; k2++) { var b = addDays(t0[0], t0[1], t0[2], k2), Ib = this.info(b[0], b[1], b[2], z); if (Ib.nota === 'TOP') { var ddb = this.dayData(b[0], b[1], b[2], z); upcoming.push({ dia: k2 === 0 ? 'Hoje' : ddb.diaCurto, sol: sunTxt(ddb), coef: ddb.coef, pick: ((x) => () => this.pickDate(x[0], x[1], x[2]))(b) }); } }
+    var big = [];
+    for (var k3 = 0; k3 <= 30; k3++) { var c3 = addDays(t0[0], t0[1], t0[2], k3); if (this.info(c3[0], c3[1], c3[2], z).coef >= 85) big.push(c3); else if (big.length) break; }
+    var bigTxt = !big.length ? 'Em marés grandes, atenção à água a subir atrás de ti. Nos próximos 30 dias não há nenhuma (coeficiente 85 ou mais).' : (big.length === 1 ? 'Maré grande a ' + big[0][2] + ' de ' + MESES[big[0][1] - 1] : 'Marés grandes de ' + big[0][2] + (big[0][1] !== big[big.length - 1][1] ? ' de ' + MESES[big[0][1] - 1] : '') + ' a ' + big[big.length - 1][2] + ' de ' + MESES[big[big.length - 1][1] - 1]) + ' (coeficiente 85 ou mais): atenção à água a subir atrás de ti.';
     var topHead = today.nota === 'TOP' ? 'Hoje é dia TOP' : (nt ? 'Próximo dia TOP: ' + nt.diaCurto : 'Sem dias TOP à vista');
 
     var bsel = byId(BAITS, st.bait);
@@ -1435,7 +1446,7 @@ class Component extends DCLogic {
       navItems: NAV.map(function (n) { return { href: n[0], label: n[1] }; }),
       tilt: (e) => { if (reduce) return; var el = e.currentTarget, r = el.getBoundingClientRect(); el.style.setProperty('--ry', ((((e.clientX - r.left) / r.width) - 0.5) * 6).toFixed(2) + 'deg'); el.style.setProperty('--rx', ((0.5 - ((e.clientY - r.top) / r.height)) * 6).toFixed(2) + 'deg'); },
       untilt: (e) => { e.currentTarget.style.setProperty('--rx', '0deg'); e.currentTarget.style.setProperty('--ry', '0deg'); },
-      topFish: topFish, strip: strip, fishCount: FISH.length, spotCount: SPOTS.length, top30: top30, topHead: topHead,
+      topFish: topFish, strip: strip, fishCount: FISH.length, spotCount: SPOTS.length, top30: top30, topHead: topHead, bigTxt: bigTxt,
       filters: filters, fishList: fishList, query: st.query, hasResults: fishList.length > 0, noResults: fishList.length === 0,
       resultsLabel: fishList.length === FISH.length ? 'A mostrar as ' + FISH.length + ' espécies.' : 'A mostrar ' + fishList.length + ' de ' + FISH.length + ' espécies.',
       onSearch: (e) => this.setState({ query: e.target.value }),
