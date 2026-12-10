@@ -1,7 +1,7 @@
 {
-  "name": "Há Peixe na Linha?",
-  "short_name": "Há Peixe",
-  "description": "Diário de pesca e guia de surfcasting da Costa da Caparica à Ericeira.",
+  "name": "Fish On!",
+  "short_name": "Fish On!",
+  "description": "Fish On! — diário de pesca e guia de surfcasting de Há Peixe na Linha?, da Costa da Caparica à Ericeira.",
   "lang": "pt-PT",
   "start_url": "./?app=1#diario",
   "scope": "./",
@@ -9,8 +9,21 @@
   "background_color": "#EEF3F7",
   "theme_color": "#0F3B57",
   "icons": [
-    { "src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png" },
-    { "src": "assets/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    {
+      "src": "assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "assets/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
   ]
 }
