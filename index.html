@@ -755,10 +755,10 @@ button{font:inherit;color:inherit}
 </main>
 
 <footer style="padding: 48px 0 56px">
-<div class="page" style="position: relative; display: flex; flex-direction: column; gap: 14px; font-size: 13px; line-height: 1.6; color: #4A5D6B">
+<div class="page" style="display: flex; flex-direction: column; gap: 12px; font-size: 14px; line-height: 1.6; color: #4A5D6B">
 <span style="display: flex; align-items: center; gap: 12px; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 600; font-size: 16px; color: #0B2233"><img src="assets/logo.svg" alt="" width="48" height="48" style="display: block; width: 48px; height: 48px; flex: none">Há Peixe na Linha? · Guia de surfcasting e pesca de costa</span>
-<p>Fichas do guia: IPMA, FishBase, Wikipédia (ferreira), pescadomar.webnode.pt, pesca-pt.com (choupa), apesca.pt, katembe.com.pt, casafavais.com, segredosdepesca.com. Sargos bicudo, veado, alcorraz e do-senegal: DGRM (medidas), IPMA ficha “Sargos” (2022), Wikipédia e FishBase. Pesqueiros: pesca-pt.com. Capturas: DGRM, relatório 9 (Grande Lisboa). Marés: Instituto Hidrográfico, Tabela de Marés 2026 (calibração), e tablademareas.com (tabela do guia). Leis: DGRM, Portaria n.º 330/2026/1 e Edital n.º 5/2021 da Capitania do Porto de Cascais. Condições do mar: Open-Meteo (CC BY 4.0).</p>
-<p>Fotografias das espécies: Wikimedia Commons (autor e licença em cada ficha; imagens recortadas). Fotografias de ambiente: Pixabay. Ilustrações decorativas de peixes (sem valor de identificação): fornecidas pela autora. Desenhos e esquemas: guia “Há Peixe na Linha?”; perfil da praia redesenhado a partir do guia.</p>
+<p style="max-width: 760px">Fontes: guia “Há Peixe na Linha?”, IPMA, DGRM, FishBase, pesca-pt.com, Instituto Hidrográfico e Open-Meteo. Fotografias: Wikimedia Commons (autor e licença em cada ficha) e Pixabay. Mapa © colaboradores do OpenStreetMap.</p>
+<p style="max-width: 760px">Informação de apoio à pesca lúdica: não substitui a lei, os editais das Capitanias nem a tabela oficial de marés.</p>
 </div>
 </footer>
 
@@ -1270,7 +1270,11 @@ class Component extends DCLogic {
     this._memo = {};
     this.state = { filter: 'all', query: '', fish: null, spot: 'saojoao', sf: 'all', zone: 'cascais', sel: t, vy: t[0], vm: t[1], bait: 'casulo', cmp: 'sargos', menu: false, cond: { status: 'idle' }, kz: null };
   }
-  componentDidMount() { this.loadCond(); this.syncMap(); }
+  componentDidMount() {
+    try { if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; } catch (e) {}
+    if (!location.hash) { window.scrollTo(0, 0); requestAnimationFrame(function () { window.scrollTo(0, 0); }); }
+    this.loadCond(); this.syncMap();
+  }
   componentDidUpdate(pp, ps) {
     if (!ps.fish && this.state.fish) {
       this._ret = document.activeElement;
@@ -1452,7 +1456,7 @@ class Component extends DCLogic {
     var st = this.state;
     var reduce = false;
     try { reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
-    if (!this._booted) { this._booted = true; setTimeout(() => { if (this.state.cond.status === 'idle') this.loadCond(); }, 0); }
+    if (!this._booted) { this._booted = true; try { if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; } catch (e) {} setTimeout(() => { if (!location.hash) window.scrollTo(0, 0); if (this.state.cond.status === 'idle') this.loadCond(); }, 0); }
     var q = norm(st.query).trim();
     var filters = [{ id: 'all', label: 'Todas' }].concat(GROUPS.map(function (g) { return { id: g.id, label: g.nome }; })).map((c) => ({
       label: c.label, cls: st.filter === c.id ? 'on' : '', pressed: st.filter === c.id ? 'true' : 'false', pick: () => this.setState({ filter: c.id })
