@@ -125,6 +125,7 @@ button{font:inherit;color:inherit}
 @keyframes fade{from{opacity:0}to{opacity:1}}
 @keyframes slidein{from{transform:translateX(100%)}to{transform:none}}
 .knot-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 20px}
+@media (min-width:1100px){.knot-steps{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .knot-step{all:unset;box-sizing:border-box;cursor:zoom-in;display:block;width:100%;aspect-ratio:300/140;border-radius:14px;background:#fff;border:1px solid #DCE6ED;overflow:hidden;transition:border-color 150ms ease-out}
 .knot-step img{width:100%;height:100%;object-fit:contain;display:block}
 .knot-step:hover{border-color:#0F3B57}
@@ -203,6 +204,8 @@ button{font:inherit;color:inherit}
 .praia-photo{position:relative;overflow:hidden;aspect-ratio:16/7}
 @media (min-width:1100px){.praia-photo{aspect-ratio:auto;flex:1 1 auto;min-height:240px}}
 .praia-grid{display:grid;gap:20px 32px;grid-template-columns:minmax(0,1fr);padding:24px}
+.praia-svg{overflow-x:auto;border-radius:12px}.praia-svg svg{display:block;width:100%;min-width:520px;height:auto}
+@media (min-width:1100px){.praia-grid{grid-template-columns:minmax(0,1fr) !important}.praia-list{columns:2;column-gap:32px}.praia-list li{break-inside:avoid;margin-bottom:8px}}
 @media (min-width:900px){.praia-grid{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);padding:28px}}
 .lf-cl{background:none;border:none}
 .lf-cl span{width:40px;height:40px;margin:4px;border-radius:50%;background:#fff;color:#0F3B57;font:700 15px/40px Inter,sans-serif;text-align:center;display:block;box-shadow:0 0 0 3px #0F3B57,0 0 0 6px rgba(15,59,87,.18),0 2px 8px rgba(11,34,51,.3)}
@@ -223,7 +226,9 @@ button{font:inherit;color:inherit}
 @media (pointer:coarse){.bars{min-width:1450px}.day{min-width:44px}}
 @media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none !important;transition:none !important}}
 @media (max-width:1023px){.nav-desk{display:none !important}.menu-btn{display:inline-flex}.mobile-menu.open{display:flex}}
-@media (max-width:640px){.fish-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.fish-grid .card-btn span[style*="padding: 14px 16px 16px"]{padding:10px 12px 12px !important}.hook-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.chips{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;margin:0 -4px;padding-left:4px}.chips .chip{flex:none}.page{padding:0 16px}.field{grid-template-columns:1fr;gap:4px}.hero{min-height:680px}.scrim-l{background:linear-gradient(180deg,rgba(238,243,247,.95) 0%,rgba(238,243,247,.86) 55%,rgba(238,243,247,.2) 100%)}.hide-narrow{display:none !important}}
+@media (max-width:640px){.fish-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.fish-grid .card-btn span[style*="padding: 14px 16px 16px"]{padding:10px 12px 12px !important}.hook-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.chips{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;margin:0 -4px;padding-left:4px}.chips .chip{flex:none}.page{padding:0 16px}.field{grid-template-columns:1fr;gap:4px}.hero{min-height:680px}.scrim-l{background:linear-gradient(180deg,rgba(238,243,247,.95) 0%,rgba(238,243,247,.86) 55%,rgba(238,243,247,.2) 100%)}.hide-narrow{display:none !important}.brand-sub{display:none}.brand-title{white-space:nowrap}.swipe-hint{display:block !important}}
+@media (max-width:400px){.brand-title{font-size:14px !important}a[href="#topo"] img{width:36px !important;height:36px !important}.menu-btn{padding:0 12px !important;gap:6px !important}}
+@media (max-width:340px){.brand-title{white-space:normal}.fish-box{padding:0 !important;border:0 !important;background:transparent !important}.fish-grid .card-btn span[style*="font-size: 17px"]{font-size:15px !important}.seg{display:flex;flex-wrap:nowrap;overflow-x:auto;max-width:100%}.seg button{flex:none}.hero-stats{display:grid !important;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px !important}.hero-stats dt{font-size:28px !important}}
 </style>
 </helmet>
 <div style="min-height: 100vh; background: #EEF3F7; overflow-x: clip">
@@ -233,7 +238,7 @@ button{font:inherit;color:inherit}
 <div style="display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 64px; padding: 8px 10px 8px 18px; background: rgba(255,255,255,0.92); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 1px solid #DCE6ED; border-radius: 18px">
 <a href="#topo" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: #0B2233; min-height: 44px">
 <img src="assets/logo.svg" alt="" width="48" height="48" style="display: block; width: 48px; height: 48px; flex: none">
-<span style="display: flex; flex-direction: column; line-height: 1.2"><span style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 600; font-size: 16px">Há Peixe na Linha?</span><span style="font-size: 12px; color: #4A5D6B">Surfcasting e pesca de costa</span></span>
+<span style="display: flex; flex-direction: column; line-height: 1.2"><span class="brand-title" style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 600; font-size: 16px">Há Peixe na Linha?</span><span class="brand-sub" style="font-size: 12px; color: #4A5D6B">Surfcasting e pesca de costa</span></span>
 </a>
 <nav aria-label="Secções" class="nav-desk" style="display: flex; gap: 18px">
 <a class="nav-link" href="#especies">Espécies</a>
@@ -271,7 +276,7 @@ button{font:inherit;color:inherit}
 </div>
 </div>
 <div style="display: flex; flex-direction: column; gap: 16px">
-<dl style="display: flex; gap: 32px; flex-wrap: wrap; margin: 0">
+<dl class="hero-stats" style="display: flex; gap: 32px; flex-wrap: wrap; margin: 0">
 <div><dt style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 600; font-size: 32px; line-height: 1.1">{{fishCount}}</dt><dd class="meta" style="margin: 0; color: #22394A">espécies</dd></div>
 <div><dt style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 600; font-size: 32px; line-height: 1.1">{{spotCount}}</dt><dd class="meta" style="margin: 0; color: #22394A">pesqueiros</dd></div>
 <div><dt style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 600; font-size: 32px; line-height: 1.1">{{top30}}</dt><dd class="meta" style="margin: 0; color: #22394A">dias TOP nos próximos 30</dd></div>
@@ -346,21 +351,22 @@ button{font:inherit;color:inherit}
 <div style="display: flex; flex-direction: column; gap: 12px">
 <span class="eyebrow">Surfcasting · Costa da Caparica</span>
 <h2 id="praia-title" style="font-size: 24px">Ler a praia na baixa-mar</h2>
-<svg viewBox="0 0 600 230" role="img" aria-label="Perfil esquemático de uma praia de areia: praia, fundão ou canal, banco de areia e zona mais funda. Sobre o fundão a onda é espaçada, sobre o banco encurta e rebenta." style="width: 100%; height: auto; display: block">
+<div class="praia-svg"><svg viewBox="0 0 600 230" role="img" aria-label="Perfil esquemático de uma praia de areia: praia, fundão ou canal, banco de areia e zona mais funda. Sobre o fundão a onda é espaçada, sobre o banco encurta e rebenta." style="width: 100%; height: auto; display: block">
 <rect width="600" height="230" fill="#F6F9FB"></rect>
 <path d="M0 98 H600 V230 H0 Z" fill="#9FB4BE"></path>
 <g ><path d="M120 96 Q 175 82 230 96 T 340 96" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"></path><path d="M450 96 Q 505 84 560 96 T 670 96" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"></path></g>
 <g ><path d="M352 96 q 10 -16 20 0 q 10 -16 20 0 q 10 -16 20 0" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"></path><circle cx="364" cy="86" r="2.2" fill="#fff"></circle><circle cx="384" cy="84" r="1.8" fill="#fff"></circle><circle cx="404" cy="87" r="2" fill="#fff"></circle></g>
 <path d="M0 54 C 40 62 70 80 92 90 S 120 110 140 128 S 168 176 200 178 L 268 176 C 300 176 320 120 352 112 S 410 108 426 122 S 468 150 500 156 S 560 172 600 178 V230 H0 Z" fill="#C2A878"></path>
-<g font-family="Inter, sans-serif" font-size="13" fill="#0B2233"><text x="18" y="38">praia</text><text x="176" y="30">fundão / canal</text><text x="338" y="30">banco de areia</text><text x="500" y="30">mais fundo</text></g>
+<g font-family="Inter, sans-serif" font-size="15" fill="#0B2233"><text x="18" y="38">praia</text><text x="176" y="30">fundão / canal</text><text x="338" y="30">banco de areia</text><text x="500" y="30">mais fundo</text></g>
 <g stroke="#0B2233" stroke-width="1"><line x1="34" y1="44" x2="34" y2="58"></line><line x1="228" y1="36" x2="228" y2="150"></line><line x1="384" y1="36" x2="384" y2="108"></line><line x1="538" y1="36" x2="538" y2="150"></line></g>
-<g font-family="Inter, sans-serif" font-size="12" fill="#0B2233"><text x="176" y="122">onda espaçada</text><text x="398" y="74">onda curta, rebenta</text></g>
-</svg>
+<g font-family="Inter, sans-serif" font-size="14" fill="#0B2233"><text x="236" y="122">onda espaçada</text><text x="398" y="74">onda curta, rebenta</text></g>
+</svg></div>
+<p class="meta swipe-hint" style="display: none">Desliza o esquema para o lado para o veres todo →</p>
 <p class="meta">Desenho esquemático, sem escala, de nenhuma praia em particular (guia, p. 3). Procura fundões, canais, bancos e zonas com rocha; volta ao sítio quando a água subir.</p>
 </div>
 <div style="display: flex; flex-direction: column; gap: 12px">
 <h3 style="font-size: 18px">Já com o mar a subir</h3>
-<ul style="margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 8px; font-size: 15px; line-height: 1.5; color: #22394A">
+<ul class="praia-list" style="margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 8px; font-size: 15px; line-height: 1.5; color: #22394A">
 <li><strong>Onda sem espuma branca</strong> passa sobre o mais fundo: os canais. Onde a onda rebenta, o fundo sobe.</li>
 <li><strong>O peixe come ao longo do banco de areia</strong>, contra a corrente. Lança logo para lá do ponto onde a onda mais distante começa a branquear.</li>
 <li><strong>Sonda com o chumbo:</strong> lança o mais longe que puderes e recolhe devagar. Onde o chumbo parece afundar, o fundo é mais mole, e é aí que o peixe procura comida. Onde saltita, não.</li>
@@ -414,7 +420,7 @@ button{font:inherit;color:inherit}
 </div>
 </div>
 <p class="meta" aria-live="polite">{{resultsLabel}}</p>
-<div style="border: 1px solid #DCE6ED; border-radius: 20px; padding: 16px; background: #F6F9FB">
+<div class="fish-box" style="border: 1px solid #DCE6ED; border-radius: 20px; padding: 16px; background: #F6F9FB">
 <sc-if value="{{hasResults}}" hint-placeholder-val="{{ true }}">
 <div class="fish-grid">
 <sc-for list="{{fishList}}" as="f" hint-placeholder-count="12">
@@ -602,7 +608,8 @@ button{font:inherit;color:inherit}
 <sc-if value="{{cond.ok}}" hint-placeholder-val="{{ false }}"><p class="meta">{{cond.grid}}</p></sc-if>
 <sc-if value="{{cond.far}}" hint-placeholder-val="{{ false }}"><p style="font-size: 14px; color: #8E3A21">Ponto do modelo longe do pesqueiro: a ondulação real pode ser bem diferente, sobretudo dentro do estuário.</p></sc-if>
 <sc-if value="{{cond.loading}}" hint-placeholder-val="{{ true }}"><p class="meta">A carregar a previsão…</p></sc-if>
-<sc-if value="{{cond.error}}" hint-placeholder-val="{{ false }}"><div style="display: flex; gap: 12px; align-items: center; flex-wrap: wrap"><p style="font-size: 15px">Não foi possível obter a ondulação e o vento agora.</p><button class="btn btn-ghost" style="min-height: 44px; font-size: 14px" onClick="{{retryCond}}">Tentar outra vez</button></div></sc-if>
+<sc-if value="{{cond.errWeb}}" hint-placeholder-val="{{ false }}"><div style="display: flex; gap: 12px; align-items: center; flex-wrap: wrap"><p style="font-size: 15px">Não foi possível obter a ondulação e o vento agora.</p><button class="btn btn-ghost" style="min-height: 44px; font-size: 14px" onClick="{{retryCond}}">Tentar outra vez</button></div></sc-if>
+<sc-if value="{{cond.errApp}}" hint-placeholder-val="{{ false }}"><div style="display: flex; gap: 12px; align-items: center; flex-wrap: wrap"><p style="font-size: 15px; max-width: 520px">Dentro do Claude, a página não pode ligar-se à previsão. A ondulação e o vento ao vivo aparecem no site publicado.</p><a class="btn btn-ghost" href="https://anadevesa-lab.github.io/ha-peixe-na-linha/#mares" target="_blank" rel="noopener" style="min-height: 44px; font-size: 14px">Abrir o site ↗</a></div></sc-if>
 <p class="meta">Ondulação e vento: Open-Meteo (modelos Météo-France e outros, CC BY 4.0), previsão até 4 dias, atualizada sempre que abres a página. Avisos oficiais: <a href="https://www.ipma.pt" target="_blank" rel="noopener">IPMA</a>. Com mar bravo, não vás, sobretudo para pontões e rochas.</p>
 </div>
 
@@ -623,7 +630,7 @@ button{font:inherit;color:inherit}
 <span style="font-weight: 600; color: #0B2233">Coeficiente de maré · {{monthLabel}} · {{topCount}} dias TOP</span>
 <span style="display: flex; gap: 16px; flex-wrap: wrap"><span style="display: inline-flex; align-items: center; gap: 6px"><span style="width: 12px; height: 12px; border-radius: 3px; background: #C2703F"></span>70 ou mais</span><span style="display: inline-flex; align-items: center; gap: 6px"><span style="width: 12px; height: 12px; border-radius: 3px; background: #0F3B57"></span>abaixo de 70</span><span style="display: inline-flex; align-items: center; gap: 6px"><span style="font-size: 12px; font-weight: 600; color: #9A3D20">TOP</span>dia TOP</span></span>
 </div>
-<div style="overflow-x: auto"><div class="bars">
+<div class="bars-scroll" style="overflow-x: auto; position: relative"><div class="bars">
 <sc-for list="{{days}}" as="d" hint-placeholder-count="30">
 <button class="day {{d.cls}}" aria-pressed="{{d.pressed}}" aria-label="{{d.aria}}" onClick="{{d.pick}}">
 <span style="font-size: 12px; font-weight: 600; color: #9A3D20; height: 16px">{{d.topTxt}}</span>
@@ -741,14 +748,15 @@ button{font:inherit;color:inherit}
 </div>
 <div style="display: flex; flex-direction: column; gap: 16px">
 <div style="display: flex; justify-content: space-between; gap: 12px 24px; flex-wrap: wrap; align-items: flex-end">
-<div style="display: flex; flex-direction: column; gap: 6px"><h3 style="font-size: 20px">6 nós, passo a passo</h3><p class="meta">Segue com uma linha na mão. Toca num desenho para o ampliar.</p></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><h3 style="font-size: 20px">6 nós, passo a passo</h3><p class="meta">Escolhe o nó e segue com uma linha na mão. Toca num desenho para o ampliar.</p></div>
 <ul style="list-style: none; margin: 0; padding: 0; display: flex; gap: 16px; flex-wrap: wrap; font-size: 14px; color: #22394A">
 <li style="display: inline-flex; align-items: center; gap: 8px"><span style="width: 28px; height: 8px; border-radius: 4px; background: #B9653A; box-shadow: inset 0 0 0 1.5px #5C2A18"></span>Linha principal</li>
 <li style="display: inline-flex; align-items: center; gap: 8px"><span style="width: 28px; height: 8px; border-radius: 4px; background: #3E86A8; box-shadow: inset 0 0 0 1.5px #163E52"></span>Ponta com que fazes o nó</li>
 <li style="display: inline-flex; align-items: center; gap: 8px"><svg width="28" height="10" viewBox="0 0 28 10" aria-hidden="true"><path d="M1 5h20" stroke="#C0392B" stroke-width="2" stroke-dasharray="4 3"></path><path d="M20 1l7 4-7 4z" fill="#C0392B"></path></svg>Próximo movimento</li>
 </ul>
 </div>
-<sc-for list="{{knots}}" as="k" hint-placeholder-count="6">
+<div role="group" aria-label="Escolher o nó" class="chips"><sc-for list="{{knotTabs}}" as="t" hint-placeholder-count="6"><button class="chip {{t.cls}}" aria-pressed="{{t.pressed}}" onClick="{{t.pick}}">{{t.label}}</button></sc-for></div>
+<sc-for list="{{knots}}" as="k" hint-placeholder-count="1">
 <article style="border: 1px solid #DCE6ED; border-radius: 20px; padding: 20px; display: flex; flex-direction: column; gap: 16px">
 <div style="display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; align-items: flex-start">
 <div style="display: flex; flex-direction: column; gap: 4px; max-width: 620px"><h4 style="font-size: 18px">{{k.nome}}</h4><p class="meta">{{k.uso}}</p></div>
@@ -1313,7 +1321,14 @@ class Component extends DCLogic {
     try { if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; } catch (e) {}
     if (!location.hash) { window.scrollTo(0, 0); requestAnimationFrame(function () { window.scrollTo(0, 0); }); }
     this.watchLeap();
-    this.loadCond(); this.syncMap();
+    this.loadCond(); this.syncMap(); this.centerDay();
+  }
+  centerDay() {
+    setTimeout(function () {
+      var w = document.querySelector('.bars-scroll'); if (!w || w.scrollWidth <= w.clientWidth) return;
+      var b = w.querySelector('.day[aria-pressed="true"]'); if (!b) return;
+      w.scrollLeft = Math.max(0, b.offsetLeft - (w.clientWidth - b.offsetWidth) / 2);
+    }, 50);
   }
   watchLeap() {
     if (this._leapOn) return; this._leapOn = true;
@@ -1343,6 +1358,7 @@ class Component extends DCLogic {
     else if (ps.kz && !this.state.kz && this._kret && this._kret.focus) this._kret.focus();
     if (!this._leapOn) this.watchLeap();
     if (ps.spot !== this.state.spot) this.loadCond(this.state.spot);
+    if (String(ps.sel) !== String(this.state.sel) || ps.vm !== this.state.vm || ps.vy !== this.state.vy || ps.zone !== this.state.zone) this.centerDay();
     this.syncMap();
   }
   info(y, m, d, z) {
@@ -1397,7 +1413,7 @@ class Component extends DCLogic {
     var out = { hours: [], hasHours: false, ok: c.status === 'ok', loading: c.status === 'loading' || c.status === 'idle', error: c.status === 'error', items: [], days: [], updated: 'a carregar', pesqueiro: sp.nome, grid: '', far: false, now: '' };
     var t = this.today, cz = spotZone(sp), I = this.info(t[0], t[1], t[2], cz), now = Date.now(), nx = null;
     for (var k = 0; k < I.near.length; k++) if (I.near[k].t > now) { nx = I.near[k]; break; }
-    if (c.status === 'error') out.updated = 'sem ligação à previsão';
+    if (c.status === 'error') { out.updated = 'sem ligação à previsão'; var inApp = !/(github\.io|localhost|127\.0\.0\.1)$/.test(location.hostname) && location.protocol !== 'file:'; out.errApp = inApp; out.errWeb = !inApp; }
     if (c.status !== 'ok') return out;
     var mc = c.mar.current || {}, wc = c.met.current || {}, md = c.mar.daily || {}, wdl = c.met.daily || {};
     var v = function (x, f) { return x === null || x === undefined ? 'sem dado' : f(x); };
@@ -1512,7 +1528,7 @@ class Component extends DCLogic {
     var st = this.state;
     var reduce = false;
     try { reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
-    if (!this._booted) { this._booted = true; try { if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; } catch (e) {} setTimeout(() => { this.watchLeap(); if (!location.hash) window.scrollTo(0, 0); if (this.state.cond.status === 'idle') this.loadCond(); }, 0); }
+    if (!this._booted) { this._booted = true; try { if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; } catch (e) {} setTimeout(() => { this.watchLeap(); this.centerDay(); if (!location.hash) window.scrollTo(0, 0); if (this.state.cond.status === 'idle') this.loadCond(); }, 0); }
     var q = norm(st.query).trim();
     var filters = [{ id: 'all', label: 'Todas' }].concat(GROUPS.map(function (g) { return { id: g.id, label: g.nome }; })).map((c) => ({
       label: c.label, cls: st.filter === c.id ? 'on' : '', pressed: st.filter === c.id ? 'true' : 'false', pick: () => this.setState({ filter: c.id })
@@ -1604,8 +1620,10 @@ class Component extends DCLogic {
     var calNotes = CAL.map(function (r) { var f = byId(FISH, r.id); return { nome: f.curto || f.nome, t: r.t }; }).concat(CAL_SEASON.map(function (r) { var f = byId(FISH, r[0]); return { nome: f ? (f.curto || f.nome) : cap(r[0]), t: r[1] }; }));
 
     // NÓS
-    var knots = KNOTS.map((k, ki) => ({ nome: k.nome, uso: k.uso, hasFotos: !!KFOTOS[k.k], fotos: KFOTOS[k.k] || '', anim: KANIM[k.k],
-      steps: k.steps.map((t, j) => ({ n: j + 1, t: t, img: B + KS[k.k][j], zoom: () => this.setState({ kz: [ki, j] }) })) }));
+    var kSel = st.knot || 0;
+    var knotTabs = KNOTS.map((k, ki) => ({ label: k.nome.replace(/\s*\(.*\)$/, ''), cls: ki === kSel ? 'on' : '', pressed: ki === kSel ? 'true' : 'false', pick: () => this.setState({ knot: ki }) }));
+    var knots = KNOTS.map((k, ki) => ({ ki: ki, nome: k.nome, uso: k.uso, hasFotos: !!KFOTOS[k.k], fotos: KFOTOS[k.k] || '', anim: KANIM[k.k],
+      steps: k.steps.map((t, j) => ({ n: j + 1, t: t, img: B + KS[k.k][j], zoom: () => this.setState({ kz: [ki, j] }) })) })).filter((k) => k.ki === kSel);
     var kz = {}, kzOpen = !!st.kz;
     if (kzOpen) { var kk = KNOTS[st.kz[0]], kj = st.kz[1]; kz = { nome: kk.nome, n: kj + 1, t: kk.steps[kj], img: B + KS[kk.k][kj], hasPrev: kj > 0, hasNext: kj < 3, last: kj === 3 }; }
     var kzMove = (dlt) => { var c = this.state.kz; if (!c) return; var j = c[1] + dlt; if (j < 0 || j > 3) return; this.setState({ kz: [c[0], j] }); };
@@ -1662,7 +1680,7 @@ class Component extends DCLogic {
       calMonths: calMonths, cal: cal, calNotes: calNotes,
       baits: baits, bait: bait,
       hooks: HOOKS.map(function (h) { return { nome: h[0], img: B + h[1], txt: h[2] }; }),
-      knots: knots, kzOpen: kzOpen, kz: kz,
+      knots: knots, knotTabs: knotTabs, kzOpen: kzOpen, kz: kz,
       kzClose: () => this.setState({ kz: null }), kzPrev: () => kzMove(-1), kzNext: () => kzMove(1),
       kzBackdrop: (e) => { if (e.target === e.currentTarget) this.setState({ kz: null }); },
       kzKey: (e) => {
