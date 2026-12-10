@@ -62,6 +62,10 @@ button{font:inherit;color:inherit}
 .menu-btn{display:none}
 .nav-link.nav-diario{background:#DCEBF5;color:#0F3B57;font-weight:700;padding:0 16px;border-radius:999px;box-shadow:inset 0 0 0 1px #B9D3E4}.nav-link.nav-diario:hover{background:#CFE3F0;text-decoration:none}
 .diario-mob{display:none}
+.hero-diario{display:inline-flex;font-weight:700;background:#DCEBF5;color:#0F3B57;box-shadow:inset 0 0 0 1px #B9D3E4}
+.fab-diario{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:45;min-height:56px;padding:0 24px;font-size:16px;font-weight:700;transition:opacity 200ms ease-out,transform 200ms cubic-bezier(.16,1,.3,1)}
+html.dz-in-view .fab-diario,html.menu-open .fab-diario{opacity:0;transform:translateY(12px);pointer-events:none}
+@media print{.fab-diario{display:none}}
 .chip{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid #C9D7E1;background:#fff;font-size:14px;font-weight:500;cursor:pointer;transition:transform 150ms ease-out}
 .chip:hover{transform:translateY(-1px)}
 .chip.on{background:#0F3B57;border-color:#0F3B57;color:#fff}
@@ -1016,6 +1020,7 @@ button{font:inherit;color:inherit}
 <div class="cta-copy"><span class="eyebrow" style="color: #F3C9B4">Antes de sair</span><h2 id="cta-title" class="h2">Vê a janela de hoje antes de sair</h2><p style="color: #C9DDEA">Hoje, {{today.diaCurto}}: coeficiente {{today.coef}}, {{today.nota}}. Próximo dia TOP: {{nextTop.dia}} ({{nextTop.sol}}).</p><a class="btn btn-light" href="#mares" style="align-self: flex-start">Ver marés de hoje</a></div>
 </section>
 </main>
+<a class="btn btn-primary fab-diario" href="#diario" aria-label="Abrir o Diário de pesca"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5V5a2 2 0 0 1 2-2h13v16H6.5a2.5 2.5 0 0 0 0 5H19"></path><path d="M9 7h6"></path></svg>Diário</a>
 
 <footer style="padding: 48px 0 56px">
 <div class="page" style="display: flex; flex-direction: column; gap: 12px; font-size: 14px; line-height: 1.6; color: #4A5D6B">
@@ -1558,7 +1563,7 @@ class Component extends DCLogic {
       var go = function () { if (moved || location.hash !== h) return; var el = document.getElementById(h.slice(1)); if (el) el.scrollIntoView({ block: 'start' }); };
       requestAnimationFrame(go); setTimeout(go, 350); setTimeout(go, 1200); window.addEventListener('load', function () { setTimeout(go, 50); }, { once: true });
     }
-    this.watchLeap();
+    this.watchLeap(); this.watchFab();
     this.loadCond(); this.syncMap(); this.centerDay(); this.dzBoot(); this.dzCloudBoot(); this.syncDz();
   }
   centerDay() {
@@ -1567,6 +1572,12 @@ class Component extends DCLogic {
       var b = w.querySelector('.day[aria-pressed="true"]'); if (!b) return;
       w.scrollLeft = Math.max(0, b.offsetLeft - (w.clientWidth - b.offsetWidth) / 2);
     }, 50);
+  }
+  watchFab() {
+    try {
+      var el = document.getElementById('diario'); if (!el || !('IntersectionObserver' in window)) return;
+      new IntersectionObserver(function (es) { document.documentElement.classList.toggle('dz-in-view', es[0].isIntersecting); }, { rootMargin: '0px 0px -35% 0px' }).observe(el);
+    } catch (e) {}
   }
   watchLeap() {
     if (this._leapOn) return; this._leapOn = true;
@@ -2171,7 +2182,7 @@ class Component extends DCLogic {
     return {
       dzv: this.dzVals(),
       menuCls: st.menu ? 'open' : '', menuExpanded: st.menu ? 'true' : 'false',
-      toggleMenu: () => this.setState({ menu: !st.menu }), closeMenu: () => this.setState({ menu: false }),
+      toggleMenu: () => { document.documentElement.classList.toggle('menu-open', !st.menu); this.setState({ menu: !st.menu }); }, closeMenu: () => { document.documentElement.classList.remove('menu-open'); this.setState({ menu: false }); },
       navItems: NAV.map(function (n) { return { href: n[0], label: n[1], cls: n[0] === '#diario' ? 'nav-diario' : '' }; }),
       tilt: (e) => { if (reduce) return; var el = e.currentTarget, r = el.getBoundingClientRect(); el.style.setProperty('--ry', ((((e.clientX - r.left) / r.width) - 0.5) * 6).toFixed(2) + 'deg'); el.style.setProperty('--rx', ((0.5 - ((e.clientY - r.top) / r.height)) * 6).toFixed(2) + 'deg'); },
       untilt: (e) => { e.currentTarget.style.setProperty('--rx', '0deg'); e.currentTarget.style.setProperty('--ry', '0deg'); },
