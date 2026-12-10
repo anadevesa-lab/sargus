@@ -1,5 +1,5 @@
 // Há Peixe na Linha? — funciona sem rede depois da primeira visita.
-const V = '20261210151859';
+const V = '20261210151946';
 const CORE = ['./', 'index.html', 'dc-mini.js', 'vendor/firebase/hpnl-cloud.js', 'vendor/leaflet/leaflet.js', 'vendor/leaflet/leaflet.css', 'assets/logo.svg', 'assets/icon-192.png', 'manifest.webmanifest'];
 self.addEventListener('install', (e) => { e.waitUntil(caches.open('hpnl-' + V).then((c) => c.addAll(CORE)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', (e) => { e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k.startsWith('hpnl-') && k !== 'hpnl-' + V).map((k) => caches.delete(k)))).then(() => self.clients.claim())); });
