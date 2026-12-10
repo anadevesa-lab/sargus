@@ -1,7 +1,7 @@
 {
-  "name": "Fish On!",
-  "short_name": "Fish On!",
-  "description": "Fish On! — diário de pesca e guia de surfcasting de Há Peixe na Linha?, da Costa da Caparica à Ericeira.",
+  "name": "SARGUS",
+  "short_name": "SARGUS",
+  "description": "SARGUS: diário de pesca e guia de surfcasting da Costa da Caparica à Ericeira.",
   "lang": "pt-PT",
   "start_url": "./?app=1#diario",
   "scope": "./",
