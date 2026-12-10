@@ -237,6 +237,7 @@ button{font:inherit;color:inherit}
 
 
 /* ===== Diário ===== */
+.dz-account{display:flex;justify-content:space-between;align-items:center;gap:14px 20px;flex-wrap:wrap;border:1px solid #DCE6ED;border-radius:20px;padding:16px 20px;background:#EEF4F8}
 .dz-grid{display:grid;gap:24px;grid-template-columns:minmax(0,1fr)}
 @media (min-width:1000px){.dz-grid{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:start}}
 .dz-form,.dz-side{display:flex;flex-direction:column;gap:16px;border:1px solid #DCE6ED;border-radius:20px;padding:20px;background:#F6F9FB}
@@ -761,8 +762,18 @@ button{font:inherit;color:inherit}
 
 <!-- DIÁRIO -->
 <section id="diario" class="panel" aria-labelledby="dia-title" style="padding: clamp(24px, 4vw, 44px); display: flex; flex-direction: column; gap: 24px; scroll-margin-top: 100px">
-<div style="display: flex; flex-direction: column; gap: 10px"><span class="eyebrow">O meu diário</span><h2 id="dia-title" class="h2">Regista o que apanhas: a maré e o mar ficam anotados sozinhos</h2><p class="lede">Escolhes o pesqueiro e o peixe. O site junta o coeficiente, a distância à preia-mar e, com rede, a ondulação e o vento dessa hora. Com o GPS ligado, guarda também o ponto exato de cada captura. É um diário só teu: os registos ficam guardados apenas neste telemóvel.</p></div>
+<div style="display: flex; flex-direction: column; gap: 10px"><span class="eyebrow">O meu diário</span><h2 id="dia-title" class="h2">Regista o que apanhas: a maré e o mar ficam anotados sozinhos</h2><p class="lede">Escolhes o pesqueiro e o peixe. O site junta o coeficiente, a distância à preia-mar e, com rede, a ondulação e o vento dessa hora. Com o GPS ligado, guarda também o ponto exato de cada captura. É um diário só teu: entra com a conta Google para o veres em qualquer telemóvel.</p></div>
 
+<sc-if value="{{dzv.cloudOn}}" hint-placeholder-val="{{ false }}">
+<div class="dz-account">
+<sc-if value="{{dzv.loggedOut}}" hint-placeholder-val="{{ true }}"><p style="font-size: 15px; max-width: 60ch">Entra com a tua conta Google para guardares o diário no teu perfil privado e o veres em qualquer telemóvel. Os registos que já tens aqui passam para a conta.</p><button class="btn btn-primary" onClick="{{dzv.signIn}}">Entrar com Google</button></sc-if>
+<sc-if value="{{dzv.loggedIn}}" hint-placeholder-val="{{ false }}"><div style="display: flex; flex-direction: column; gap: 2px; min-width: 0"><p style="font-size: 15px"><strong>{{dzv.userName}}</strong> · <span style="overflow-wrap: anywhere">{{dzv.userEmail}}</span></p><p class="meta" role="status">{{dzv.sync}}</p></div>
+<div style="display: flex; gap: 8px; flex-wrap: wrap"><button class="btn btn-ghost" style="min-height: 44px; font-size: 14px" onClick="{{dzv.signOut}}">Sair</button>
+<sc-if value="{{dzv.delAccNot}}" hint-placeholder-val="{{ true }}"><button class="btn btn-ghost" style="min-height: 44px; font-size: 14px" onClick="{{dzv.askDelAcc}}">Apagar conta e dados</button></sc-if>
+<sc-if value="{{dzv.delAccConfirm}}" hint-placeholder-val="{{ false }}"><button class="btn btn-primary" style="min-height: 44px; font-size: 14px; background: #9A3D20" onClick="{{dzv.delAcc}}">Apagar de vez a conta e todos os registos</button><button class="btn btn-ghost" style="min-height: 44px; font-size: 14px" onClick="{{dzv.cancelDelAcc}}">Cancelar</button></sc-if>
+</div></sc-if>
+</div>
+</sc-if>
 <div class="dz-grid">
 <div class="dz-form" role="group" aria-labelledby="dz-form-title">
 <h3 id="dz-form-title" style="font-size: 20px">Novo registo</h3>
@@ -1508,14 +1519,14 @@ class Component extends DCLogic {
     var t = lisbonToday();
     this.today = t;
     this._memo = {};
-    this.state = { dzGps: dzGpsPref(), diario: this.dzLoad(), dz: this.dzBlank(), dzThumbs: {}, dzDel: null, dzErr: '', dzOk: '', dzGeoTxt: '', filter: 'all', query: '', fish: null, spot: 'saojoao', sf: 'all', zone: 'cascais', sel: t, vy: t[0], vm: t[1], bait: 'casulo', cmp: 'sargos', menu: false, cond: { status: 'idle' }, kz: null };
+    this.state = { dzUser: null, dzCloudOn: false, dzSync: '', dzDelAcc: false, dzGps: dzGpsPref(), diario: this.dzLoad(), dz: this.dzBlank(), dzThumbs: {}, dzDel: null, dzErr: '', dzOk: '', dzGeoTxt: '', filter: 'all', query: '', fish: null, spot: 'saojoao', sf: 'all', zone: 'cascais', sel: t, vy: t[0], vm: t[1], bait: 'casulo', cmp: 'sargos', menu: false, cond: { status: 'idle' }, kz: null };
     this._lastState = Object.assign({}, this.state);
   }
   componentDidMount() {
     try { if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; } catch (e) {}
     if (!location.hash) { window.scrollTo(0, 0); requestAnimationFrame(function () { window.scrollTo(0, 0); }); }
     this.watchLeap();
-    this.loadCond(); this.syncMap(); this.centerDay(); this.dzBoot(); this.syncDz();
+    this.loadCond(); this.syncMap(); this.centerDay(); this.dzBoot(); this.dzCloudBoot(); this.syncDz();
   }
   centerDay() {
     setTimeout(function () {
@@ -1767,7 +1778,7 @@ class Component extends DCLogic {
     var get = function (u) { return fetch(u).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }); };
     var done = (patch) => {
       var list = this.state.diario.map(function (x) { return x.id === id ? Object.assign({}, x, patch, { condTried: true }) : x; });
-      this.dzStore(list); this.setState({ diario: list });
+      this.dzPersist(list, list.filter(function (x) { return x.id === id; }), []); this.setState({ diario: list });
     };
     Promise.all([get('https://marine-api.open-meteo.com/v1/marine?' + q + '&hourly=wave_height,wave_period'), get('https://api.open-meteo.com/v1/forecast?' + q + '&hourly=wind_speed_10m,wind_direction_10m&wind_speed_unit=kmh')])
       .then(function (r) {
@@ -1795,17 +1806,74 @@ class Component extends DCLogic {
       isco: d.isco, tec: d.tec, nota: String(d.nota || '').trim(), foto: !!d.foto, onda: null, per: null, vento: null, vdir: null, condTried: false };
     var tide = this.dzTide(e.when, this.dzWhere(e).zone) || {};
     e.coef = tide.coef; e.top = !!tide.top; e.pmMin = tide.pmMin;
-    var list = [e].concat(this.state.diario);
-    if (!this.dzStore(list)) { this.setState({ dzErr: 'Não foi possível guardar neste browser (memória cheia ou modo privado).' }); return; }
+    var list = [e].concat(this.state.diario), user = this.state.dzUser;
     var thumbs = this.state.dzThumbs;
-    if (d.foto) { thumbs = Object.assign({}, thumbs); thumbs[id] = d.foto; this.dzFotoOp('put', id, d.foto).catch(function () {}); }
+    if (d.foto) { thumbs = Object.assign({}, thumbs); thumbs[id] = d.foto; }
+    if (user) { window.HPNLCloud.put(user.uid, Object.assign({}, e, { foto: d.foto || null })).catch(() => this.setState({ dzSync: 'Não foi possível enviar um registo. Tenta outra vez mais tarde.' })); }
+    else {
+      if (!this.dzStore(list)) { this.setState({ dzErr: 'Não foi possível guardar neste browser (memória cheia ou modo privado).' }); return; }
+      if (d.foto) this.dzFotoOp('put', id, d.foto).catch(function () {});
+    }
     var fin = document.getElementById('dz-foto-in'); if (fin) fin.value = '';
     this.setState({ diario: list, dzThumbs: thumbs, dz: this.dzBlank({ spot: d.spot, isco: d.isco, tec: d.tec, localNome: d.localNome, zona: d.zona }), dzErr: '', dzOk: 'Registo guardado' + (e.lat != null ? ' com a localização GPS.' : '.'), dzGeoTxt: '' });
     if (Math.abs(Date.now() - dzMs(e.when)) < 7 * 864e5) this.dzCond(id);
   }
+  dzPersist(list, changed, deleted) {
+    var u = this.state.dzUser, th = this.state.dzThumbs;
+    if (!u) { this.dzStore(list); return; }
+    changed.forEach(function (e) { window.HPNLCloud.put(u.uid, Object.assign({}, e, { foto: th[e.id] || null })).catch(function () {}); });
+    deleted.forEach(function (id) { window.HPNLCloud.del(u.uid, id).catch(function () {}); });
+  }
+  dzCloudBoot() {
+    if (this._dzCloudWait) return; this._dzCloudWait = true;
+    var go = () => {
+      if (this._dzCloudInit || !window.HPNLCloud) return; this._dzCloudInit = true; this._dzCondAsked = {};
+      this.setState({ dzCloudOn: true });
+      window.HPNLCloud.onUser((u) => {
+        if (this._dzUnsub) { this._dzUnsub(); this._dzUnsub = null; }
+        if (!u) { this.setState({ dzUser: null, diario: this.dzLoad(), dzSync: '' }); this.dzFotoOp('all').then((m) => this.setState({ dzThumbs: m })).catch(function () {}); return; }
+        this.setState({ dzUser: u, dzSync: 'A sincronizar…', dzErr: '' });
+        this.dzMigrate(u);
+        this._dzUnsub = window.HPNLCloud.watch(u.uid, (docs, fromCache) => {
+          var th = {}, pend = false, list = docs.map(function (d) { if (d._pending) pend = true; if (d.foto) th[d.id] = d.foto; var x = Object.assign({}, d, { foto: !!d.foto }); delete x._pending; return x; });
+          this.setState({ diario: list, dzThumbs: th, dzSync: pend ? 'Há registos por enviar: ficam guardados neste telemóvel e seguem quando houver rede.' : fromCache ? 'Sem rede: a mostrar a cópia guardada neste telemóvel.' : 'Tudo sincronizado.' });
+          list.forEach((e) => { if (!e.condTried && !this._dzCondAsked[e.id] && Math.abs(Date.now() - dzMs(e.when)) < 7 * 864e5) { this._dzCondAsked[e.id] = 1; this.dzCond(e.id); } });
+        }, () => this.setState({ dzSync: 'Erro ao sincronizar. Volta a tentar mais tarde.' }));
+      });
+    };
+    if (window.HPNLCloud) go(); else window.addEventListener('hpnl-cloud-ready', go, { once: true });
+  }
+  dzMigrate(u) {
+    var local = this.dzLoad(); if (!local.length) return;
+    this.dzFotoOp('all').catch(function () { return {}; }).then((m) => {
+      m = m || {};
+      var recs = local.map(function (e) { return Object.assign({}, e, { foto: m[e.id] || null }); });
+      return window.HPNLCloud.putMany(u.uid, recs).then(() => {
+        try { localStorage.removeItem(DZ_KEY); } catch (e) {}
+        local.forEach((e) => { this.dzFotoOp('del', e.id).catch(function () {}); });
+        this.setState({ dzOk: recs.length + (recs.length === 1 ? ' registo deste telemóvel passou' : ' registos deste telemóvel passaram') + ' para a tua conta.' });
+      });
+    }).catch(() => this.setState({ dzSync: 'Os registos deste telemóvel ainda não passaram para a conta. Tenta outra vez com rede.' }));
+  }
+  dzSignIn() {
+    if (!window.HPNLCloud) return;
+    this.setState({ dzErr: '' });
+    window.HPNLCloud.signIn().catch((e) => {
+      var c = e && e.code || '';
+      if (c === 'auth/popup-closed-by-user' || c === 'auth/cancelled-popup-request') return;
+      this.setState({ dzErr: c === 'auth/popup-blocked' ? 'O browser bloqueou a janela de entrada. Autoriza janelas pop-up para este site e tenta outra vez.' : c === 'auth/network-request-failed' ? 'Sem rede: para entrar a primeira vez é preciso ligação.' : 'Não foi possível entrar (' + c + ').' });
+    });
+  }
+  dzDeleteAccount() {
+    var u = this.state.dzUser; if (!u) return;
+    this.setState({ dzSync: 'A apagar a conta e todos os registos…', dzDelAcc: false });
+    window.HPNLCloud.deleteAccount(u.uid).then(() => this.setState({ dzOk: 'Conta e registos apagados.', dzSync: '' }))
+      .catch((e) => this.setState({ dzErr: 'Não foi possível apagar a conta (' + (e && e.code || 'erro') + '). Os registos podem já ter sido apagados; tenta outra vez.' }));
+  }
   dzDelete(id) {
     var list = this.state.diario.filter(function (x) { return x.id !== id; });
-    this.dzStore(list); this.dzFotoOp('del', id).catch(function () {});
+    if (this.state.dzUser) window.HPNLCloud.del(this.state.dzUser.uid, id).catch(function () {});
+    else { this.dzStore(list); this.dzFotoOp('del', id).catch(function () {}); }
     var th = Object.assign({}, this.state.dzThumbs); delete th[id];
     this.setState({ diario: list, dzDel: null, dzThumbs: th });
   }
@@ -1855,7 +1923,8 @@ class Component extends DCLogic {
         nada: g(r, 'nada') === '1', sp: g(r, 'especie_id'), outra: g(r, 'especie_id') === 'outra' ? g(r, 'especie') : '', cm: num(g(r, 'cm')), kg: num(g(r, 'kg')), dest: g(r, 'destino'),
         isco: g(r, 'isco_id'), tec: g(r, 'tecnica'), nota: g(r, 'notas'), foto: false, coef: num(g(r, 'coeficiente')), top: g(r, 'dia_top') === 'sim', pmMin: num(g(r, 'min_da_preia_mar')),
         onda: num(g(r, 'ondulacao_m')), per: num(g(r, 'periodo_s')), vento: num(g(r, 'vento_kmh')), vdir: null, condTried: true }; });
-      var list = add.concat(this.state.diario); this.dzStore(list);
+      var list = add.concat(this.state.diario);
+      if (this.state.dzUser) window.HPNLCloud.putMany(this.state.dzUser.uid, add).catch(function () {}); else this.dzStore(list);
       this.setState({ diario: list, dzOk: add.length + (add.length === 1 ? ' registo importado.' : ' registos importados.') + ' As fotos não vêm no ficheiro.', dzErr: '' });
       ev.target.value = '';
     };
@@ -1925,20 +1994,22 @@ class Component extends DCLogic {
       solteiCls: ss.c, solteiPressed: ss.p, guardeiCls: sg.c, guardeiPressed: sg.p, setSoltei: () => this.dzSet({ dest: 'soltei' }), setGuardei: () => this.dzSet({ dest: 'guardei' }),
       hasWarn: !!dw, warn: dw, hasErr: !!st.dzErr, err: st.dzErr, hasOk: !!st.dzOk, ok: st.dzOk,
       hasFoto: !!d.foto, foto: d.foto || '', fotoLabel: d.foto ? 'Trocar foto' : 'Juntar foto', onFoto: (ev) => this.dzFoto(ev), clearFoto: () => this.dzSet({ foto: null }),
+      cloudOn: st.dzCloudOn, loggedIn: !!st.dzUser, loggedOut: st.dzCloudOn && !st.dzUser, userName: st.dzUser ? (st.dzUser.name || 'A tua conta') : '', userEmail: st.dzUser ? st.dzUser.email : '', sync: st.dzSync,
+      signIn: () => this.dzSignIn(), signOut: () => { if (window.HPNLCloud) window.HPNLCloud.signOut(); }, askDelAcc: () => this.setState({ dzDelAcc: true }), cancelDelAcc: () => this.setState({ dzDelAcc: false }), delAcc: () => this.dzDeleteAccount(), delAccConfirm: !!st.dzDelAcc, delAccNot: !st.dzDelAcc,
       save: () => this.dzSave(), pdf: () => this.dzPdf(), csv: () => this.dzCsv(), importCsv: (ev) => this.dzImport(ev),
       st: { saidas: ok.length, peixes: fishN, guardados: all.filter(function (e) { return e.dest === 'guardei'; }).length, zero: ok.filter(function (k) { return !outs[k].fish; }).length,
         topRate: rate(function (o) { return o.top; }), otherRate: rate(function (o) { return !o.top; }) },
       bySp: count(function (e) { return dzSpName(e); }), byIsco: count(function (e) { return dzIscoName(e.isco); }), bySpot: count((e) => this.dzWhere(e).nome),
       hasData: all.length > 0, noData: all.length === 0, count: all.length, list: list,
       printSub: dates.length ? 'De ' + dzWhenTxt(dates[0]).split(' · ')[0] + ' a ' + dzWhenTxt(dates[dates.length - 1]).split(' · ')[0] + ' · ' + all.length + ' registos' : 'Sem registos',
-      note: 'Diário privado: os registos e as fotos não saem deste telemóvel. Para juntar a ondulação, o site envia ao Open-Meteo apenas as coordenadas e a hora. Guardado só neste browser. Exporta para Excel de vez em quando: se limpares os dados do browser, os registos perdem-se. O PDF abre a janela de impressão: escolhe "Guardar como PDF".'
+      note: (st.dzUser ? 'Diário privado na tua conta: base de dados do Google em Madrid (UE). Na app só tu vês os teus registos; a gestão do site tem acesso técnico à base de dados. ' : 'Sem entrar, os registos e as fotos ficam só neste browser: se limpares os dados do browser, perdem-se. Exporta para Excel de vez em quando. ') + 'Para juntar a ondulação, o site envia ao Open-Meteo apenas as coordenadas e a hora. O PDF abre a janela de impressão: escolhe "Guardar como PDF".'
     };
   }
   renderVals() {
     var st = this.state;
     var reduce = false;
     try { reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
-    if (!this._booted) { this._booted = true; try { if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; } catch (e) {} setTimeout(() => { this.watchLeap(); this.centerDay(); this.dzBoot(); this.syncDz(); if (!location.hash) window.scrollTo(0, 0); if (this.state.cond.status === 'idle') this.loadCond(); }, 0); }
+    if (!this._booted) { this._booted = true; try { if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; } catch (e) {} setTimeout(() => { this.watchLeap(); this.centerDay(); this.dzBoot(); this.dzCloudBoot(); this.syncDz(); if (!location.hash) window.scrollTo(0, 0); if (this.state.cond.status === 'idle') this.loadCond(); }, 0); }
     var q = norm(st.query).trim();
     var filters = [{ id: 'all', label: 'Todas' }].concat(GROUPS.map(function (g) { return { id: g.id, label: g.nome }; })).map((c) => ({
       label: c.label, cls: st.filter === c.id ? 'on' : '', pressed: st.filter === c.id ? 'true' : 'false', pick: () => this.setState({ filter: c.id })
@@ -2121,5 +2192,6 @@ class Component extends DCLogic {
 DCMini.mount(Component, document.getElementById('app'), document.getElementById('tpl'));
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(function () {});
 </script>
+<script src="vendor/firebase/hpnl-cloud.js" defer></script>
 </body>
 </html>
