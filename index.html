@@ -9,8 +9,8 @@
 <meta property="og:site_name" content="SARGUS">
 <meta property="og:title" content="SARGUS · Surfcasting em Lisboa">
 <meta property="og:description" content="Diário de pesca e guia de surfcasting: marés, pesqueiros e espécies da Costa da Caparica à Ericeira.">
-<meta property="og:url" content="https://anadevesa-lab.github.io/ha-peixe-na-linha/">
-<meta property="og:image" content="https://anadevesa-lab.github.io/ha-peixe-na-linha/assets/og-sargus.jpg">
+<meta property="og:url" content="https://anadevesa-lab.github.io/sargus/">
+<meta property="og:image" content="https://anadevesa-lab.github.io/sargus/assets/og-sargus.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Logótipo SARGUS: peixe a saltar e o nome SARGUS">
@@ -699,7 +699,7 @@ button{font:inherit;color:inherit}
 <sc-if value="{{cond.far}}" hint-placeholder-val="{{ false }}"><p style="font-size: 14px; color: #8E3A21">Ponto do modelo longe do pesqueiro: a ondulação real pode ser bem diferente, sobretudo dentro do estuário.</p></sc-if>
 <sc-if value="{{cond.loading}}" hint-placeholder-val="{{ true }}"><p class="meta">A carregar a previsão…</p></sc-if>
 <sc-if value="{{cond.errWeb}}" hint-placeholder-val="{{ false }}"><div style="display: flex; gap: 12px; align-items: center; flex-wrap: wrap"><p style="font-size: 15px">Não foi possível obter a ondulação e o vento agora.</p><button class="btn btn-ghost" style="min-height: 44px; font-size: 14px" onClick="{{retryCond}}">Tentar outra vez</button></div></sc-if>
-<sc-if value="{{cond.errApp}}" hint-placeholder-val="{{ false }}"><div style="display: flex; gap: 12px; align-items: center; flex-wrap: wrap"><p style="font-size: 15px; max-width: 520px">Dentro do Claude, a página não pode ligar-se à previsão. A ondulação e o vento ao vivo aparecem no site publicado.</p><a class="btn btn-ghost" href="https://anadevesa-lab.github.io/ha-peixe-na-linha/#mares" target="_blank" rel="noopener" style="min-height: 44px; font-size: 14px">Abrir o site ↗</a></div></sc-if>
+<sc-if value="{{cond.errApp}}" hint-placeholder-val="{{ false }}"><div style="display: flex; gap: 12px; align-items: center; flex-wrap: wrap"><p style="font-size: 15px; max-width: 520px">Dentro do Claude, a página não pode ligar-se à previsão. A ondulação e o vento ao vivo aparecem no site publicado.</p><a class="btn btn-ghost" href="https://anadevesa-lab.github.io/sargus/#mares" target="_blank" rel="noopener" style="min-height: 44px; font-size: 14px">Abrir o site ↗</a></div></sc-if>
 <p class="meta">Ondulação e vento: Open-Meteo (modelos Météo-France e outros, CC BY 4.0), previsão até 4 dias, atualizada sempre que abres a página. Avisos oficiais: <a href="https://www.ipma.pt" target="_blank" rel="noopener">IPMA</a>. Com mar bravo, não vás, sobretudo para pontões e rochas.</p>
 </div>
 
