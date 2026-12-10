@@ -154,10 +154,23 @@ button{font:inherit;color:inherit}
 .hcol.win{background:#F3DCCF}
 .hcol.now{box-shadow:inset 0 0 0 2px #0F3B57}
 .hsol{color:#8E3A21;font-weight:600;font-size:12px !important}
-.cta-fish{position:relative;overflow:hidden;border-radius:28px;background:#0F3B57;color:#fff;padding:clamp(28px,5vw,56px);min-height:300px;display:flex;align-items:center}
-.cta-copy{position:relative;z-index:1;display:flex;flex-direction:column;gap:12px;max-width:560px}
-.cta-art{position:absolute;right:-30px;top:50%;transform:translateY(-50%) rotate(-4deg);width:min(460px,46%);height:auto;pointer-events:none}
-@media (max-width:760px){.cta-fish{flex-direction:column;align-items:flex-start;padding-top:220px}.cta-art{top:0;right:-16px;transform:rotate(-4deg);width:230px}}
+.cta-fish{position:relative;overflow:visible;border-radius:28px;background:#0F3B57;color:#fff;padding:clamp(28px,5vw,56px);min-height:320px;display:flex;align-items:center;margin-top:110px;isolation:isolate}
+.cta-fish::before{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(120% 90% at 85% 100%,rgba(201,221,234,.16),transparent 60%);pointer-events:none}
+.cta-copy{position:relative;z-index:2;display:flex;flex-direction:column;gap:12px;max-width:560px}
+.cta-art-wrap{position:absolute;right:3%;top:-130px;width:min(480px,44%);pointer-events:none;z-index:1}
+.cta-art-wrap{-webkit-mask-image:linear-gradient(to left,transparent 0,#000 14%),linear-gradient(to bottom,transparent 0,#000 9%);-webkit-mask-composite:source-in;mask-image:linear-gradient(to left,transparent 0,#000 14%),linear-gradient(to bottom,transparent 0,#000 9%);mask-composite:intersect}
+.cta-art{display:block;width:100%;height:auto;transform:rotate(-4deg)}
+.cta-art.in{animation:leap 1.1s cubic-bezier(.22,1.25,.36,1) both,bob 4.5s ease-in-out 1.1s infinite alternate}
+@keyframes leap{0%{opacity:0;transform:translateY(110px) rotate(16deg) scale(.9)}55%{opacity:1}100%{opacity:1;transform:translateY(0) rotate(-4deg) scale(1)}}
+@keyframes bob{0%{transform:translateY(0) rotate(-4deg)}100%{transform:translateY(-10px) rotate(-1.5deg)}}
+.cta-bubbles{position:absolute;inset:0;border-radius:inherit;overflow:hidden;pointer-events:none;z-index:0}
+.cta-bubbles i{position:absolute;bottom:-20px;width:10px;height:10px;border-radius:50%;border:1.5px solid rgba(201,221,234,.55);animation:rise 7s linear infinite}
+.cta-bubbles i:nth-child(1){right:30%;animation-delay:0s}
+.cta-bubbles i:nth-child(2){right:22%;width:6px;height:6px;animation-delay:2.3s;animation-duration:6s}
+.cta-bubbles i:nth-child(3){right:38%;width:8px;height:8px;animation-delay:4.1s;animation-duration:8s}
+@keyframes rise{0%{transform:translateY(0);opacity:0}15%{opacity:1}100%{transform:translateY(-300px) translateX(-12px);opacity:0}}
+@media (max-width:760px){.cta-fish{flex-direction:column;align-items:flex-start;padding-top:170px;margin-top:90px}.cta-art-wrap{top:-90px;right:-6px;width:250px}}
+@media (prefers-reduced-motion: reduce){.cta-art.in{animation:none}.cta-bubbles{display:none}}
 .sab-art{position:absolute;right:-40px;top:-24px;width:420px;height:auto;opacity:.07;pointer-events:none}
 @media (max-width:760px){.sab-art{width:260px;right:-60px}}
 .law-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(250px,100%),1fr));gap:14px}
@@ -763,7 +776,8 @@ button{font:inherit;color:inherit}
 
 <!-- CTA -->
 <section class="on-dark cta-fish" aria-labelledby="cta-title">
-<img class="cta-art" src="assets/peixe_laranja.webp" alt="" loading="lazy">
+<div class="cta-bubbles" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="cta-art-wrap" data-dc-keep="1" data-leap="1"><img class="cta-art" src="assets/peixe_laranja.webp" alt="" loading="lazy"></div>
 <div class="cta-copy"><span class="eyebrow" style="color: #F3C9B4">Antes de sair</span><h2 id="cta-title" class="h2">Vê a janela de hoje antes de sair</h2><p style="color: #C9DDEA">Hoje, {{today.diaCurto}}: coeficiente {{today.coef}}, {{today.nota}}. Próximo dia TOP: {{nextTop.dia}} ({{nextTop.sol}}).</p><a class="btn btn-light" href="#mares" style="align-self: flex-start">Ver marés de hoje</a></div>
 </section>
 </main>
@@ -1287,7 +1301,16 @@ class Component extends DCLogic {
   componentDidMount() {
     try { if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; } catch (e) {}
     if (!location.hash) { window.scrollTo(0, 0); requestAnimationFrame(function () { window.scrollTo(0, 0); }); }
+    this.watchLeap();
     this.loadCond(); this.syncMap();
+  }
+  watchLeap() {
+    if (this._leapOn) return; this._leapOn = true;
+    var reduce = false; try { reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+    var els = document.querySelectorAll('[data-leap] img');
+    if (reduce || !('IntersectionObserver' in window)) return;
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { threshold: 0.3 });
+    Array.prototype.forEach.call(els, function (el) { io.observe(el); });
   }
   componentDidUpdate(pp, ps) {
     if (!ps.fish && this.state.fish) {
@@ -1470,7 +1493,7 @@ class Component extends DCLogic {
     var st = this.state;
     var reduce = false;
     try { reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
-    if (!this._booted) { this._booted = true; try { if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; } catch (e) {} setTimeout(() => { if (!location.hash) window.scrollTo(0, 0); if (this.state.cond.status === 'idle') this.loadCond(); }, 0); }
+    if (!this._booted) { this._booted = true; try { if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; } catch (e) {} setTimeout(() => { this.watchLeap(); if (!location.hash) window.scrollTo(0, 0); if (this.state.cond.status === 'idle') this.loadCond(); }, 0); }
     var q = norm(st.query).trim();
     var filters = [{ id: 'all', label: 'Todas' }].concat(GROUPS.map(function (g) { return { id: g.id, label: g.nome }; })).map((c) => ({
       label: c.label, cls: st.filter === c.id ? 'on' : '', pressed: st.filter === c.id ? 'true' : 'false', pick: () => this.setState({ filter: c.id })
