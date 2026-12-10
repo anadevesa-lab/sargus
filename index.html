@@ -232,6 +232,45 @@ button{font:inherit;color:inherit}
 .lf-pin span{background:radial-gradient(circle at 35% 30%,#2A6890 0%,#0F3B57 60%,#0B2F46 100%);box-shadow:0 0 0 2px #fff,inset 0 1px 1px rgba(255,255,255,.35),0 3px 8px rgba(11,34,51,.4)}
 .lf-pin.on span{background:radial-gradient(circle at 35% 30%,#E19A6E 0%,#C2703F 60%,#A85C30 100%)}
 
+
+/* ===== Diário ===== */
+.dz-grid{display:grid;gap:24px;grid-template-columns:minmax(0,1fr)}
+@media (min-width:1000px){.dz-grid{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:start}}
+.dz-form,.dz-side{display:flex;flex-direction:column;gap:16px;border:1px solid #DCE6ED;border-radius:20px;padding:20px;background:#F6F9FB}
+.dz-row{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+@media (min-width:560px){.dz-row{grid-template-columns:repeat(2,minmax(0,1fr))}.dz-row3{grid-template-columns:1fr 1fr 1.3fr}}
+.dz-f{display:flex;flex-direction:column;gap:6px;min-width:0}
+.dz-f>span{font-size:14px;font-weight:600;color:#0B2233}
+.dz-f input:not([type=file]),.dz-f select,.dz-f textarea{-webkit-appearance:none;appearance:none;width:100%;min-height:48px;padding:10px 12px;border-radius:12px;border:1.5px solid #C9D7E1;font:inherit;font-size:16px;background:#fff;color:#0B2233;box-shadow:inset 0 1px 2px rgba(11,34,51,.06)}
+.dz-f select{background-image:linear-gradient(45deg,transparent 50%,#0F3B57 50%),linear-gradient(135deg,#0F3B57 50%,transparent 50%);background-position:calc(100% - 18px) 21px,calc(100% - 13px) 21px;background-size:5px 5px;background-repeat:no-repeat;padding-right:34px}
+.dz-f textarea{min-height:72px;resize:vertical}
+.dz-f input:focus-visible,.dz-f select:focus-visible,.dz-f textarea:focus-visible{outline:3px solid #0F3B57;outline-offset:1px}
+.dz-auto{font-size:14px;line-height:1.5;color:#0F3B57;background:#E4EEF4;border-radius:12px;padding:10px 14px}
+.dz-warn{font-size:14px;line-height:1.5;color:#7A2E16;background:#F6E7E1;border-radius:12px;padding:10px 14px;font-weight:600}
+.dz-file{position:relative;overflow:hidden;min-height:44px;font-size:14px}
+.dz-file input{position:absolute;inset:0;opacity:0;cursor:pointer;font-size:0}
+.dz-file:focus-within{outline:3px solid #0F3B57;outline-offset:3px}
+.dz-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.dz-stats div{background:#fff;border:1px solid #DCE6ED;border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:2px}
+.dz-stats b{font-family:'Plus Jakarta Sans',sans-serif;font-size:26px;line-height:1.1;color:#0B2233}
+.dz-stats span{font-size:12px;color:#4A5D6B}
+@media (max-width:480px){.dz-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.dz-tabs{display:grid;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.dz-tabs h4{font-size:14px;margin-bottom:6px}
+.dz-tabs p{display:flex;justify-content:space-between;gap:8px;font-size:14px;padding:4px 0;border-bottom:1px solid #E6EDF2;color:#22394A}
+.dz-item{display:flex;gap:14px;align-items:flex-start;border:1px solid #DCE6ED;border-radius:16px;padding:14px;background:#fff}
+.dz-item img{width:96px;height:72px;object-fit:cover;border-radius:10px;flex:none}
+@media (max-width:480px){.dz-item{flex-direction:column}.dz-item img{width:100%;height:auto;aspect-ratio:4/3}}
+#diario-print{display:none}
+@media print{
+ @page{margin:14mm}
+ html.print-diario body>*:not(#dz-print-root){display:none !important}
+ #dz-print-root{display:block !important;color:#000;background:#fff;font-family:Inter,Arial,sans-serif}
+ #dz-print-root #diario-print{display:block !important}
+ #dz-print-root .pr-row{display:grid;grid-template-columns:1.1fr 1.3fr 1.7fr 1.1fr 2.2fr;gap:8px;font-size:10.5px;line-height:1.4;padding:6px 0;border-bottom:1px solid #bbb;break-inside:avoid}
+ #dz-print-root .pr-row>span{min-width:0;overflow-wrap:anywhere}
+ #dz-print-root .pr-head{font-weight:700;border-bottom:2px solid #000}
+}
 /* ===== Liquid glass: só em controlos por cima de conteúdo que passa por trás (fotos, mapa, texto a deslizar) ===== */
 .glass{position:relative;isolation:isolate;background:linear-gradient(135deg,rgba(255,255,255,.80) 0%,rgba(255,255,255,.64) 100%);-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);border:1px solid rgba(255,255,255,.7) !important;box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(255,255,255,.35),inset 0 0 0 1px rgba(15,59,87,.05),0 10px 30px -14px rgba(11,34,51,.40),0 2px 6px -2px rgba(11,34,51,.12)}
 .glass::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;background:radial-gradient(120% 140% at 12% -30%,rgba(255,255,255,.75) 0%,rgba(255,255,255,0) 45%),linear-gradient(180deg,rgba(255,255,255,.35) 0%,rgba(255,255,255,0) 38%);mix-blend-mode:soft-light}
@@ -276,6 +315,7 @@ button{font:inherit;color:inherit}
 <a class="nav-link" href="#iscos">Iscos</a>
 <a class="nav-link" href="#material">Material e nós</a>
 <a class="nav-link" href="#leis">Leis</a>
+<a class="nav-link" href="#diario">Diário</a>
 </nav>
 <div style="display: flex; gap: 8px; align-items: center">
 <a class="btn btn-primary hide-narrow" href="#mares">Ver marés de hoje</a>
@@ -716,6 +756,115 @@ button{font:inherit;color:inherit}
 </div></details>
 </section>
 
+<!-- DIÁRIO -->
+<section id="diario" class="panel" aria-labelledby="dia-title" style="padding: clamp(24px, 4vw, 44px); display: flex; flex-direction: column; gap: 24px; scroll-margin-top: 100px">
+<div style="display: flex; flex-direction: column; gap: 10px"><span class="eyebrow">O meu diário</span><h2 id="dia-title" class="h2">Regista o que apanhas: a maré e o mar ficam anotados sozinhos</h2><p class="lede">Escolhes o pesqueiro e o peixe. O site junta o coeficiente, a distância à preia-mar e, com rede, a ondulação e o vento dessa hora. Os registos ficam guardados só neste telemóvel ou computador.</p></div>
+
+<div class="dz-grid">
+<div class="dz-form" role="group" aria-labelledby="dz-form-title">
+<h3 id="dz-form-title" style="font-size: 20px">Novo registo</h3>
+<div role="group" aria-label="Resultado da saída" class="seg" style="align-self: flex-start">
+<button class="{{dzv.peixeCls}}" aria-pressed="{{dzv.peixePressed}}" onClick="{{dzv.setPeixe}}">Apanhei peixe</button><button class="{{dzv.nadaCls}}" aria-pressed="{{dzv.nadaPressed}}" onClick="{{dzv.setNada}}">Não apanhei nada</button>
+</div>
+<div class="dz-row">
+<label class="dz-f"><span>Data e hora</span><input id="dz-when" type="datetime-local" value="{{dzv.when}}" onChange="{{dzv.onWhen}}"></label>
+<label class="dz-f"><span>Pesqueiro</span><select id="dz-spot" onChange="{{dzv.onSpot}}"><option value="">Escolhe…</option><optgroup label="Costa da Caparica"><option value="cova">Cova do Vapor / Trafaria</option><option value="saojoao">Praia de São João</option><option value="pontoes">Pontões da Costa e da praia Nívea</option><option value="fonte">Praia da Fonte da Telha</option></optgroup><optgroup label="Lisboa"><option value="dafundo">Praia do Dafundo (Algés)</option><option value="torre">Junto à Torre de Belém</option><option value="parque">Parque das Nações</option></optgroup><optgroup label="Oeiras"><option value="oeiras">Oeiras: praia, pontão e paredão</option><option value="sjuliao">Forte de São Julião da Barra</option></optgroup><optgroup label="Cascais"><option value="avencas">Avencas (Parede)</option><option value="pontasal">Ponta do Sal (Parede)</option><option value="estoril">Pontão do Estoril</option><option value="humberto">Cascais: Av. Rei Humberto II</option><option value="boca">Boca do Inferno</option><option value="carreira">Carreira dos Polvos</option><option value="raso">Junto ao farol do Cabo Raso</option></optgroup><optgroup label="Sintra"><option value="biscaia">Biscaia e Adraga</option><option value="pgrande">Praia Grande: Ponta do Areal</option><option value="ppequena">Praia Pequena</option><option value="macas">Praia das Maçãs – Azenhas do Mar</option></optgroup><optgroup label="Ericeira"><option value="valbom">São Julião (Valbom)</option><option value="malhadinha">Praia da Malhadinha</option><option value="psul">Praia do Sul</option><option value="porto">Porto da Ericeira: Rochedo, Paredão Pequeno e Pontão</option><option value="ericnorte">Ericeira norte</option><option value="coxos">Praia dos Coxos (Ribamar)</option><option value="slourenco">Praia de São Lourenço</option></optgroup><option value="__outro">Outro local (não está na lista)</option></select></label>
+</div>
+<sc-if value="{{dzv.showOutroLocal}}" hint-placeholder-val="{{ false }}">
+<div class="dz-row">
+<label class="dz-f"><span>Nome do local</span><input type="text" value="{{dzv.localNome}}" onChange="{{dzv.onLocalNome}}" autocomplete="off" placeholder="Ex.: Praia da Torre, molhe norte"></label>
+<label class="dz-f"><span>Maré mais próxima</span><select id="dz-zona" onChange="{{dzv.onZona}}"><option value="cascais">Caparica, Cascais e Sintra</option><option value="ericeira">Ericeira</option><option value="oeiras">Oeiras</option><option value="belem">Belém e Algés</option><option value="trafaria">Trafaria e Cova do Vapor</option><option value="nacoes">Parque das Nações</option></select></label>
+</div>
+<div style="display: flex; gap: 12px; align-items: center; flex-wrap: wrap"><button class="btn btn-ghost" style="min-height: 44px; font-size: 14px" onClick="{{dzv.geo}}">Usar a minha localização</button><span class="meta">{{dzv.geoTxt}}</span></div>
+</sc-if>
+<p class="dz-auto" aria-live="polite">{{dzv.autoTxt}}</p>
+<sc-if value="{{dzv.showFish}}" hint-placeholder-val="{{ true }}">
+<div class="dz-row">
+<label class="dz-f"><span>Espécie</span><select id="dz-sp" onChange="{{dzv.onSp}}"><option value="">Escolhe…</option><option value="sargo">Sargo-legítimo</option><option value="safia">Safia (sargo-safia)</option><option value="bicudo">Sargo-bicudo</option><option value="veado">Sargo-veado</option><option value="alcorraz">Sargo-alcorraz (mucharra)</option><option value="senegal">Sargo-do-senegal (mucharra-branca)</option><option value="robalo">Robalo-legítimo</option><option value="baila">Baila</option><option value="dourada">Dourada</option><option value="ferreira">Ferreira</option><option value="choupa">Choupa</option><option value="corvina">Corvina-legítima</option><option value="linguado">Linguado</option><option value="solha">Solha-das-pedras</option><option value="safio">Safio (congro)</option><option value="carapau">Carapau</option><option value="tainha">Tainha</option><option value="outra">Outra espécie</option></select></label>
+<sc-if value="{{dzv.showOutra}}" hint-placeholder-val="{{ false }}"><label class="dz-f"><span>Qual?</span><input type="text" value="{{dzv.outra}}" onChange="{{dzv.onOutra}}" autocomplete="off"></label></sc-if>
+</div>
+<div class="dz-row dz-row3">
+<label class="dz-f"><span>Tamanho (cm)</span><input type="number" inputmode="decimal" min="0" step="0.5" value="{{dzv.cm}}" onChange="{{dzv.onCm}}"></label>
+<label class="dz-f"><span>Peso (kg, opcional)</span><input type="number" inputmode="decimal" min="0" step="0.05" value="{{dzv.kg}}" onChange="{{dzv.onKg}}"></label>
+<div class="dz-f"><span id="dz-dest-l">Destino</span><div role="group" aria-labelledby="dz-dest-l" class="seg"><button class="{{dzv.solteiCls}}" aria-pressed="{{dzv.solteiPressed}}" onClick="{{dzv.setSoltei}}">Soltei</button><button class="{{dzv.guardeiCls}}" aria-pressed="{{dzv.guardeiPressed}}" onClick="{{dzv.setGuardei}}">Guardei</button></div></div>
+</div>
+<sc-if value="{{dzv.hasWarn}}" hint-placeholder-val="{{ false }}"><p class="dz-warn" role="status">{{dzv.warn}}</p></sc-if>
+</sc-if>
+<div class="dz-row">
+<label class="dz-f"><span>Isco</span><select id="dz-isco" onChange="{{dzv.onIsco}}"><option value="">—</option><option value="casulo">Casulo</option><option value="coreana">Coreana (ganso coreano)</option><option value="ganso">Ganso (ganso nacional)</option><option value="sardinha">Sardinha</option><option value="cavala">Cavala ou sarda</option><option value="choco">Choco e lula</option><option value="lingueirao">Lingueirão (navalha)</option><option value="ameijoa">Amêijoa e berbigão</option><option value="mexilhao">Mexilhão</option><option value="camarao">Camarão (o pequeno é a camarinha)</option><option value="caranguejo">Caranguejo (como o pilado)</option><option value="outro">Outro</option></select></label>
+<label class="dz-f"><span>Técnica</span><select id="dz-tec" onChange="{{dzv.onTec}}"><option value="">—</option><option value="Fundo">Fundo (surfcasting)</option><option value="Bóia">Bóia</option><option value="Amostra">Amostra</option><option value="Corrico">Corrico</option><option value="Outra">Outra</option></select></label>
+</div>
+<label class="dz-f"><span>Notas</span><textarea id="dz-nota" rows="2" value="{{dzv.nota}}" onChange="{{dzv.onNota}}" placeholder="Ex.: picou na subida, água turva, muito vento de norte"></textarea></label>
+<div class="dz-f"><span>Foto (opcional)</span>
+<div style="display: flex; gap: 12px; align-items: center; flex-wrap: wrap">
+<label class="btn btn-ghost dz-file"><input id="dz-foto-in" type="file" accept="image/*" onChange="{{dzv.onFoto}}">{{dzv.fotoLabel}}</label>
+<sc-if value="{{dzv.hasFoto}}" hint-placeholder-val="{{ false }}"><img src="{{dzv.foto}}" alt="Pré-visualização da foto" style="width: 72px; height: 54px; object-fit: cover; border-radius: 8px"><button class="btn btn-ghost" style="min-height: 44px; font-size: 14px" onClick="{{dzv.clearFoto}}">Tirar foto</button></sc-if>
+</div></div>
+<sc-if value="{{dzv.hasErr}}" hint-placeholder-val="{{ false }}"><p class="dz-warn" role="alert">{{dzv.err}}</p></sc-if>
+<button class="btn btn-primary" style="align-self: flex-start" onClick="{{dzv.save}}">Guardar registo</button>
+<sc-if value="{{dzv.hasOk}}" hint-placeholder-val="{{ false }}"><p class="meta" role="status" style="color: #1F6B45; font-weight: 600">{{dzv.ok}}</p></sc-if>
+</div>
+
+<div class="dz-side">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap"><h3 style="font-size: 20px">Resumo</h3>
+<div style="display: flex; gap: 8px; flex-wrap: wrap">
+<button class="btn btn-ghost" style="min-height: 44px; font-size: 14px" onClick="{{dzv.pdf}}">Guardar em PDF</button>
+<button class="btn btn-ghost" style="min-height: 44px; font-size: 14px" onClick="{{dzv.csv}}">Exportar para Excel</button>
+<label class="btn btn-ghost dz-file" style="min-height: 44px; font-size: 14px"><input type="file" accept=".csv,text/csv" onChange="{{dzv.importCsv}}">Importar</label>
+</div></div>
+<div class="dz-stats">
+<div><b>{{dzv.st.saidas}}</b><span>saídas</span></div>
+<div><b>{{dzv.st.peixes}}</b><span>peixes</span></div>
+<div><b>{{dzv.st.guardados}}</b><span>guardados</span></div>
+<div><b>{{dzv.st.zero}}</b><span>saídas sem peixe</span></div>
+</div>
+<sc-if value="{{dzv.hasData}}" hint-placeholder-val="{{ true }}">
+<div class="dz-tabs">
+<div><h4>Por espécie</h4><sc-for list="{{dzv.bySp}}" as="r" hint-placeholder-count="3"><p><span>{{r.k}}</span><b>{{r.n}}</b></p></sc-for></div>
+<div><h4>Por isco</h4><sc-for list="{{dzv.byIsco}}" as="r" hint-placeholder-count="3"><p><span>{{r.k}}</span><b>{{r.n}}</b></p></sc-for></div>
+<div><h4>Por pesqueiro</h4><sc-for list="{{dzv.bySpot}}" as="r" hint-placeholder-count="3"><p><span>{{r.k}}</span><b>{{r.n}}</b></p></sc-for></div>
+<div><h4>Dias TOP</h4><p><span>Peixes por saída em dia TOP</span><b>{{dzv.st.topRate}}</b></p><p><span>Peixes por saída nos outros dias</span><b>{{dzv.st.otherRate}}</b></p></div>
+</div>
+</sc-if>
+<sc-if value="{{dzv.noData}}" hint-placeholder-val="{{ false }}"><p class="meta">Ainda não há registos. Conta também as saídas em que não apanhas nada: sem elas, as contas enganam.</p></sc-if>
+<p class="meta">{{dzv.note}}</p>
+</div>
+</div>
+
+<sc-if value="{{dzv.hasData}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-direction: column; gap: 12px">
+<h3 style="font-size: 20px">Registos ({{dzv.count}})</h3>
+<sc-for list="{{dzv.list}}" as="e" hint-placeholder-count="3">
+<article class="dz-item">
+<sc-if value="{{e.hasFoto}}" hint-placeholder-val="{{ false }}"><img src="{{e.foto}}" alt="Foto do registo: {{e.titulo}}" loading="lazy"></sc-if>
+<div style="display: flex; flex-direction: column; gap: 4px; min-width: 0; flex: 1">
+<div style="display: flex; justify-content: space-between; gap: 12px; align-items: baseline; flex-wrap: wrap"><h4 style="font-size: 17px">{{e.titulo}}</h4><span class="meta">{{e.quando}}</span></div>
+<p style="font-size: 15px; color: #22394A">{{e.linha}}</p>
+<p class="meta">{{e.auto}}</p>
+<sc-if value="{{e.hasWarn}}" hint-placeholder-val="{{ false }}"><p class="dz-warn">{{e.warn}}</p></sc-if>
+<sc-if value="{{e.hasNota}}" hint-placeholder-val="{{ false }}"><p style="font-size: 14px; font-style: italic; color: #3F5463">{{e.nota}}</p></sc-if>
+<div style="display: flex; gap: 8px; margin-top: 4px">
+<sc-if value="{{e.notConfirm}}" hint-placeholder-val="{{ true }}"><button class="btn btn-ghost" style="min-height: 40px; font-size: 13px; padding: 0 14px" onClick="{{e.askDel}}">Apagar</button></sc-if>
+<sc-if value="{{e.confirm}}" hint-placeholder-val="{{ false }}"><button class="btn btn-primary" style="min-height: 40px; font-size: 13px; padding: 0 14px; background: #9A3D20" onClick="{{e.del}}">Apagar de vez</button><button class="btn btn-ghost" style="min-height: 40px; font-size: 13px; padding: 0 14px" onClick="{{e.cancelDel}}">Cancelar</button></sc-if>
+</div>
+</div>
+</article>
+</sc-for>
+</div>
+</sc-if>
+
+<div id="diario-print" aria-hidden="true">
+<h1 style="font-size: 26px">Diário de pesca</h1>
+<p style="font-size: 13px; margin: 4px 0 14px">{{dzv.printSub}}</p>
+<p style="font-size: 13px; margin: 0 0 14px">Saídas: <b>{{dzv.st.saidas}}</b> · Peixes: <b>{{dzv.st.peixes}}</b> · Guardados: <b>{{dzv.st.guardados}}</b> · Saídas sem peixe: <b>{{dzv.st.zero}}</b></p>
+<div class="pr-row pr-head"><span>Data</span><span>Pesqueiro</span><span>Captura</span><span>Isco / técnica</span><span>Maré e mar</span></div>
+<sc-for list="{{dzv.list}}" as="e" hint-placeholder-count="2">
+<div class="pr-row"><span>{{e.quando}}</span><span>{{e.spotNome}}</span><span><b>{{e.titulo}}</b><br>{{e.medidas}}<sc-if value="{{e.hasWarn}}" hint-placeholder-val="{{ false }}"><br><i>{{e.warn}}</i></sc-if></span><span>{{e.iscoTec}}</span><span>{{e.auto}}<sc-if value="{{e.hasNota}}" hint-placeholder-val="{{ false }}"><br><i>{{e.nota}}</i></sc-if></span></div>
+</sc-for>
+<p style="font-size: 11px; margin-top: 14px">Gerado em Há Peixe na Linha?. Maré calculada a partir do Instituto Hidrográfico; ondulação e vento: Open-Meteo (CC BY 4.0). Medidas mínimas: DGRM.</p>
+</div>
+</section>
+
 <!-- ISCOS -->
 <section id="iscos" class="panel" aria-labelledby="isc-title" style="padding: clamp(24px, 4vw, 44px); display: flex; flex-direction: column; gap: 24px; scroll-margin-top: 100px">
 <div style="display: flex; flex-direction: column; gap: 10px"><span class="eyebrow">Iscos</span><h2 id="isc-title" class="h2">11 iscos: para que peixe, como iscar e como conservar</h2><p class="lede">Escolhe um isco. Os peixes deste guia que aparecem na lista abrem a ficha.</p></div>
@@ -831,7 +980,6 @@ button{font:inherit;color:inherit}
 <footer style="padding: 48px 0 56px">
 <div class="page" style="display: flex; flex-direction: column; gap: 12px; font-size: 14px; line-height: 1.6; color: #4A5D6B">
 <span style="display: flex; align-items: center; gap: 12px; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 600; font-size: 16px; color: #0B2233"><img src="assets/logo.svg" alt="" width="48" height="48" style="display: block; width: 48px; height: 48px; flex: none">Há Peixe na Linha? · Guia de surfcasting e pesca de costa</span>
-<p style="max-width: 760px">Fontes: guia “Há Peixe na Linha?”, IPMA, DGRM, FishBase, pesca-pt.com, Instituto Hidrográfico e Open-Meteo. Fotografias: Wikimedia Commons (autor e licença em cada ficha) e Pixabay. Mapa © colaboradores do OpenStreetMap.</p>
 <p style="max-width: 760px">Informação de apoio à pesca lúdica: não substitui a lei, os editais das Capitanias nem a tabela oficial de marés.</p>
 </div>
 </footer>
@@ -1317,7 +1465,7 @@ var QUOTES = [
   ['O que se leva para casa', 'A memória do pescador exagera. O caderno não.', 'Anota dia, maré, vento, isco e resultado. Em poucos meses tens o teu próprio guia.'],
   ['O que se leva para casa', 'Nenhum robalo vale uma onda nas costas.', 'Nunca vires costas ao mar. Na dúvida, fica em terra.']
 ];
-var NAV = [['#especies', 'Espécies'], ['#distinguir', 'Distinguir'], ['#pesqueiros', 'Pesqueiros'], ['#mares', 'Marés'], ['#iscos', 'Iscos'], ['#material', 'Material e nós'], ['#leis', 'Leis']];
+var NAV = [['#especies', 'Espécies'], ['#distinguir', 'Distinguir'], ['#pesqueiros', 'Pesqueiros'], ['#mares', 'Marés'], ['#iscos', 'Iscos'], ['#material', 'Material e nós'], ['#leis', 'Leis'], ['#diario', 'Diário']];
 
 function byId(list, id) { for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i]; return null; }
 function mins(s) { var p = s.split(':'); return (+p[0]) * 60 + (+p[1]); }
@@ -1329,6 +1477,16 @@ function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
 function photo(id) { return PH[id] ? B + PH[id] : null; }
 function draw(id) { return IMG[id] ? B + IMG[id] : null; }
 function thumb(id) { return photo(id) || draw(id); }
+var DZ_KEY = 'hpnl-diario-v1';
+function dzNow() { var t = new Date(); return t.getFullYear() + '-' + pad(t.getMonth() + 1) + '-' + pad(t.getDate()) + 'T' + pad(t.getHours()) + ':' + pad(t.getMinutes()); }
+function dzParts(w) { var m = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/.exec(String(w || '')); return m ? [+m[1], +m[2], +m[3], +m[4], +m[5]] : null; }
+function dzMs(w) { var p = dzParts(w); return p ? TIDEDAY.localMidnight(p[0], p[1], p[2]) + (p[3] * 60 + p[4]) * 60000 : 0; }
+function dzNum(v) { if (v === '' || v == null) return null; var n = Number(String(v).replace(',', '.')); return isFinite(n) && n > 0 ? n : null; }
+function dzDur(min) { var a = Math.abs(min), h = Math.floor(a / 60), m = a % 60, t = (h ? h + ' h' : '') + (h && m ? ' ' : '') + (m || !h ? m + ' min' : ''); return min === 0 ? 'na preia-mar' : t + (min < 0 ? ' antes da preia-mar' : ' depois da preia-mar'); }
+function dzWhenTxt(w) { var p = dzParts(w); return p ? wd(p[0], p[1], p[2]) + ' ' + p[2] + ' ' + MES_AB[p[1] - 1].toLowerCase() + ' ' + p[0] + ' · ' + pad(p[3]) + ':' + pad(p[4]) : w; }
+function dzSpName(e) { if (e.nada) return 'Sem peixe'; if (e.sp === 'outra') return e.outra || 'Outra espécie'; var f = byId(FISH, e.sp); return f ? f.nome : (e.sp || '—'); }
+function dzIscoName(id) { if (!id) return ''; if (id === 'outro') return 'outro isco'; var b = byId(BAITS, id); return b ? (b.short || b.nome) : id; }
+function dzParseCsv(t) { var rows = [], r = [], f = '', q = false; for (var i = 0; i < t.length; i++) { var c = t[i]; if (q) { if (c === '"') { if (t[i + 1] === '"') { f += '"'; i++; } else q = false; } else f += c; } else if (c === '"') q = true; else if (c === ';') { r.push(f); f = ''; } else if (c === '\n') { r.push(f); rows.push(r); r = []; f = ''; } else if (c !== '\r') f += c; } if (f || r.length) { r.push(f); rows.push(r); } return rows; }
 function minShort(f) { return f.min ? 'mín. ' + f.min + ' cm' : 'mín. a confirmar'; }
 
 var X0 = 36, XW = 594;
@@ -1342,14 +1500,14 @@ class Component extends DCLogic {
     var t = lisbonToday();
     this.today = t;
     this._memo = {};
-    this.state = { filter: 'all', query: '', fish: null, spot: 'saojoao', sf: 'all', zone: 'cascais', sel: t, vy: t[0], vm: t[1], bait: 'casulo', cmp: 'sargos', menu: false, cond: { status: 'idle' }, kz: null };
+    this.state = { diario: this.dzLoad(), dz: this.dzBlank(), dzThumbs: {}, dzDel: null, dzErr: '', dzOk: '', dzGeoTxt: '', filter: 'all', query: '', fish: null, spot: 'saojoao', sf: 'all', zone: 'cascais', sel: t, vy: t[0], vm: t[1], bait: 'casulo', cmp: 'sargos', menu: false, cond: { status: 'idle' }, kz: null };
     this._lastState = Object.assign({}, this.state);
   }
   componentDidMount() {
     try { if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; } catch (e) {}
     if (!location.hash) { window.scrollTo(0, 0); requestAnimationFrame(function () { window.scrollTo(0, 0); }); }
     this.watchLeap();
-    this.loadCond(); this.syncMap(); this.centerDay();
+    this.loadCond(); this.syncMap(); this.centerDay(); this.dzBoot(); this.syncDz();
   }
   centerDay() {
     setTimeout(function () {
@@ -1385,6 +1543,7 @@ class Component extends DCLogic {
     if (!ps.kz && this.state.kz) { this._kret = document.activeElement; var k = document.getElementById('kz-close'); if (k) k.focus(); }
     else if (ps.kz && !this.state.kz && this._kret && this._kret.focus) this._kret.focus();
     if (!this._leapOn) this.watchLeap();
+    this.syncDz();
     if (ps.spot !== this.state.spot) this.loadCond(this.state.spot);
     if (String(ps.sel) !== String(this.state.sel) || ps.vm !== this.state.vm || ps.vy !== this.state.vy || ps.zone !== this.state.zone) this.centerDay();
     this.syncMap();
@@ -1552,11 +1711,215 @@ class Component extends DCLogic {
     return { nome: f.curto || f.nome, thumb: thumb(f.id), link: true, plain: false, open: () => this.open(f.id) };
   }
 
+  // ===== DIÁRIO =====
+  dzLoad() { try { var r = JSON.parse(localStorage.getItem(DZ_KEY) || '[]'); return Array.isArray(r) ? r : []; } catch (e) { return []; } }
+  dzStore(list) { try { localStorage.setItem(DZ_KEY, JSON.stringify(list)); return true; } catch (e) { return false; } }
+  dzBlank(keep) {
+    keep = keep || {};
+    return { when: dzNow(), spot: keep.spot || '', nada: false, sp: '', outra: '', cm: '', kg: '', dest: 'soltei', isco: keep.isco || '', tec: keep.tec || '', nota: '', foto: null,
+      localNome: keep.localNome || '', zona: keep.zona || 'cascais', lat: keep.lat == null ? null : keep.lat, lon: keep.lon == null ? null : keep.lon };
+  }
+  dzSet(patch) { this.setState({ dz: Object.assign({}, this.state.dz, patch), dzErr: '', dzOk: '' }); }
+  dzIdb() {
+    if (this._idb) return this._idb;
+    this._idb = new Promise(function (res, rej) {
+      try { var rq = indexedDB.open('hpnl-diario', 1); rq.onupgradeneeded = function () { rq.result.createObjectStore('fotos'); }; rq.onsuccess = function () { res(rq.result); }; rq.onerror = function () { rej(rq.error); }; } catch (e) { rej(e); }
+    });
+    return this._idb;
+  }
+  dzFotoOp(mode, id, val) {
+    return this.dzIdb().then(function (db) { return new Promise(function (res, rej) {
+      var tx = db.transaction('fotos', mode === 'get' || mode === 'all' ? 'readonly' : 'readwrite'), os = tx.objectStore('fotos'), rq;
+      if (mode === 'put') rq = os.put(val, id); else if (mode === 'del') rq = os.delete(id); else if (mode === 'get') rq = os.get(id);
+      else { var out = {}; var cur = os.openCursor(); cur.onsuccess = function () { var c = cur.result; if (c) { out[c.key] = c.value; c.continue(); } else res(out); }; cur.onerror = function () { rej(cur.error); }; return; }
+      rq.onsuccess = function () { res(rq.result); }; rq.onerror = function () { rej(rq.error); };
+    }); });
+  }
+  dzBoot() {
+    if (this._dzBooted) return; this._dzBooted = true;
+    this.dzFotoOp('all').then((m) => this.setState({ dzThumbs: m })).catch(function () {});
+    var now = Date.now();
+    this.state.diario.forEach((e) => { if (!e.condTried && Math.abs(now - dzMs(e.when)) < 7 * 864e5) this.dzCond(e.id); });
+  }
+  dzTide(when, zone) {
+    var p = dzParts(when); if (!p) return null;
+    var I = this.info(p[0], p[1], p[2], zone), t = TIDEDAY.localMidnight(p[0], p[1], p[2]) + (p[3] * 60 + p[4]) * 60000, best = null;
+    I.near.forEach(function (e) { if (e.high && (!best || Math.abs(e.t - t) < Math.abs(best.t - t))) best = e; });
+    return { coef: I.coef, top: I.coef >= 70 && (I.luz.rise || I.luz.set), pmMin: best ? Math.round((t - best.t) / 60000) : null };
+  }
+  dzWhere(e) {
+    if (e.spot && e.spot !== '__outro') { var s = byId(SPOTS, e.spot); return { nome: s ? s.nome : e.spot, zone: s ? spotZone(s) : 'cascais', geo: this.condSpot(e.spot) }; }
+    var z = TIDEDAY.zones[e.zona] || TIDEDAY.zones.cascais;
+    return { nome: e.local || e.localNome || 'Outro local', zone: e.zona || 'cascais', geo: e.lat != null ? { lat: e.lat, lon: e.lon } : { lat: z.lat || 38.6592, lon: z.lon || -9.2564 } };
+  }
+  dzCond(id) {
+    var e = byId(this.state.diario, id); if (!e) return;
+    var g = this.dzWhere(e).geo, hour = String(e.when).slice(0, 13) + ':00';
+    var q = 'latitude=' + g.lat + '&longitude=' + g.lon + '&timezone=Europe%2FLisbon&past_days=7&forecast_days=2';
+    var get = function (u) { return fetch(u).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }); };
+    var done = (patch) => {
+      var list = this.state.diario.map(function (x) { return x.id === id ? Object.assign({}, x, patch, { condTried: true }) : x; });
+      this.dzStore(list); this.setState({ diario: list });
+    };
+    Promise.all([get('https://marine-api.open-meteo.com/v1/marine?' + q + '&hourly=wave_height,wave_period'), get('https://api.open-meteo.com/v1/forecast?' + q + '&hourly=wind_speed_10m,wind_direction_10m&wind_speed_unit=kmh')])
+      .then(function (r) {
+        var i = r[0].hourly.time.indexOf(hour), j = r[1].hourly.time.indexOf(hour);
+        done({ onda: i >= 0 ? r[0].hourly.wave_height[i] : null, per: i >= 0 ? r[0].hourly.wave_period[i] : null, vento: j >= 0 ? r[1].hourly.wind_speed_10m[j] : null, vdir: j >= 0 ? r[1].hourly.wind_direction_10m[j] : null });
+      }).catch(function () { done({}); });
+  }
+  dzSave() {
+    var d = this.state.dz, err = '';
+    if (!d.spot) err = 'Escolhe o pesqueiro (ou "Outro local").';
+    else if (d.spot === '__outro' && !String(d.localNome).trim()) err = 'Escreve o nome do local.';
+    else if (!dzParts(d.when)) err = 'Indica a data e a hora.';
+    else if (!d.nada && !d.sp) err = 'Escolhe a espécie.';
+    else if (!d.nada && d.sp === 'outra' && !String(d.outra).trim()) err = 'Escreve qual é a espécie.';
+    if (err) { this.setState({ dzErr: err, dzOk: '' }); return; }
+    var id = 'r' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+    var e = { id: id, when: d.when, spot: d.spot === '__outro' ? '' : d.spot, local: d.spot === '__outro' ? String(d.localNome).trim() : '', zona: d.zona, lat: d.lat, lon: d.lon,
+      nada: !!d.nada, sp: d.nada ? '' : d.sp, outra: d.nada ? '' : String(d.outra).trim(), cm: d.nada ? null : dzNum(d.cm), kg: d.nada ? null : dzNum(d.kg), dest: d.nada ? '' : d.dest,
+      isco: d.isco, tec: d.tec, nota: String(d.nota || '').trim(), foto: !!d.foto, onda: null, per: null, vento: null, vdir: null, condTried: false };
+    var tide = this.dzTide(e.when, this.dzWhere(e).zone) || {};
+    e.coef = tide.coef; e.top = !!tide.top; e.pmMin = tide.pmMin;
+    var list = [e].concat(this.state.diario);
+    if (!this.dzStore(list)) { this.setState({ dzErr: 'Não foi possível guardar neste browser (memória cheia ou modo privado).' }); return; }
+    var thumbs = this.state.dzThumbs;
+    if (d.foto) { thumbs = Object.assign({}, thumbs); thumbs[id] = d.foto; this.dzFotoOp('put', id, d.foto).catch(function () {}); }
+    var fin = document.getElementById('dz-foto-in'); if (fin) fin.value = '';
+    this.setState({ diario: list, dzThumbs: thumbs, dz: this.dzBlank({ spot: d.spot, isco: d.isco, tec: d.tec, localNome: d.localNome, zona: d.zona, lat: d.lat, lon: d.lon }), dzErr: '', dzOk: 'Registo guardado.' });
+    if (Math.abs(Date.now() - dzMs(e.when)) < 7 * 864e5) this.dzCond(id);
+  }
+  dzDelete(id) {
+    var list = this.state.diario.filter(function (x) { return x.id !== id; });
+    this.dzStore(list); this.dzFotoOp('del', id).catch(function () {});
+    var th = Object.assign({}, this.state.dzThumbs); delete th[id];
+    this.setState({ diario: list, dzDel: null, dzThumbs: th });
+  }
+  dzFoto(ev) {
+    var f = ev && ev.target && ev.target.files && ev.target.files[0]; if (!f) return;
+    var rd = new FileReader();
+    rd.onload = () => { var img = new Image(); img.onload = () => {
+      var s = Math.min(1, 640 / Math.max(img.width, img.height)), c = document.createElement('canvas');
+      c.width = Math.round(img.width * s); c.height = Math.round(img.height * s); c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+      this.dzSet({ foto: c.toDataURL('image/jpeg', 0.72) });
+    }; img.onerror = () => this.setState({ dzErr: 'Não consegui abrir essa imagem.' }); img.src = rd.result; };
+    rd.readAsDataURL(f);
+  }
+  dzGeo() {
+    if (!navigator.geolocation) { this.setState({ dzGeoTxt: 'Este browser não dá a localização.' }); return; }
+    this.setState({ dzGeoTxt: 'A obter a localização…' });
+    navigator.geolocation.getCurrentPosition((p) => {
+      var la = Math.round(p.coords.latitude * 1e4) / 1e4, lo = Math.round(p.coords.longitude * 1e4) / 1e4;
+      this.setState({ dz: Object.assign({}, this.state.dz, { lat: la, lon: lo }), dzGeoTxt: 'Localização guardada: ' + String(la).replace('.', ',') + ', ' + String(lo).replace('.', ',') });
+    }, () => this.setState({ dzGeoTxt: 'Sem acesso à localização. A ondulação usa a zona de maré escolhida.' }), { enableHighAccuracy: true, timeout: 15000 });
+  }
+  dzCsv() {
+    var rows = [['data', 'hora', 'pesqueiro', 'especie', 'cm', 'kg', 'destino', 'isco', 'tecnica', 'coeficiente', 'dia_top', 'min_da_preia_mar', 'ondulacao_m', 'periodo_s', 'vento_kmh', 'vento_dir', 'notas', 'id', 'spot_id', 'especie_id', 'isco_id', 'zona', 'lat', 'lon', 'nada']];
+    this.state.diario.slice().sort(function (a, b) { return a.when < b.when ? -1 : 1; }).forEach((e) => {
+      var w = this.dzWhere(e);
+      rows.push([e.when.slice(0, 10), e.when.slice(11, 16), w.nome, dzSpName(e), e.cm, e.kg, e.dest, dzIscoName(e.isco), e.tec, e.coef, e.top ? 'sim' : 'não', e.pmMin, e.onda, e.per, e.vento, e.vdir == null ? '' : compass(e.vdir), e.nota, e.id, e.spot, e.sp, e.isco, e.zona, e.lat, e.lon, e.nada ? '1' : '0']);
+    });
+    var txt = '﻿' + rows.map(function (r) { return r.map(function (v) { v = v == null ? '' : String(v); if (typeof v === 'string' && /^\d+\.\d+$/.test(v)) v = v.replace('.', ','); return /[;"\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }).join(';'); }).join('\r\n');
+    try {
+      var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([txt], { type: 'text/csv;charset=utf-8' })); a.download = 'diario-de-pesca.csv';
+      document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+      this.setState({ dzOk: 'Ficheiro diario-de-pesca.csv criado: abre no Excel.' });
+    } catch (e) { this.setState({ dzErr: 'Aqui não dá para descarregar ficheiros. Abre o site publicado.' }); }
+  }
+  dzImport(ev) {
+    var f = ev && ev.target && ev.target.files && ev.target.files[0]; if (!f) return;
+    var rd = new FileReader();
+    rd.onload = () => {
+      var rows = dzParseCsv(String(rd.result).replace(/^﻿/, '')), h = rows.shift() || [], ix = {}; h.forEach(function (k, i) { ix[k] = i; });
+      if (ix.id == null || ix.data == null) { this.setState({ dzErr: 'Este ficheiro não foi exportado deste diário.' }); return; }
+      var g = function (r, k) { var v = r[ix[k]]; return v == null ? '' : v; }, num = function (v) { return v === '' ? null : Number(String(v).replace(',', '.')); };
+      var have = {}; this.state.diario.forEach(function (e) { have[e.id] = 1; });
+      var add = rows.filter(function (r) { return r.length > 1 && !have[g(r, 'id')]; }).map(function (r) { return {
+        id: g(r, 'id'), when: g(r, 'data') + 'T' + g(r, 'hora'), spot: g(r, 'spot_id'), local: g(r, 'spot_id') ? '' : g(r, 'pesqueiro'), zona: g(r, 'zona') || 'cascais', lat: num(g(r, 'lat')), lon: num(g(r, 'lon')),
+        nada: g(r, 'nada') === '1', sp: g(r, 'especie_id'), outra: g(r, 'especie_id') === 'outra' ? g(r, 'especie') : '', cm: num(g(r, 'cm')), kg: num(g(r, 'kg')), dest: g(r, 'destino'),
+        isco: g(r, 'isco_id'), tec: g(r, 'tecnica'), nota: g(r, 'notas'), foto: false, coef: num(g(r, 'coeficiente')), top: g(r, 'dia_top') === 'sim', pmMin: num(g(r, 'min_da_preia_mar')),
+        onda: num(g(r, 'ondulacao_m')), per: num(g(r, 'periodo_s')), vento: num(g(r, 'vento_kmh')), vdir: null, condTried: true }; });
+      var list = add.concat(this.state.diario); this.dzStore(list);
+      this.setState({ diario: list, dzOk: add.length + (add.length === 1 ? ' registo importado.' : ' registos importados.') + ' As fotos não vêm no ficheiro.', dzErr: '' });
+      ev.target.value = '';
+    };
+    rd.readAsText(f, 'utf-8');
+  }
+  dzPdf() {
+    var h = document.documentElement;
+    var src = document.getElementById('diario-print'), root = document.createElement('div'); root.id = 'dz-print-root'; if (src) root.appendChild(src.cloneNode(true)); document.body.appendChild(root);
+    setTimeout(function () { root.remove(); }, 1500);
+    try { h.classList.add('print-diario'); window.print(); } catch (e) { this.setState({ dzErr: 'Aqui não dá para imprimir. Abre o site publicado.' }); }
+    setTimeout(function () { h.classList.remove('print-diario'); }, 800);
+  }
+  syncDz() {
+    var d = this.state.dz;
+    [['dz-spot', d.spot], ['dz-sp', d.sp], ['dz-isco', d.isco], ['dz-tec', d.tec], ['dz-zona', d.zona]].forEach(function (p) { var el = document.getElementById(p[0]); if (el && el.value !== (p[1] || '')) el.value = p[1] || ''; });
+    var ta = document.getElementById('dz-nota'); if (ta && document.activeElement !== ta && ta.value !== (d.nota || '')) ta.value = d.nota || '';
+  }
+  dzLine(e) {
+    var p = [];
+    if (e.coef != null) p.push('Coef. ' + e.coef);
+    if (e.pmMin != null) p.push(dzDur(e.pmMin) + (Math.abs(e.pmMin) <= 120 ? ' (dentro da janela)' : ''));
+    if (e.top) p.push('dia TOP');
+    if (e.onda != null) p.push('ondulação ' + n1(e.onda) + ' m' + (e.per != null ? ' / ' + Math.round(e.per) + ' s' : ''));
+    if (e.vento != null) p.push('vento ' + Math.round(e.vento) + ' km/h' + (e.vdir != null ? ' ' + compass(e.vdir) : ''));
+    if (e.condTried && e.onda == null && e.vento == null) p.push('ondulação e vento: sem dado');
+    return p.join(' · ');
+  }
+  dzVals() {
+    var st = this.state, d = st.dz, all = st.diario.slice().sort(function (a, b) { return a.when < b.when ? 1 : -1; });
+    var outro = d.spot === '__outro', draftWhere = d.spot ? this.dzWhere({ spot: outro ? '' : d.spot, zona: d.zona, localNome: d.localNome, lat: d.lat, lon: d.lon }) : null;
+    var tide = draftWhere ? this.dzTide(d.when, draftWhere.zone) : null;
+    var autoTxt = !draftWhere ? 'Escolhe o pesqueiro para veres a maré dessa hora.' : !tide ? 'Indica a data e a hora.' :
+      'Nessa hora: coef. ' + tide.coef + (tide.pmMin != null ? ' · ' + dzDur(tide.pmMin) + (Math.abs(tide.pmMin) <= 120 ? ' (dentro da janela)' : ' (fora da janela)') : '') + (tide.top ? ' · dia TOP' : '') + '. Ondulação e vento juntam-se ao guardar, se houver rede.';
+    // avisos
+    var dayKg = {}; all.forEach(function (e) { if (e.dest === 'guardei' && e.kg) { var k = e.when.slice(0, 10); (dayKg[k] = dayKg[k] || []).push(e.kg); } });
+    var kgWarn = function (day, extra) { var a = (dayKg[day] || []).slice(); if (extra) a.push(extra); if (a.length < 2) return ''; var s = a.reduce(function (x, y) { return x + y; }, 0) - Math.max.apply(null, a); return s > 10 ? 'Neste dia passa dos 10 kg (sem contar o maior exemplar).' : s >= 8 ? 'Perto dos 10 kg do dia (sem contar o maior exemplar): ' + n1(s) + ' kg.' : ''; };
+    var minWarn = function (sp, cm, dest) { var f = byId(FISH, sp); if (!f || !f.min || cm == null || cm >= f.min) return ''; return dest === 'guardei' ? 'Abaixo da medida mínima (' + f.min + ' cm): pela lei tem de voltar à água.' : 'Abaixo da medida mínima (' + f.min + ' cm): devolve-o à água.'; };
+    var dw = d.nada ? '' : [minWarn(d.sp, dzNum(d.cm), d.dest), d.dest === 'guardei' ? kgWarn(String(d.when).slice(0, 10), dzNum(d.kg)) : ''].filter(Boolean).join(' ');
+    // estatísticas
+    var outs = {}; all.forEach((e) => { var k = e.when.slice(0, 10) + '|' + (e.spot || e.local); var o = outs[k] = outs[k] || { fish: 0, top: e.top }; if (!e.nada) o.fish++; });
+    var ok = Object.keys(outs), fishN = all.filter(function (e) { return !e.nada; }).length;
+    var rate = function (sel) { var a = ok.filter(function (k) { return sel(outs[k]); }); if (!a.length) return '—'; return n1(a.reduce(function (s, k) { return s + outs[k].fish; }, 0) / a.length); };
+    var count = (fn) => { var m = {}; all.forEach(function (e) { if (e.nada) return; var k = fn(e); if (k) m[k] = (m[k] || 0) + 1; }); return Object.keys(m).map(function (k) { return { k: k, n: m[k] }; }).sort(function (a, b) { return b.n - a.n; }).slice(0, 6); };
+    var dates = all.map(function (e) { return e.when; }).sort();
+    var list = all.map((e) => {
+      var w = this.dzWhere(e), nome = e.nada ? 'Sem peixe' : dzSpName(e);
+      var med = e.nada ? '' : [e.cm != null ? n1(e.cm).replace(',0', '') + ' cm' : '', e.kg != null ? n1(e.kg) + ' kg' : '', e.dest === 'guardei' ? 'guardei' : e.dest === 'soltei' ? 'soltei' : ''].filter(Boolean).join(' · ');
+      var it = [dzIscoName(e.isco), e.tec].filter(Boolean).join(' · ');
+      var warn = e.nada ? '' : [minWarn(e.sp, e.cm, e.dest), e.dest === 'guardei' ? kgWarn(e.when.slice(0, 10)) : ''].filter(Boolean).join(' ');
+      var conf = st.dzDel === e.id, foto = st.dzThumbs[e.id];
+      return { titulo: nome, quando: dzWhenTxt(e.when), spotNome: w.nome, medidas: med || '—', iscoTec: it || '—', linha: [w.nome, med, it].filter(Boolean).join(' · '), auto: this.dzLine(e) || '—',
+        hasWarn: !!warn, warn: warn, hasNota: !!e.nota, nota: e.nota, hasFoto: !!foto, foto: foto || '',
+        confirm: conf, notConfirm: !conf, askDel: () => this.setState({ dzDel: e.id }), cancelDel: () => this.setState({ dzDel: null }), del: () => this.dzDelete(e.id) };
+    });
+    var seg = (on) => ({ c: on ? 'on' : '', p: on ? 'true' : 'false' });
+    var sp = seg(!d.nada), sn = seg(d.nada), ss = seg(d.dest !== 'guardei'), sg = seg(d.dest === 'guardei');
+    var v = (k) => (ev) => this.dzSet({ [k]: ev.target.value });
+    return {
+      when: d.when, onWhen: v('when'), onSpot: v('spot'), onSp: v('sp'), onOutra: v('outra'), onCm: v('cm'), onKg: v('kg'), onIsco: v('isco'), onTec: v('tec'), onNota: v('nota'), onLocalNome: v('localNome'), onZona: v('zona'),
+      outra: d.outra, cm: d.cm, kg: d.kg, nota: d.nota, localNome: d.localNome, autoTxt: autoTxt,
+      showOutroLocal: outro, geo: () => this.dzGeo(), geoTxt: st.dzGeoTxt || (d.lat != null ? 'Localização guardada.' : 'Opcional: dá a ondulação exata desse sítio.'),
+      showFish: !d.nada, showOutra: d.sp === 'outra',
+      peixeCls: sp.c, peixePressed: sp.p, nadaCls: sn.c, nadaPressed: sn.p, setPeixe: () => this.dzSet({ nada: false }), setNada: () => this.dzSet({ nada: true }),
+      solteiCls: ss.c, solteiPressed: ss.p, guardeiCls: sg.c, guardeiPressed: sg.p, setSoltei: () => this.dzSet({ dest: 'soltei' }), setGuardei: () => this.dzSet({ dest: 'guardei' }),
+      hasWarn: !!dw, warn: dw, hasErr: !!st.dzErr, err: st.dzErr, hasOk: !!st.dzOk, ok: st.dzOk,
+      hasFoto: !!d.foto, foto: d.foto || '', fotoLabel: d.foto ? 'Trocar foto' : 'Juntar foto', onFoto: (ev) => this.dzFoto(ev), clearFoto: () => this.dzSet({ foto: null }),
+      save: () => this.dzSave(), pdf: () => this.dzPdf(), csv: () => this.dzCsv(), importCsv: (ev) => this.dzImport(ev),
+      st: { saidas: ok.length, peixes: fishN, guardados: all.filter(function (e) { return e.dest === 'guardei'; }).length, zero: ok.filter(function (k) { return !outs[k].fish; }).length,
+        topRate: rate(function (o) { return o.top; }), otherRate: rate(function (o) { return !o.top; }) },
+      bySp: count(function (e) { return dzSpName(e); }), byIsco: count(function (e) { return dzIscoName(e.isco); }), bySpot: count((e) => this.dzWhere(e).nome),
+      hasData: all.length > 0, noData: all.length === 0, count: all.length, list: list,
+      printSub: dates.length ? 'De ' + dzWhenTxt(dates[0]).split(' · ')[0] + ' a ' + dzWhenTxt(dates[dates.length - 1]).split(' · ')[0] + ' · ' + all.length + ' registos' : 'Sem registos',
+      note: 'Guardado só neste browser. Exporta para Excel de vez em quando: se limpares os dados do browser, os registos perdem-se. O PDF abre a janela de impressão: escolhe "Guardar como PDF".'
+    };
+  }
   renderVals() {
     var st = this.state;
     var reduce = false;
     try { reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
-    if (!this._booted) { this._booted = true; try { if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; } catch (e) {} setTimeout(() => { this.watchLeap(); this.centerDay(); if (!location.hash) window.scrollTo(0, 0); if (this.state.cond.status === 'idle') this.loadCond(); }, 0); }
+    if (!this._booted) { this._booted = true; try { if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; } catch (e) {} setTimeout(() => { this.watchLeap(); this.centerDay(); this.dzBoot(); this.syncDz(); if (!location.hash) window.scrollTo(0, 0); if (this.state.cond.status === 'idle') this.loadCond(); }, 0); }
     var q = norm(st.query).trim();
     var filters = [{ id: 'all', label: 'Todas' }].concat(GROUPS.map(function (g) { return { id: g.id, label: g.nome }; })).map((c) => ({
       label: c.label, cls: st.filter === c.id ? 'on' : '', pressed: st.filter === c.id ? 'true' : 'false', pick: () => this.setState({ filter: c.id })
@@ -1683,6 +2046,7 @@ class Component extends DCLogic {
 
     var hasL = typeof window !== 'undefined' && !!window.L;
     return {
+      dzv: this.dzVals(),
       menuCls: st.menu ? 'open' : '', menuExpanded: st.menu ? 'true' : 'false',
       toggleMenu: () => this.setState({ menu: !st.menu }), closeMenu: () => this.setState({ menu: false }),
       navItems: NAV.map(function (n) { return { href: n[0], label: n[1] }; }),
