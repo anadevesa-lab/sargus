@@ -160,17 +160,17 @@ button{font:inherit;color:inherit}
 .cta-art-wrap{position:absolute;right:3%;top:-130px;width:min(480px,44%);pointer-events:none;z-index:1}
 .cta-art-wrap{-webkit-mask-image:linear-gradient(to left,transparent 0,#000 14%),linear-gradient(to bottom,transparent 0,#000 9%);-webkit-mask-composite:source-in;mask-image:linear-gradient(to left,transparent 0,#000 14%),linear-gradient(to bottom,transparent 0,#000 9%);mask-composite:intersect}
 .cta-art{display:block;width:100%;height:auto;transform:rotate(-4deg)}
-.cta-art.in{animation:leap 1.1s cubic-bezier(.22,1.25,.36,1) both,bob 4.5s ease-in-out 1.1s infinite alternate}
+.leap-in .cta-art{animation:leap 1.1s cubic-bezier(.22,1.25,.36,1) both,bob 4.5s ease-in-out 1.1s infinite alternate}
 @keyframes leap{0%{opacity:0;transform:translateY(110px) rotate(16deg) scale(.9)}55%{opacity:1}100%{opacity:1;transform:translateY(0) rotate(-4deg) scale(1)}}
 @keyframes bob{0%{transform:translateY(0) rotate(-4deg)}100%{transform:translateY(-10px) rotate(-1.5deg)}}
 .cta-bubbles{position:absolute;inset:0;border-radius:inherit;overflow:hidden;pointer-events:none;z-index:0}
-.cta-bubbles i{position:absolute;bottom:-20px;width:10px;height:10px;border-radius:50%;border:1.5px solid rgba(201,221,234,.55);animation:rise 7s linear infinite}
+.cta-bubbles i{position:absolute;bottom:-20px;width:10px;height:10px;border-radius:50%;border:1.5px solid rgba(201,221,234,.55);animation:bubbleUp 7s linear infinite}
 .cta-bubbles i:nth-child(1){right:30%;animation-delay:0s}
 .cta-bubbles i:nth-child(2){right:22%;width:6px;height:6px;animation-delay:2.3s;animation-duration:6s}
 .cta-bubbles i:nth-child(3){right:38%;width:8px;height:8px;animation-delay:4.1s;animation-duration:8s}
-@keyframes rise{0%{transform:translateY(0);opacity:0}15%{opacity:1}100%{transform:translateY(-300px) translateX(-12px);opacity:0}}
+@keyframes bubbleUp{0%{transform:translateY(0);opacity:0}15%{opacity:1}100%{transform:translateY(-300px) translateX(-12px);opacity:0}}
 @media (max-width:760px){.cta-fish{flex-direction:column;align-items:flex-start;padding-top:170px;margin-top:90px}.cta-art-wrap{top:-90px;right:-6px;width:250px}}
-@media (prefers-reduced-motion: reduce){.cta-art.in{animation:none}.cta-bubbles{display:none}}
+@media (prefers-reduced-motion: reduce){.leap-in .cta-art{animation:none}.cta-bubbles{display:none}}
 .sab-art{position:absolute;right:-40px;top:-24px;width:420px;height:auto;opacity:.07;pointer-events:none}
 @media (max-width:760px){.sab-art{width:260px;right:-60px}}
 .law-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(250px,100%),1fr));gap:14px}
@@ -1297,6 +1297,7 @@ class Component extends DCLogic {
     this.today = t;
     this._memo = {};
     this.state = { filter: 'all', query: '', fish: null, spot: 'saojoao', sf: 'all', zone: 'cascais', sel: t, vy: t[0], vm: t[1], bait: 'casulo', cmp: 'sargos', menu: false, cond: { status: 'idle' }, kz: null };
+    this._lastState = Object.assign({}, this.state);
   }
   componentDidMount() {
     try { if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; } catch (e) {}
@@ -1307,12 +1308,19 @@ class Component extends DCLogic {
   watchLeap() {
     if (this._leapOn) return; this._leapOn = true;
     var reduce = false; try { reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
-    var els = document.querySelectorAll('[data-leap] img');
-    if (reduce || !('IntersectionObserver' in window)) return;
-    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { threshold: 0.3 });
-    Array.prototype.forEach.call(els, function (el) { io.observe(el); });
+    if (reduce) return;
+    var check = function () {
+      var w = document.querySelector('[data-leap]'); if (!w) return;
+      var r = w.getBoundingClientRect();
+      if (r.top < window.innerHeight * 0.85 && r.bottom > 0) { document.documentElement.classList.add('leap-in'); window.removeEventListener('scroll', check); }
+    };
+    window.addEventListener('scroll', check, { passive: true });
+    setTimeout(check, 300);
   }
+
   componentDidUpdate(pp, ps) {
+    ps = ps || this._lastState || {};
+    this._lastState = Object.assign({}, this.state);
     if (!ps.fish && this.state.fish) {
       this._ret = document.activeElement;
       var c = document.getElementById('ficha-close'); if (c) c.focus();
@@ -1323,6 +1331,7 @@ class Component extends DCLogic {
     }
     if (!ps.kz && this.state.kz) { this._kret = document.activeElement; var k = document.getElementById('kz-close'); if (k) k.focus(); }
     else if (ps.kz && !this.state.kz && this._kret && this._kret.focus) this._kret.focus();
+    if (!this._leapOn) this.watchLeap();
     if (ps.spot !== this.state.spot) this.loadCond(this.state.spot);
     this.syncMap();
   }
