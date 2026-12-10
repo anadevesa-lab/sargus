@@ -798,11 +798,12 @@ button{font:inherit;color:inherit}
 <sc-if value="{{dzv.showFish}}" hint-placeholder-val="{{ true }}">
 <div class="dz-row">
 <label class="dz-f"><span>Espécie</span><select id="dz-sp" onChange="{{dzv.onSp}}"><option value="">Escolhe…</option><option value="sargo">Sargo-legítimo</option><option value="safia">Safia (sargo-safia)</option><option value="bicudo">Sargo-bicudo</option><option value="veado">Sargo-veado</option><option value="alcorraz">Sargo-alcorraz (mucharra)</option><option value="senegal">Sargo-do-senegal (mucharra-branca)</option><option value="robalo">Robalo-legítimo</option><option value="baila">Baila</option><option value="dourada">Dourada</option><option value="ferreira">Ferreira</option><option value="choupa">Choupa</option><option value="corvina">Corvina-legítima</option><option value="linguado">Linguado</option><option value="solha">Solha-das-pedras</option><option value="safio">Safio (congro)</option><option value="carapau">Carapau</option><option value="tainha">Tainha</option><option value="outra">Outra espécie</option></select></label>
+<label class="dz-f"><span>Quantos?</span><input type="number" inputmode="numeric" min="1" step="1" value="{{dzv.qtd}}" onChange="{{dzv.onQtd}}"></label>
 <sc-if value="{{dzv.showOutra}}" hint-placeholder-val="{{ false }}"><label class="dz-f"><span>Qual?</span><input type="text" value="{{dzv.outra}}" onChange="{{dzv.onOutra}}" autocomplete="off"></label></sc-if>
 </div>
 <div class="dz-row dz-row3">
-<label class="dz-f"><span>Tamanho (cm)</span><input type="number" inputmode="decimal" min="0" step="0.5" value="{{dzv.cm}}" onChange="{{dzv.onCm}}"></label>
-<label class="dz-f"><span>Peso (kg, opcional)</span><input type="number" inputmode="decimal" min="0" step="0.05" value="{{dzv.kg}}" onChange="{{dzv.onKg}}"></label>
+<label class="dz-f"><span>{{dzv.cmLabel}}</span><input type="number" inputmode="decimal" min="0" step="0.5" value="{{dzv.cm}}" onChange="{{dzv.onCm}}"></label>
+<label class="dz-f"><span>{{dzv.kgLabel}}</span><input type="number" inputmode="decimal" min="0" step="0.05" value="{{dzv.kg}}" onChange="{{dzv.onKg}}"></label>
 <div class="dz-f"><span id="dz-dest-l">Destino</span><div role="group" aria-labelledby="dz-dest-l" class="seg"><button class="{{dzv.solteiCls}}" aria-pressed="{{dzv.solteiPressed}}" onClick="{{dzv.setSoltei}}">Soltei</button><button class="{{dzv.guardeiCls}}" aria-pressed="{{dzv.guardeiPressed}}" onClick="{{dzv.setGuardei}}">Guardei</button></div></div>
 </div>
 <sc-if value="{{dzv.hasWarn}}" hint-placeholder-val="{{ false }}"><p class="dz-warn" role="status">{{dzv.warn}}</p></sc-if>
@@ -1504,6 +1505,8 @@ function dzDur(min) { var a = Math.abs(min), h = Math.floor(a / 60), m = a % 60,
 function dzWhenTxt(w) { var p = dzParts(w); return p ? wd(p[0], p[1], p[2]) + ' ' + p[2] + ' ' + MES_AB[p[1] - 1].toLowerCase() + ' ' + p[0] + ' · ' + pad(p[3]) + ':' + pad(p[4]) : w; }
 function dzSpName(e) { if (e.nada) return 'Sem peixe'; if (e.sp === 'outra') return e.outra || 'Outra espécie'; var f = byId(FISH, e.sp); return f ? f.nome : (e.sp || '—'); }
 function dzIscoName(id) { if (!id) return ''; if (id === 'outro') return 'outro isco'; var b = byId(BAITS, id); return b ? (b.short || b.nome) : id; }
+function dzQtd(v) { var n = Math.round(Number(String(v == null ? '' : v).replace(',', '.'))); return isFinite(n) && n >= 1 ? Math.min(n, 999) : 1; }
+function dzN(e) { return e.nada ? 0 : (e.qtd ? e.qtd : 1); }
 function dzCoord(a, b) { return String(a).replace('.', ',') + ', ' + String(b).replace('.', ','); }
 function dzGpsPref() { try { return localStorage.getItem('hpnl-diario-gps') !== '0'; } catch (e) { return true; } }
 function dzParseCsv(t) { var rows = [], r = [], f = '', q = false; for (var i = 0; i < t.length; i++) { var c = t[i]; if (q) { if (c === '"') { if (t[i + 1] === '"') { f += '"'; i++; } else q = false; } else f += c; } else if (c === '"') q = true; else if (c === ';') { r.push(f); f = ''; } else if (c === '\n') { r.push(f); rows.push(r); r = []; f = ''; } else if (c !== '\r') f += c; } if (f || r.length) { r.push(f); rows.push(r); } return rows; }
@@ -1736,7 +1739,7 @@ class Component extends DCLogic {
   dzStore(list) { try { localStorage.setItem(DZ_KEY, JSON.stringify(list)); return true; } catch (e) { return false; } }
   dzBlank(keep) {
     keep = keep || {};
-    return { when: dzNow(), spot: keep.spot || '', nada: false, sp: '', outra: '', cm: '', kg: '', dest: 'soltei', isco: keep.isco || '', tec: keep.tec || '', nota: '', foto: null,
+    return { when: dzNow(), spot: keep.spot || '', nada: false, sp: '', outra: '', qtd: '1', cm: '', kg: '', dest: 'soltei', isco: keep.isco || '', tec: keep.tec || '', nota: '', foto: null,
       localNome: keep.localNome || '', zona: keep.zona || 'cascais', lat: null, lon: null, acc: null };
   }
   dzSet(patch) { this.setState({ dz: Object.assign({}, this.state.dz, patch), dzErr: '', dzOk: '' }); }
@@ -1803,7 +1806,7 @@ class Component extends DCLogic {
     this._dzGeoTried = false;
     var id = 'r' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
     var e = { id: id, when: d.when, spot: d.spot === '__outro' ? '' : d.spot, local: d.spot === '__outro' ? String(d.localNome).trim() : '', zona: d.zona, lat: d.lat, lon: d.lon, acc: d.acc == null ? null : d.acc,
-      nada: !!d.nada, sp: d.nada ? '' : d.sp, outra: d.nada ? '' : String(d.outra).trim(), cm: d.nada ? null : dzNum(d.cm), kg: d.nada ? null : dzNum(d.kg), dest: d.nada ? '' : d.dest,
+      nada: !!d.nada, sp: d.nada ? '' : d.sp, outra: d.nada ? '' : String(d.outra).trim(), qtd: d.nada ? 0 : dzQtd(d.qtd), cm: d.nada ? null : dzNum(d.cm), kg: d.nada ? null : dzNum(d.kg), dest: d.nada ? '' : d.dest,
       isco: d.isco, tec: d.tec, nota: String(d.nota || '').trim(), foto: !!d.foto, onda: null, per: null, vento: null, vdir: null, condTried: false };
     var tide = this.dzTide(e.when, this.dzWhere(e).zone) || {};
     e.coef = tide.coef; e.top = !!tide.top; e.pmMin = tide.pmMin;
@@ -1899,10 +1902,10 @@ class Component extends DCLogic {
     }, () => { this.setState({ dzGeoTxt: 'Sem acesso à localização: o registo fica sem GPS. Autoriza a localização para este site nas definições do browser.' }); setTimeout(fin, 0); }, { enableHighAccuracy: true, timeout: 12000, maximumAge: 60000 });
   }
   dzCsv() {
-    var rows = [['data', 'hora', 'pesqueiro', 'especie', 'cm', 'kg', 'destino', 'isco', 'tecnica', 'coeficiente', 'dia_top', 'min_da_preia_mar', 'ondulacao_m', 'periodo_s', 'vento_kmh', 'vento_dir', 'notas', 'id', 'spot_id', 'especie_id', 'isco_id', 'zona', 'lat', 'lon', 'nada', 'precisao_m']];
+    var rows = [['data', 'hora', 'pesqueiro', 'especie', 'cm', 'kg', 'destino', 'isco', 'tecnica', 'coeficiente', 'dia_top', 'min_da_preia_mar', 'ondulacao_m', 'periodo_s', 'vento_kmh', 'vento_dir', 'notas', 'id', 'spot_id', 'especie_id', 'isco_id', 'zona', 'lat', 'lon', 'nada', 'precisao_m', 'quantidade']];
     this.state.diario.slice().sort(function (a, b) { return a.when < b.when ? -1 : 1; }).forEach((e) => {
       var w = this.dzWhere(e);
-      rows.push([e.when.slice(0, 10), e.when.slice(11, 16), w.nome, dzSpName(e), e.cm, e.kg, e.dest, dzIscoName(e.isco), e.tec, e.coef, e.top ? 'sim' : 'não', e.pmMin, e.onda, e.per, e.vento, e.vdir == null ? '' : compass(e.vdir), e.nota, e.id, e.spot, e.sp, e.isco, e.zona, e.lat, e.lon, e.nada ? '1' : '0', e.acc]);
+      rows.push([e.when.slice(0, 10), e.when.slice(11, 16), w.nome, dzSpName(e), e.cm, e.kg, e.dest, dzIscoName(e.isco), e.tec, e.coef, e.top ? 'sim' : 'não', e.pmMin, e.onda, e.per, e.vento, e.vdir == null ? '' : compass(e.vdir), e.nota, e.id, e.spot, e.sp, e.isco, e.zona, e.lat, e.lon, e.nada ? '1' : '0', e.acc, dzN(e)]);
     });
     var txt = '﻿' + rows.map(function (r) { return r.map(function (v) { v = v == null ? '' : String(v); if (typeof v === 'string' && /^\d+\.\d+$/.test(v)) v = v.replace('.', ','); return /[;"\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }).join(';'); }).join('\r\n');
     try {
@@ -1920,7 +1923,7 @@ class Component extends DCLogic {
       var g = function (r, k) { var v = r[ix[k]]; return v == null ? '' : v; }, num = function (v) { return v === '' ? null : Number(String(v).replace(',', '.')); };
       var have = {}; this.state.diario.forEach(function (e) { have[e.id] = 1; });
       var add = rows.filter(function (r) { return r.length > 1 && !have[g(r, 'id')]; }).map(function (r) { return {
-        id: g(r, 'id'), when: g(r, 'data') + 'T' + g(r, 'hora'), spot: g(r, 'spot_id'), local: g(r, 'spot_id') ? '' : g(r, 'pesqueiro'), zona: g(r, 'zona') || 'cascais', lat: num(g(r, 'lat')), lon: num(g(r, 'lon')), acc: ix.precisao_m == null ? null : num(g(r, 'precisao_m')),
+        id: g(r, 'id'), when: g(r, 'data') + 'T' + g(r, 'hora'), spot: g(r, 'spot_id'), local: g(r, 'spot_id') ? '' : g(r, 'pesqueiro'), zona: g(r, 'zona') || 'cascais', lat: num(g(r, 'lat')), lon: num(g(r, 'lon')), acc: ix.precisao_m == null ? null : num(g(r, 'precisao_m')), qtd: ix.quantidade == null ? 1 : dzQtd(g(r, 'quantidade')),
         nada: g(r, 'nada') === '1', sp: g(r, 'especie_id'), outra: g(r, 'especie_id') === 'outra' ? g(r, 'especie') : '', cm: num(g(r, 'cm')), kg: num(g(r, 'kg')), dest: g(r, 'destino'),
         isco: g(r, 'isco_id'), tec: g(r, 'tecnica'), nota: g(r, 'notas'), foto: false, coef: num(g(r, 'coeficiente')), top: g(r, 'dia_top') === 'sim', pmMin: num(g(r, 'min_da_preia_mar')),
         onda: num(g(r, 'ondulacao_m')), per: num(g(r, 'periodo_s')), vento: num(g(r, 'vento_kmh')), vdir: null, condTried: true }; });
@@ -1962,19 +1965,19 @@ class Component extends DCLogic {
     // avisos
     var dayKg = {}; all.forEach(function (e) { if (e.dest === 'guardei' && e.kg) { var k = e.when.slice(0, 10); (dayKg[k] = dayKg[k] || []).push(e.kg); } });
     var kgWarn = function (day, extra) { var a = (dayKg[day] || []).slice(); if (extra) a.push(extra); if (a.length < 2) return ''; var s = a.reduce(function (x, y) { return x + y; }, 0) - Math.max.apply(null, a); return s > 10 ? 'Neste dia passa dos 10 kg (sem contar o maior exemplar).' : s >= 8 ? 'Perto dos 10 kg do dia (sem contar o maior exemplar): ' + n1(s) + ' kg.' : ''; };
-    var minWarn = function (sp, cm, dest) { var f = byId(FISH, sp); if (!f || !f.min || cm == null || cm >= f.min) return ''; return dest === 'guardei' ? 'Abaixo da medida mínima (' + f.min + ' cm): pela lei tem de voltar à água.' : 'Abaixo da medida mínima (' + f.min + ' cm): devolve-o à água.'; };
-    var dw = d.nada ? '' : [minWarn(d.sp, dzNum(d.cm), d.dest), d.dest === 'guardei' ? kgWarn(String(d.when).slice(0, 10), dzNum(d.kg)) : ''].filter(Boolean).join(' ');
+    var minWarn = function (sp, cm, dest, n) { var f = byId(FISH, sp); if (!f || !f.min || cm == null || cm >= f.min) return ''; var pl = n > 1; return dest === 'guardei' ? 'Abaixo da medida mínima (' + f.min + ' cm): pela lei ' + (pl ? 'os que não a atingem têm' : 'tem') + ' de voltar à água.' : 'Abaixo da medida mínima (' + f.min + ' cm): ' + (pl ? 'devolve à água os que não a atingem.' : 'devolve-o à água.'); };
+    var dw = d.nada ? '' : [minWarn(d.sp, dzNum(d.cm), d.dest, dzQtd(d.qtd)), d.dest === 'guardei' ? kgWarn(String(d.when).slice(0, 10), dzNum(d.kg)) : ''].filter(Boolean).join(' ');
     // estatísticas
-    var outs = {}; all.forEach((e) => { var k = e.when.slice(0, 10) + '|' + (e.spot || e.local); var o = outs[k] = outs[k] || { fish: 0, top: e.top }; if (!e.nada) o.fish++; });
-    var ok = Object.keys(outs), fishN = all.filter(function (e) { return !e.nada; }).length;
+    var outs = {}; all.forEach((e) => { var k = e.when.slice(0, 10) + '|' + (e.spot || e.local); var o = outs[k] = outs[k] || { fish: 0, top: e.top }; o.fish += dzN(e); });
+    var ok = Object.keys(outs), fishN = all.reduce(function (s2, e) { return s2 + dzN(e); }, 0);
     var rate = function (sel) { var a = ok.filter(function (k) { return sel(outs[k]); }); if (!a.length) return '—'; return n1(a.reduce(function (s, k) { return s + outs[k].fish; }, 0) / a.length); };
-    var count = (fn) => { var m = {}; all.forEach(function (e) { if (e.nada) return; var k = fn(e); if (k) m[k] = (m[k] || 0) + 1; }); return Object.keys(m).map(function (k) { return { k: k, n: m[k] }; }).sort(function (a, b) { return b.n - a.n; }).slice(0, 6); };
+    var count = (fn) => { var m = {}; all.forEach(function (e) { if (e.nada) return; var k = fn(e); if (k) m[k] = (m[k] || 0) + dzN(e); }); return Object.keys(m).map(function (k) { return { k: k, n: m[k] }; }).sort(function (a, b) { return b.n - a.n; }).slice(0, 6); };
     var dates = all.map(function (e) { return e.when; }).sort();
     var list = all.map((e) => {
-      var w = this.dzWhere(e), nome = e.nada ? 'Sem peixe' : dzSpName(e);
-      var med = e.nada ? '' : [e.cm != null ? n1(e.cm).replace(',0', '') + ' cm' : '', e.kg != null ? n1(e.kg) + ' kg' : '', e.dest === 'guardei' ? 'guardei' : e.dest === 'soltei' ? 'soltei' : ''].filter(Boolean).join(' · ');
+      var w = this.dzWhere(e), nome = e.nada ? 'Sem peixe' : (dzN(e) > 1 ? dzN(e) + ' × ' : '') + dzSpName(e);
+      var med = e.nada ? '' : [e.cm != null ? (dzN(e) > 1 ? 'o mais pequeno ' : '') + n1(e.cm).replace(',0', '') + ' cm' : '', e.kg != null ? n1(e.kg) + ' kg' + (dzN(e) > 1 ? ' no total' : '') : '', e.dest === 'guardei' ? 'guardei' : e.dest === 'soltei' ? 'soltei' : ''].filter(Boolean).join(' · ');
       var it = [dzIscoName(e.isco), e.tec].filter(Boolean).join(' · ');
-      var warn = e.nada ? '' : [minWarn(e.sp, e.cm, e.dest), e.dest === 'guardei' ? kgWarn(e.when.slice(0, 10)) : ''].filter(Boolean).join(' ');
+      var warn = e.nada ? '' : [minWarn(e.sp, e.cm, e.dest, dzN(e)), e.dest === 'guardei' ? kgWarn(e.when.slice(0, 10)) : ''].filter(Boolean).join(' ');
       var conf = st.dzDel === e.id, foto = st.dzThumbs[e.id];
       return { titulo: nome, quando: dzWhenTxt(e.when), spotNome: w.nome, medidas: med || '—', iscoTec: it || '—', linha: [w.nome, med, it].filter(Boolean).join(' · '), auto: this.dzLine(e) || '—',
         hasGps: e.lat != null, gpsTxt: e.lat != null ? dzCoord(e.lat, e.lon) + (e.acc ? ' (±' + e.acc + ' m)' : '') : '', mapUrl: e.lat != null ? 'https://www.google.com/maps?q=' + e.lat + ',' + e.lon : '',
@@ -1986,7 +1989,7 @@ class Component extends DCLogic {
     var v = (k) => (ev) => this.dzSet({ [k]: ev.target.value });
     return {
       when: d.when, onWhen: v('when'), onSpot: v('spot'), onSp: v('sp'), onOutra: v('outra'), onCm: v('cm'), onKg: v('kg'), onIsco: v('isco'), onTec: v('tec'), onNota: v('nota'), onLocalNome: v('localNome'), onZona: v('zona'),
-      outra: d.outra, cm: d.cm, kg: d.kg, nota: d.nota, localNome: d.localNome, autoTxt: autoTxt,
+      qtd: d.qtd, onQtd: v('qtd'), kgLabel: dzQtd(d.qtd) > 1 ? 'Peso total (kg, opcional)' : 'Peso (kg, opcional)', cmLabel: dzQtd(d.qtd) > 1 ? 'Tamanho do mais pequeno (cm, opcional)' : 'Tamanho (cm, opcional)', outra: d.outra, cm: d.cm, kg: d.kg, nota: d.nota, localNome: d.localNome, autoTxt: autoTxt,
       showOutroLocal: outro, geo: () => this.dzGeo(), geoTxt: st.dzGeoTxt || (d.lat != null ? 'Localização obtida: ' + dzCoord(d.lat, d.lon) + '.' : st.dzGps ? 'Ao guardar, o site junta o ponto onde estás, se o registo for de agora (até 30 min).' : 'Desligada: os registos ficam sem ponto GPS.'),
       gpsOnCls: st.dzGps ? 'on' : '', gpsOnPressed: st.dzGps ? 'true' : 'false', gpsOffCls: st.dzGps ? '' : 'on', gpsOffPressed: st.dzGps ? 'false' : 'true',
       gpsOn: () => { try { localStorage.setItem('hpnl-diario-gps', '1'); } catch (e) {} this.setState({ dzGps: true, dzGeoTxt: '' }); }, gpsOff: () => { try { localStorage.setItem('hpnl-diario-gps', '0'); } catch (e) {} this.setState({ dzGps: false, dzGeoTxt: '' }); },
@@ -1998,7 +2001,7 @@ class Component extends DCLogic {
       cloudOn: st.dzCloudOn, loggedIn: !!st.dzUser, loggedOut: st.dzCloudOn && !st.dzUser, userName: st.dzUser ? (st.dzUser.name || 'A tua conta') : '', userEmail: st.dzUser ? st.dzUser.email : '', sync: st.dzSync,
       signIn: () => this.dzSignIn(), signOut: () => { if (window.HPNLCloud) window.HPNLCloud.signOut(); }, askDelAcc: () => this.setState({ dzDelAcc: true }), cancelDelAcc: () => this.setState({ dzDelAcc: false }), delAcc: () => this.dzDeleteAccount(), delAccConfirm: !!st.dzDelAcc, delAccNot: !st.dzDelAcc,
       save: () => this.dzSave(), pdf: () => this.dzPdf(), csv: () => this.dzCsv(), importCsv: (ev) => this.dzImport(ev),
-      st: { saidas: ok.length, peixes: fishN, guardados: all.filter(function (e) { return e.dest === 'guardei'; }).length, zero: ok.filter(function (k) { return !outs[k].fish; }).length,
+      st: { saidas: ok.length, peixes: fishN, guardados: all.reduce(function (s2, e) { return s2 + (e.dest === 'guardei' ? dzN(e) : 0); }, 0), zero: ok.filter(function (k) { return !outs[k].fish; }).length,
         topRate: rate(function (o) { return o.top; }), otherRate: rate(function (o) { return !o.top; }) },
       bySp: count(function (e) { return dzSpName(e); }), byIsco: count(function (e) { return dzIscoName(e.isco); }), bySpot: count((e) => this.dzWhere(e).nome),
       hasData: all.length > 0, noData: all.length === 0, count: all.length, list: list,
