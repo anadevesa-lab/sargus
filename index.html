@@ -64,6 +64,11 @@ button{font:inherit;color:inherit}
 .diario-mob{display:none}
 .hero-diario{display:inline-flex;font-weight:700;background:#DCEBF5;color:#0F3B57;box-shadow:inset 0 0 0 1px #B9D3E4}
 .fab-diario{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:45;min-height:56px;padding:0 24px;font-size:16px;font-weight:700;transition:opacity 200ms ease-out,transform 200ms cubic-bezier(.16,1,.3,1)}
+.fab-top{position:fixed;right:max(20px,calc(env(safe-area-inset-right) + 4px));bottom:calc(max(16px,env(safe-area-inset-bottom)) + 68px);z-index:45;width:48px;min-height:48px;padding:0;border-radius:999px;color:#0F3B57;opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity 200ms ease-out,transform 200ms cubic-bezier(.16,1,.3,1),bottom 200ms ease-out}
+html.scrolled .fab-top{opacity:1;transform:none;pointer-events:auto}
+html.dz-in-view .fab-top{bottom:max(16px,env(safe-area-inset-bottom))}
+html.menu-open .fab-top{opacity:0;pointer-events:none}
+@media print{.fab-top{display:none}}
 html.dz-in-view .fab-diario,html.menu-open .fab-diario{opacity:0;transform:translateY(12px);pointer-events:none}
 @media print{.fab-diario{display:none}}
 .chip{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid #C9D7E1;background:#fff;font-size:14px;font-weight:500;cursor:pointer;transition:transform 150ms ease-out}
@@ -1020,12 +1025,14 @@ html.dz-in-view .fab-diario,html.menu-open .fab-diario{opacity:0;transform:trans
 <div class="cta-copy"><span class="eyebrow" style="color: #F3C9B4">Antes de sair</span><h2 id="cta-title" class="h2">Vê a janela de hoje antes de sair</h2><p style="color: #C9DDEA">Hoje, {{today.diaCurto}}: coeficiente {{today.coef}}, {{today.nota}}. Próximo dia TOP: {{nextTop.dia}} ({{nextTop.sol}}).</p><a class="btn btn-light" href="#mares" style="align-self: flex-start">Ver marés de hoje</a></div>
 </section>
 </main>
+<button class="btn btn-light fab-top" aria-label="Voltar ao topo" onClick="{{toTop}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"></path></svg></button>
 <a class="btn btn-primary fab-diario" href="#diario" aria-label="Abrir o Diário de pesca"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5V5a2 2 0 0 1 2-2h13v16H6.5a2.5 2.5 0 0 0 0 5H19"></path><path d="M9 7h6"></path></svg>Diário</a>
 
 <footer style="padding: 48px 0 56px">
 <div class="page" style="display: flex; flex-direction: column; gap: 12px; font-size: 14px; line-height: 1.6; color: #4A5D6B">
 <span style="display: flex; align-items: center; gap: 12px; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 600; font-size: 16px; color: #0B2233"><img src="assets/logo.svg" alt="" width="48" height="48" style="display: block; width: 48px; height: 48px; flex: none">SARGUS · Guia de surfcasting e pesca de costa</span>
 <p style="max-width: 760px">Informação de apoio à pesca lúdica: não substitui a lei, os editais das Capitanias nem a tabela oficial de marés.</p>
+<button class="btn btn-ghost" style="align-self: flex-start; min-height: 48px" onClick="{{toTop}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"></path></svg>Voltar ao topo</button>
 </div>
 </footer>
 
@@ -1533,6 +1540,40 @@ function dzSpName(e) { if (e.nada) return 'Sem peixe'; if (e.sp === 'outra') ret
 function dzIscoName(id) { if (!id) return ''; if (id === 'outro') return 'outro isco'; var b = byId(BAITS, id); return b ? (b.short || b.nome) : id; }
 function dzQtd(v) { var n = Math.round(Number(String(v == null ? '' : v).replace(',', '.'))); return isFinite(n) && n >= 1 ? Math.min(n, 999) : 1; }
 function dzN(e) { return e.nada ? 0 : (e.qtd ? e.qtd : 1); }
+function dzLugarFmt(a) {
+  if (!a) return '';
+  var small = a.hamlet || a.village || a.suburb || a.neighbourhood || a.quarter || '', big = a.city || a.town || a.municipality || a.county || '';
+  if (small && big && small !== big) return small + ', ' + big;
+  return small || big || '';
+}
+function dzKm(a, b, c, d) { var R = 6371, x = (c - a) * Math.PI / 180, y = (d - b) * Math.PI / 180, h = Math.sin(x / 2) * Math.sin(x / 2) + Math.cos(a * Math.PI / 180) * Math.cos(c * Math.PI / 180) * Math.sin(y / 2) * Math.sin(y / 2); return 2 * R * Math.asin(Math.sqrt(h)); }
+function dzPerto(la, lo) {
+  var best = null, bd = 1e9;
+  SPOTS.forEach(function (s) { if (s.lat == null) return; var k = dzKm(la, lo, s.lat, s.lon); if (k < bd) { bd = k; best = s; } });
+  return best && bd <= 3 ? 'perto de ' + best.nome : '';
+}
+var DZ_LUGAR_KEY = 'hpnl-lugares-v1', dzLugarQ = Promise.resolve(), dzLugarLast = 0;
+function dzLugar(la, lo) {
+  var k = la.toFixed(3) + ',' + lo.toFixed(3), cache = {};
+  try { cache = JSON.parse(localStorage.getItem(DZ_LUGAR_KEY) || '{}') || {}; } catch (e) {}
+  if (cache[k]) return Promise.resolve({ nome: cache[k], osm: true });
+  var fallback = function () { var n = dzPerto(la, lo); return { nome: n, osm: false }; };
+  if (typeof navigator !== 'undefined' && navigator.onLine === false) return Promise.resolve(fallback());
+  // Nominatim (OpenStreetMap): no máximo 1 pedido por segundo, só quando o utilizador regista um ponto
+  var run = function () {
+    var wait = Math.max(0, dzLugarLast + 1100 - Date.now());
+    return new Promise(function (r) { setTimeout(r, wait); }).then(function () {
+      dzLugarLast = Date.now();
+      return fetch('https://nominatim.openstreetmap.org/reverse?format=jsonv2&zoom=14&addressdetails=1&accept-language=pt&lat=' + la + '&lon=' + lo);
+    }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (j) {
+      var n = dzLugarFmt(j && j.address);
+      if (!n) return fallback();
+      try { cache[k] = n; var ks = Object.keys(cache); if (ks.length > 300) delete cache[ks[0]]; localStorage.setItem(DZ_LUGAR_KEY, JSON.stringify(cache)); } catch (e) {}
+      return { nome: n, osm: true };
+    }).catch(fallback);
+  };
+  var p = dzLugarQ.then(run, run); dzLugarQ = p.catch(function () {}); return p;
+}
 function dzCoord(a, b) { return String(a).replace('.', ',') + ', ' + String(b).replace('.', ','); }
 function dzGpsPref() { try { return localStorage.getItem('hpnl-diario-gps') !== '0'; } catch (e) { return true; } }
 function dzParseCsv(t) { var rows = [], r = [], f = '', q = false; for (var i = 0; i < t.length; i++) { var c = t[i]; if (q) { if (c === '"') { if (t[i + 1] === '"') { f += '"'; i++; } else q = false; } else f += c; } else if (c === '"') q = true; else if (c === ';') { r.push(f); f = ''; } else if (c === '\n') { r.push(f); rows.push(r); r = []; f = ''; } else if (c !== '\r') f += c; } if (f || r.length) { r.push(f); rows.push(r); } return rows; }
@@ -1577,6 +1618,8 @@ class Component extends DCLogic {
     try {
       var el = document.getElementById('diario'); if (!el || !('IntersectionObserver' in window)) return;
       new IntersectionObserver(function (es) { document.documentElement.classList.toggle('dz-in-view', es[0].isIntersecting); }, { rootMargin: '0px 0px -35% 0px' }).observe(el);
+      var tick = false, upd = function () { tick = false; document.documentElement.classList.toggle('scrolled', window.scrollY > window.innerHeight * 0.9); };
+      window.addEventListener('scroll', function () { if (!tick) { tick = true; requestAnimationFrame(upd); } }, { passive: true }); upd();
     } catch (e) {}
   }
   watchLeap() {
@@ -1780,7 +1823,7 @@ class Component extends DCLogic {
   dzBlank(keep) {
     keep = keep || {};
     return { when: dzNow(), spot: keep.spot || '', nada: false, sp: '', outra: '', qtd: '1', cm: '', kg: '', dest: 'soltei', isco: keep.isco || '', tec: keep.tec || '', nota: '', foto: null,
-      localNome: keep.localNome || '', zona: keep.zona || 'cascais', lat: null, lon: null, acc: null };
+      localNome: keep.localNome || '', zona: keep.zona || 'cascais', lat: null, lon: null, acc: null, lugar: '', lugarOsm: false };
   }
   dzSet(patch) { this.setState({ dz: Object.assign({}, this.state.dz, patch), dzErr: '', dzOk: '' }); }
   dzIdb() {
@@ -1803,6 +1846,7 @@ class Component extends DCLogic {
     this.dzFotoOp('all').then((m) => this.setState({ dzThumbs: m })).catch(function () {});
     var now = Date.now();
     this.state.diario.forEach((e) => { if (!e.condTried && Math.abs(now - dzMs(e.when)) < 7 * 864e5) this.dzCond(e.id); });
+    this.dzLugarScan(this.state.diario);
   }
   dzTide(when, zone) {
     var p = dzParts(when); if (!p) return null;
@@ -1845,7 +1889,7 @@ class Component extends DCLogic {
     }
     this._dzGeoTried = false;
     var id = 'r' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
-    var e = { id: id, when: d.when, spot: d.spot === '__outro' ? '' : d.spot, local: d.spot === '__outro' ? String(d.localNome).trim() : '', zona: d.zona, lat: d.lat, lon: d.lon, acc: d.acc == null ? null : d.acc,
+    var e = { id: id, when: d.when, spot: d.spot === '__outro' ? '' : d.spot, local: d.spot === '__outro' ? String(d.localNome).trim() : '', zona: d.zona, lat: d.lat, lon: d.lon, acc: d.acc == null ? null : d.acc, lugar: d.lat != null ? (d.lugar || '') : '', lugarOsm: d.lat != null && !!d.lugarOsm,
       nada: !!d.nada, sp: d.nada ? '' : d.sp, outra: d.nada ? '' : String(d.outra).trim(), qtd: d.nada ? 0 : dzQtd(d.qtd), cm: d.nada ? null : dzNum(d.cm), kg: d.nada ? null : dzNum(d.kg), dest: d.nada ? '' : d.dest,
       isco: d.isco, tec: d.tec, nota: String(d.nota || '').trim(), foto: !!d.foto, onda: null, per: null, vento: null, vdir: null, condTried: false };
     var tide = this.dzTide(e.when, this.dzWhere(e).zone) || {};
@@ -1861,6 +1905,21 @@ class Component extends DCLogic {
     var fin = document.getElementById('dz-foto-in'); if (fin) fin.value = '';
     this.setState({ diario: list, dzThumbs: thumbs, dz: this.dzBlank({ spot: d.spot, isco: d.isco, tec: d.tec, localNome: d.localNome, zona: d.zona }), dzErr: '', dzOk: 'Registo guardado' + (e.lat != null ? ' com a localização GPS.' : '.'), dzGeoTxt: '' });
     if (Math.abs(Date.now() - dzMs(e.when)) < 7 * 864e5) this.dzCond(id);
+    if (e.lat != null && !e.lugar) this.dzFillLugar(id);
+  }
+  dzFillLugar(id) {
+    this._dzLugarAsked = this._dzLugarAsked || {};
+    if (this._dzLugarAsked[id]) return; this._dzLugarAsked[id] = 1;
+    var e = byId(this.state.diario, id); if (!e || e.lat == null || e.lugar) return;
+    dzLugar(e.lat, e.lon).then((r) => {
+      if (!r.nome) return;
+      var list = this.state.diario.map(function (x) { return x.id === id ? Object.assign({}, x, { lugar: r.nome, lugarOsm: r.osm }) : x; });
+      this.dzPersist(list, list.filter(function (x) { return x.id === id; }), []); this.setState({ diario: list });
+    });
+  }
+  dzLugarScan(list) {
+    this._dzLugarN = this._dzLugarN || 0;
+    list.forEach((e) => { if (e.lat != null && !e.lugar && this._dzLugarN < 12 && !(this._dzLugarAsked || {})[e.id]) { this._dzLugarN++; this.dzFillLugar(e.id); } });
   }
   dzPersist(list, changed, deleted) {
     var u = this.state.dzUser, th = this.state.dzThumbs;
@@ -1882,6 +1941,7 @@ class Component extends DCLogic {
           var th = {}, pend = false, list = docs.map(function (d) { if (d._pending) pend = true; if (d.foto) th[d.id] = d.foto; var x = Object.assign({}, d, { foto: !!d.foto }); delete x._pending; return x; });
           this.setState({ diario: list, dzThumbs: th, dzSync: pend ? 'Há registos por enviar: ficam guardados neste telemóvel e seguem quando houver rede.' : fromCache ? 'Sem rede: a mostrar a cópia guardada neste telemóvel.' : 'Tudo sincronizado.' });
           list.forEach((e) => { if (!e.condTried && !this._dzCondAsked[e.id] && Math.abs(Date.now() - dzMs(e.when)) < 7 * 864e5) { this._dzCondAsked[e.id] = 1; this.dzCond(e.id); } });
+          if (!fromCache) this.dzLugarScan(list);
         }, () => this.setState({ dzSync: 'Erro ao sincronizar. Volta a tentar mais tarde.' }));
       });
     };
@@ -1937,15 +1997,20 @@ class Component extends DCLogic {
     this.setState({ dzGeoTxt: 'A obter a localização…' });
     navigator.geolocation.getCurrentPosition((p) => {
       var la = Math.round(p.coords.latitude * 1e5) / 1e5, lo = Math.round(p.coords.longitude * 1e5) / 1e5, ac = Math.round(p.coords.accuracy || 0);
-      this.setState({ dz: Object.assign({}, this.state.dz, { lat: la, lon: lo, acc: ac }), dzGeoTxt: 'Localização obtida: ' + dzCoord(la, lo) + (ac ? ' (±' + ac + ' m)' : '') + '.' });
+      var tail = ' · ' + dzCoord(la, lo) + (ac ? ' (±' + ac + ' m)' : '');
+      this.setState({ dz: Object.assign({}, this.state.dz, { lat: la, lon: lo, acc: ac, lugar: '', lugarOsm: false }), dzGeoTxt: 'Localização obtida' + tail + '. A procurar o nome do local…' });
       setTimeout(fin, 0);
+      if (!cb) dzLugar(la, lo).then((r) => {
+        var d = this.state.dz; if (d.lat !== la || d.lon !== lo) return;
+        this.setState({ dz: Object.assign({}, d, { lugar: r.nome, lugarOsm: r.osm }), dzGeoTxt: 'Localização obtida: ' + (r.nome || 'sem nome de local') + tail + '.' });
+      });
     }, () => { this.setState({ dzGeoTxt: 'Sem acesso à localização: o registo fica sem GPS. Autoriza a localização para este site nas definições do browser.' }); setTimeout(fin, 0); }, { enableHighAccuracy: true, timeout: 12000, maximumAge: 60000 });
   }
   dzCsv() {
-    var rows = [['data', 'hora', 'pesqueiro', 'especie', 'cm', 'kg', 'destino', 'isco', 'tecnica', 'coeficiente', 'dia_top', 'min_da_preia_mar', 'ondulacao_m', 'periodo_s', 'vento_kmh', 'vento_dir', 'notas', 'id', 'spot_id', 'especie_id', 'isco_id', 'zona', 'lat', 'lon', 'nada', 'precisao_m', 'quantidade']];
+    var rows = [['data', 'hora', 'pesqueiro', 'especie', 'cm', 'kg', 'destino', 'isco', 'tecnica', 'coeficiente', 'dia_top', 'min_da_preia_mar', 'ondulacao_m', 'periodo_s', 'vento_kmh', 'vento_dir', 'notas', 'id', 'spot_id', 'especie_id', 'isco_id', 'zona', 'lat', 'lon', 'nada', 'precisao_m', 'quantidade', 'local_gps']];
     this.state.diario.slice().sort(function (a, b) { return a.when < b.when ? -1 : 1; }).forEach((e) => {
       var w = this.dzWhere(e);
-      rows.push([e.when.slice(0, 10), e.when.slice(11, 16), w.nome, dzSpName(e), e.cm, e.kg, e.dest, dzIscoName(e.isco), e.tec, e.coef, e.top ? 'sim' : 'não', e.pmMin, e.onda, e.per, e.vento, e.vdir == null ? '' : compass(e.vdir), e.nota, e.id, e.spot, e.sp, e.isco, e.zona, e.lat, e.lon, e.nada ? '1' : '0', e.acc, dzN(e)]);
+      rows.push([e.when.slice(0, 10), e.when.slice(11, 16), w.nome, dzSpName(e), e.cm, e.kg, e.dest, dzIscoName(e.isco), e.tec, e.coef, e.top ? 'sim' : 'não', e.pmMin, e.onda, e.per, e.vento, e.vdir == null ? '' : compass(e.vdir), e.nota, e.id, e.spot, e.sp, e.isco, e.zona, e.lat, e.lon, e.nada ? '1' : '0', e.acc, dzN(e), e.lugar || '']);
     });
     var txt = '﻿' + rows.map(function (r) { return r.map(function (v) { v = v == null ? '' : String(v); if (typeof v === 'string' && /^\d+\.\d+$/.test(v)) v = v.replace('.', ','); return /[;"\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }).join(';'); }).join('\r\n');
     try {
@@ -1966,7 +2031,7 @@ class Component extends DCLogic {
         id: g(r, 'id'), when: g(r, 'data') + 'T' + g(r, 'hora'), spot: g(r, 'spot_id'), local: g(r, 'spot_id') ? '' : g(r, 'pesqueiro'), zona: g(r, 'zona') || 'cascais', lat: num(g(r, 'lat')), lon: num(g(r, 'lon')), acc: ix.precisao_m == null ? null : num(g(r, 'precisao_m')), qtd: ix.quantidade == null ? 1 : dzQtd(g(r, 'quantidade')),
         nada: g(r, 'nada') === '1', sp: g(r, 'especie_id'), outra: g(r, 'especie_id') === 'outra' ? g(r, 'especie') : '', cm: num(g(r, 'cm')), kg: num(g(r, 'kg')), dest: g(r, 'destino'),
         isco: g(r, 'isco_id'), tec: g(r, 'tecnica'), nota: g(r, 'notas'), foto: false, coef: num(g(r, 'coeficiente')), top: g(r, 'dia_top') === 'sim', pmMin: num(g(r, 'min_da_preia_mar')),
-        onda: num(g(r, 'ondulacao_m')), per: num(g(r, 'periodo_s')), vento: num(g(r, 'vento_kmh')), vdir: null, condTried: true }; });
+        onda: num(g(r, 'ondulacao_m')), per: num(g(r, 'periodo_s')), vento: num(g(r, 'vento_kmh')), vdir: null, condTried: true, lugar: g(r, 'local_gps'), lugarOsm: false }; });
       var list = add.concat(this.state.diario);
       if (this.state.dzUser) window.HPNLCloud.putMany(this.state.dzUser.uid, add).catch(function () {}); else this.dzStore(list);
       this.setState({ diario: list, dzOk: add.length + (add.length === 1 ? ' registo importado.' : ' registos importados.') + ' As fotos não vêm no ficheiro.', dzErr: '' });
@@ -2020,7 +2085,7 @@ class Component extends DCLogic {
       var warn = e.nada ? '' : [minWarn(e.sp, e.cm, e.dest, dzN(e)), e.dest === 'guardei' ? kgWarn(e.when.slice(0, 10)) : ''].filter(Boolean).join(' ');
       var conf = st.dzDel === e.id, foto = st.dzThumbs[e.id];
       return { titulo: nome, quando: dzWhenTxt(e.when), spotNome: w.nome, medidas: med || '—', iscoTec: it || '—', linha: [w.nome, med, it].filter(Boolean).join(' · '), auto: this.dzLine(e) || '—',
-        hasGps: e.lat != null, gpsTxt: e.lat != null ? dzCoord(e.lat, e.lon) + (e.acc ? ' (±' + e.acc + ' m)' : '') : '', mapUrl: e.lat != null ? 'https://www.google.com/maps?q=' + e.lat + ',' + e.lon : '',
+        hasGps: e.lat != null, gpsTxt: e.lat != null ? (e.lugar ? e.lugar + ' · ' : '') + dzCoord(e.lat, e.lon) + (e.acc ? ' (±' + e.acc + ' m)' : '') + (e.lugar && !/^perto de /.test(e.lugar) ? ' · nome do local © OpenStreetMap' : '') : '', mapUrl: e.lat != null ? 'https://www.google.com/maps?q=' + e.lat + ',' + e.lon : '',
         hasWarn: !!warn, warn: warn, hasNota: !!e.nota, nota: e.nota, hasFoto: !!foto, foto: foto || '',
         confirm: conf, notConfirm: !conf, askDel: () => this.setState({ dzDel: e.id }), cancelDel: () => this.setState({ dzDel: null }), del: () => this.dzDelete(e.id) };
     });
@@ -2030,7 +2095,7 @@ class Component extends DCLogic {
     return {
       when: d.when, onWhen: v('when'), onSpot: v('spot'), onSp: v('sp'), onOutra: v('outra'), onCm: v('cm'), onKg: v('kg'), onIsco: v('isco'), onTec: v('tec'), onNota: v('nota'), onLocalNome: v('localNome'), onZona: v('zona'),
       qtd: d.qtd, onQtd: v('qtd'), kgLabel: dzQtd(d.qtd) > 1 ? 'Peso total (kg, opcional)' : 'Peso (kg, opcional)', cmLabel: dzQtd(d.qtd) > 1 ? 'Tamanho do mais pequeno (cm, opcional)' : 'Tamanho (cm, opcional)', outra: d.outra, cm: d.cm, kg: d.kg, nota: d.nota, localNome: d.localNome, autoTxt: autoTxt,
-      showOutroLocal: outro, geo: () => this.dzGeo(), geoTxt: st.dzGeoTxt || (d.lat != null ? 'Localização obtida: ' + dzCoord(d.lat, d.lon) + '.' : st.dzGps ? 'Ao guardar, o site junta o ponto onde estás, se o registo for de agora (até 30 min).' : 'Desligada: os registos ficam sem ponto GPS.'),
+      showOutroLocal: outro, geo: () => this.dzGeo(), geoTxt: st.dzGeoTxt || (d.lat != null ? 'Localização obtida: ' + (d.lugar ? d.lugar + ' · ' : '') + dzCoord(d.lat, d.lon) + '.' : st.dzGps ? 'Ao guardar, o site junta o ponto onde estás, se o registo for de agora (até 30 min).' : 'Desligada: os registos ficam sem ponto GPS.'),
       gpsOnCls: st.dzGps ? 'on' : '', gpsOnPressed: st.dzGps ? 'true' : 'false', gpsOffCls: st.dzGps ? '' : 'on', gpsOffPressed: st.dzGps ? 'false' : 'true',
       gpsOn: () => { try { localStorage.setItem('hpnl-diario-gps', '1'); } catch (e) {} this.setState({ dzGps: true, dzGeoTxt: '' }); }, gpsOff: () => { try { localStorage.setItem('hpnl-diario-gps', '0'); } catch (e) {} this.setState({ dzGps: false, dzGeoTxt: '' }); },
       showFish: !d.nada, showOutra: d.sp === 'outra',
@@ -2046,7 +2111,7 @@ class Component extends DCLogic {
       bySp: count(function (e) { return dzSpName(e); }), byIsco: count(function (e) { return dzIscoName(e.isco); }), bySpot: count((e) => this.dzWhere(e).nome),
       hasData: all.length > 0, noData: all.length === 0, count: all.length, list: list,
       printSub: dates.length ? 'De ' + dzWhenTxt(dates[0]).split(' · ')[0] + ' a ' + dzWhenTxt(dates[dates.length - 1]).split(' · ')[0] + ' · ' + all.length + ' registos' : 'Sem registos',
-      note: (st.dzUser ? 'Diário privado na tua conta: base de dados do Google em Madrid (UE). Na app só tu vês os teus registos; a gestão do site tem acesso técnico à base de dados. ' : 'Sem entrar, os registos e as fotos ficam só neste browser: se limpares os dados do browser, perdem-se. Exporta para Excel de vez em quando. ') + 'Para juntar a ondulação, o site envia ao Open-Meteo apenas as coordenadas e a hora. O PDF abre a janela de impressão: escolhe "Guardar como PDF".'
+      note: (st.dzUser ? 'Diário privado na tua conta: base de dados do Google em Madrid (UE). Na app só tu vês os teus registos; a gestão do site tem acesso técnico à base de dados. ' : 'Sem entrar, os registos e as fotos ficam só neste browser: se limpares os dados do browser, perdem-se. Exporta para Excel de vez em quando. ') + 'Para juntar a ondulação, o site envia ao Open-Meteo apenas as coordenadas e a hora. Para dar nome ao local do GPS, envia as coordenadas ao serviço Nominatim do OpenStreetMap. O PDF abre a janela de impressão: escolhe "Guardar como PDF".'
     };
   }
   renderVals() {
@@ -2182,6 +2247,13 @@ class Component extends DCLogic {
     return {
       dzv: this.dzVals(),
       menuCls: st.menu ? 'open' : '', menuExpanded: st.menu ? 'true' : 'false',
+      toTop: () => {
+        var rm = false; try { rm = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+        try { if (location.hash) history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+        if (!rm && window.scrollY > window.innerHeight * 2) window.scrollTo(0, window.innerHeight);
+        window.scrollTo({ top: 0, behavior: rm ? 'auto' : 'smooth' });
+        var a = document.querySelector('header a[href="#topo"]'); if (a) setTimeout(function () { a.focus({ preventScroll: true }); }, rm ? 0 : 400);
+      },
       toggleMenu: () => { document.documentElement.classList.toggle('menu-open', !st.menu); this.setState({ menu: !st.menu }); }, closeMenu: () => { document.documentElement.classList.remove('menu-open'); this.setState({ menu: false }); },
       navItems: NAV.map(function (n) { return { href: n[0], label: n[1], cls: n[0] === '#diario' ? 'nav-diario' : '' }; }),
       tilt: (e) => { if (reduce) return; var el = e.currentTarget, r = el.getBoundingClientRect(); el.style.setProperty('--ry', ((((e.clientX - r.left) / r.width) - 0.5) * 6).toFixed(2) + 'deg'); el.style.setProperty('--rx', ((0.5 - ((e.clientY - r.top) / r.height)) * 6).toFixed(2) + 'deg'); },
