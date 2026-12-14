@@ -69,7 +69,7 @@ html.scrolled .fab-top{opacity:1;transform:none;pointer-events:auto}
 html.dz-in-view .fab-top{bottom:max(16px,env(safe-area-inset-bottom))}
 html.menu-open .fab-top{opacity:0;pointer-events:none}
 @media print{.fab-top{display:none}}
-html.dz-in-view .fab-diario,html.menu-open .fab-diario{opacity:0;transform:translateY(12px);pointer-events:none}
+html.dz-in-view .fab-diario,html.menu-open .fab-diario,html.best-in-view .fab-diario{opacity:0;transform:translateY(12px);pointer-events:none}
 @media print{.fab-diario{display:none}}
 .chip{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid #C9D7E1;background:#fff;font-size:14px;font-weight:500;cursor:pointer;transition:transform 150ms ease-out}
 .chip:hover{transform:translateY(-1px)}
@@ -141,11 +141,11 @@ html.dz-in-view .fab-diario,html.menu-open .fab-diario{opacity:0;transform:trans
 .fish-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}
 .hook-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
 .chips{display:flex;gap:8px;flex-wrap:wrap}
-.best-days{display:flex;flex-direction:column;gap:12px;padding:20px 22px;border-radius:20px;background:rgba(15,59,87,.94);color:#fff;box-shadow:0 18px 40px -24px rgba(11,34,51,.7);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.best-days{display:flex;flex-direction:column;gap:12px;padding:20px 22px;border-radius:20px;background:#0F3B57;color:#fff;box-shadow:0 18px 40px -24px rgba(11,34,51,.7);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
 @media (max-width:640px){#hero-title{font-size:30px !important}.hero-lede{display:none}.hero-copy{gap:16px !important;padding:22px 18px !important;min-height:0 !important}.best-days{padding:16px}}
-.best-today{display:flex;flex-direction:column;gap:4px;padding:14px 16px;border-radius:14px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16)}
+.best-today{display:flex;flex-direction:column;gap:4px;padding:14px 0;border-top:1px solid rgba(255,255,255,.18);border-bottom:1px solid rgba(255,255,255,.18)}
 .best-chip{display:inline-flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;min-height:56px;padding:8px 16px;border-radius:14px;text-align:left;line-height:1.2;color:#0B2233}
-.best-days .best-chip{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);box-shadow:none;color:#fff}.best-days .best-chip:hover{background:rgba(255,255,255,.18)}.best-chip b{font-size:15px}.best-chip span{font-size:13px;color:#C9DDEA}
+.best-days .best-chip{background:transparent;border:1px solid rgba(255,255,255,.4);box-shadow:none;color:#fff}.best-days .best-chip:hover{background:rgba(255,255,255,.08)}.best-chip b{font-size:15px}.best-chip span{font-size:13px;color:#C9DDEA}
 @media (max-width:640px){.best-days{padding:16px}.best-days .chips{display:grid;grid-template-columns:1fr 1fr}}
 /* hero */
 .hero{position:relative;overflow:hidden;border-radius:28px;min-height:620px;background:#0F3B57;isolation:isolate}
@@ -1635,6 +1635,7 @@ class Component extends DCLogic {
     try {
       var el = document.getElementById('diario'); if (!el || !('IntersectionObserver' in window)) return;
       new IntersectionObserver(function (es) { document.documentElement.classList.toggle('dz-in-view', es[0].isIntersecting); }, { rootMargin: '0px 0px -35% 0px' }).observe(el);
+      var bd = document.querySelector('.best-days'); if (bd) new IntersectionObserver(function (es) { document.documentElement.classList.toggle('best-in-view', es[0].isIntersecting); }).observe(bd);
       var tick = false, upd = function () { tick = false; document.documentElement.classList.toggle('scrolled', window.scrollY > window.innerHeight * 0.9); };
       window.addEventListener('scroll', function () { if (!tick) { tick = true; requestAnimationFrame(upd); } }, { passive: true }); upd();
     } catch (e) {}
