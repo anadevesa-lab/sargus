@@ -2325,7 +2325,15 @@ class Component extends DCLogic {
 
 
 DCMini.mount(Component, document.getElementById('app'), document.getElementById('tpl'));
-if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(function () {});
+if ('serviceWorker' in navigator && location.protocol === 'https:') {
+  var swHad = !!navigator.serviceWorker.controller, swDone = false;
+  navigator.serviceWorker.addEventListener('controllerchange', function () { if (!swHad) { swHad = true; return; } if (swDone) return; var ae = document.activeElement; if (ae && /^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName)) return; swDone = true; location.reload(); });
+  navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(function (reg) {
+    var chk = function () { reg.update().catch(function () {}); };
+    document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') chk(); });
+    window.addEventListener('pageshow', function (ev) { if (ev.persisted) chk(); });
+  }).catch(function () {});
+}
 </script>
 <script src="vendor/firebase/hpnl-cloud.js" defer></script>
 </body>
