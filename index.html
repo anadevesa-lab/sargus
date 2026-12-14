@@ -141,6 +141,12 @@ html.dz-in-view .fab-diario,html.menu-open .fab-diario{opacity:0;transform:trans
 .fish-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}
 .hook-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
 .chips{display:flex;gap:8px;flex-wrap:wrap}
+.best-days{display:flex;flex-direction:column;gap:12px;padding:20px 22px;border-radius:20px;background:rgba(15,59,87,.94);color:#fff;box-shadow:0 18px 40px -24px rgba(11,34,51,.7);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+@media (max-width:640px){#hero-title{font-size:30px !important}.hero-lede{display:none}.hero-copy{gap:16px !important;padding:22px 18px !important;min-height:0 !important}.best-days{padding:16px}}
+.best-today{display:flex;flex-direction:column;gap:4px;padding:14px 16px;border-radius:14px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16)}
+.best-chip{display:inline-flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;min-height:56px;padding:8px 16px;border-radius:14px;text-align:left;line-height:1.2;color:#0B2233}
+.best-days .best-chip{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);box-shadow:none;color:#fff}.best-days .best-chip:hover{background:rgba(255,255,255,.18)}.best-chip b{font-size:15px}.best-chip span{font-size:13px;color:#C9DDEA}
+@media (max-width:640px){.best-days{padding:16px}.best-days .chips{display:grid;grid-template-columns:1fr 1fr}}
 /* hero */
 .hero{position:relative;overflow:hidden;border-radius:28px;min-height:620px;background:#0F3B57;isolation:isolate}
 .layer{position:absolute;inset:0}
@@ -373,9 +379,20 @@ html.dz-in-view .fab-diario,html.menu-open .fab-diario{opacity:0;transform:trans
 <div class="hero-copy" style="position: relative; z-index: 2; display: flex; flex-direction: column; gap: 22px; padding: clamp(28px, 5vw, 56px); max-width: 600px; min-height: 620px; justify-content: space-between">
 <div style="display: flex; flex-direction: column; gap: 20px">
 <h1 id="hero-title" class="rise" style="font-size: clamp(38px, 5vw, 62px); line-height: 1.06; letter-spacing: -0.025em; animation-delay: 30ms">Surfcasting em Lisboa: o que pescar, onde e quando lançar</h1>
-<p class="lede rise" style="color: #22394A; animation-delay: 60ms">{{fishCount}} espécies com foto e ficha, {{spotCount}} pesqueiros da Costa da Caparica à Ericeira e as marés para qualquer dia.</p>
-<div class="rise" style="display: flex; gap: 12px; flex-wrap: wrap; animation-delay: 90ms">
-<a class="btn btn-primary" href="#mares">Ver os melhores dias para pescar</a>
+<p class="lede rise hero-lede" style="color: #22394A; animation-delay: 60ms">{{fishCount}} espécies com foto e ficha, {{spotCount}} pesqueiros da Costa da Caparica à Ericeira e as marés para qualquer dia.</p>
+<div class="rise best-days on-dark" role="region" aria-labelledby="best-title" style="animation-delay: 90ms">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 4px 12px; flex-wrap: wrap"><span class="eyebrow" style="color: #F3C9B4">Quando lançar</span><span style="font-size: 13px; color: #C9DDEA">Marés · {{zoneLabel}}</span></div>
+<h2 id="best-title" style="font-size: 22px; margin: 0; color: #fff">{{topHead}}</h2>
+<div class="best-today">
+<span style="font-size: 13px; color: #C9DDEA">Hoje · {{today.diaCurto}}</span>
+<span style="font-weight: 600">Coeficiente {{today.coef}} · {{today.nota}}</span>
+<span style="font-size: 14px; color: #E4EEF5">Lançar: {{today.janTxt}}</span>
+<sc-if value="{{cond.ok}}" hint-placeholder-val="{{ true }}"><span style="font-size: 14px; color: #E4EEF5">Agora em {{cond.pesqueiro}}: {{cond.now}}. <a href="#condicoes" style="color: #fff; font-weight: 600; white-space: nowrap">Hora a hora</a></span></sc-if>
+<sc-if value="{{cond.loading}}" hint-placeholder-val="{{ false }}"><span style="font-size: 14px; color: #C9DDEA">A carregar as condições de agora…</span></sc-if>
+</div>
+<sc-if value="{{hasUpcoming}}" hint-placeholder-val="{{ true }}"><span style="font-size: 13px; font-weight: 600; color: #F3C9B4; margin-top: 2px">Melhores dias para pescar</span><div class="chips"><sc-for list="{{heroTop}}" as="u" hint-placeholder-count="4"><button class="chip best-chip" onClick="{{u.go}}" aria-label="Ver {{u.dia}} no calendário de marés: coeficiente {{u.coef}}, melhor {{u.sol}}"><b>{{u.dia}}</b><span>coef. {{u.coef}} · {{u.sol}}</span></button></sc-for></div></sc-if>
+<sc-if value="{{noUpcoming}}" hint-placeholder-val="{{ false }}"><p style="margin: 0; font-size: 14px; color: #C9DDEA">Nenhum dia TOP nas próximas 6 semanas nesta zona.</p></sc-if>
+<a class="btn btn-light" href="#mares" style="align-self: flex-start">Ver o calendário de marés</a>
 </div>
 </div>
 <div style="display: flex; flex-direction: column; gap: 16px">
@@ -682,7 +699,7 @@ html.dz-in-view .fab-diario,html.menu-open .fab-diario{opacity:0;transform:trans
 <p class="lede">Calculadas no momento e calibradas com a previsão oficial do Instituto Hidrográfico, com correções oficiais para cada zona. Lança das 2 h antes às 2 h depois da preia-mar. TOP: a janela apanha o nascer ou o pôr do sol e o coeficiente é 70 ou mais.</p>
 </div>
 
-<div style="border: 1px solid #DCE6ED; border-radius: 20px; padding: 20px; display: flex; flex-direction: column; gap: 14px; background: #F6F9FB">
+<div id="condicoes" style="border: 1px solid #DCE6ED; border-radius: 20px; padding: 20px; display: flex; flex-direction: column; gap: 14px; background: #F6F9FB; scroll-margin-top: 100px">
 <div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; flex-wrap: wrap">
 <div style="display: flex; flex-direction: column; gap: 4px"><span class="eyebrow">Condições agora</span><h3 style="font-size: 22px">{{cond.pesqueiro}}</h3><span class="meta">{{cond.updated}}</span></div>
 <button class="btn btn-ghost" style="min-height: 44px; padding: 0 16px; font-size: 14px" onClick="{{goPes}}">Escolher outro pesqueiro</button>
@@ -1663,12 +1680,12 @@ class Component extends DCLogic {
   dayData(y, m, d, z) {
     var I = this.info(y, m, d, z), tz = I.tz, f = (ms) => this.fmt(ms, tz);
     var ex = (hi) => I.extremes.filter(function (e) { return e.high === hi; }).map(function (e) { return f(e.t) + ' (' + n1(e.h) + ' m)'; }).join(' · ') || '—';
-    var w = I.wins.map(function (x) { return f(x.a) + ' – ' + f(x.b); });
+    var w = I.wins.map(function (x) { return f(x.a) + '\u00a0–\u00a0' + f(x.b); });
     var luz = I.luz.rise && I.luz.set ? 'Nascer e pôr' : I.luz.rise ? 'Nascer' : I.luz.set ? 'Pôr' : 'Não';
     var nc = NOTA_C[I.nota];
     return { y: y, m: m, d: d, dia: wd(y, m, d) + ', ' + d + ' de ' + MESES[m - 1] + ' de ' + y, diaCurto: wd(y, m, d) + ' ' + d + ' ' + MES_AB[m - 1].toLowerCase(),
       sol: f(I.sun.rise) + ' / ' + f(I.sun.set), pmTxt: ex(true), bmTxt: ex(false), coef: I.coef, nota: I.nota, notaBg: nc[0], notaFg: nc[1],
-      j1: w[0] || 'sem janela', j2: w[1] || 'sem segunda janela', luz: luz, moon: I.moon };
+      j1: w[0] || 'sem janela', j2: w[1] || 'sem segunda janela', janTxt: w.length ? w.join(' e ') : 'sem janela de preia-mar', luz: luz, moon: I.moon };
   }
   curve(y, m, d, z) {
     var I = this.info(y, m, d, z), s0 = I.start, ex = I.near, pts = [];
@@ -2186,6 +2203,7 @@ class Component extends DCLogic {
     var nextTop = nt ? { dia: nt.diaCurto, sol: sunTxt(nt), pick: () => this.pickDate(nt.y, nt.m, nt.d) } : { dia: 'nenhum nos próximos 60 dias', sol: '', pick: () => {} };
     var upcoming = [];
     for (var k2 = 0; k2 <= 45 && upcoming.length < 5; k2++) { var b = addDays(t0[0], t0[1], t0[2], k2), Ib = this.info(b[0], b[1], b[2], z); if (Ib.nota === 'TOP') { var ddb = this.dayData(b[0], b[1], b[2], z); upcoming.push({ dia: k2 === 0 ? 'Hoje' : ddb.diaCurto, sol: sunTxt(ddb), coef: ddb.coef, pick: ((x) => () => this.pickDate(x[0], x[1], x[2]))(b) }); } }
+    var heroTop = upcoming.slice(0, 4).map((u) => ({ dia: u.dia, coef: u.coef, sol: u.sol, go: () => { u.pick(); setTimeout(function () { var el = document.getElementById('mares'); if (el) el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); }, 40); } }));
     var big = [];
     for (var k3 = 0; k3 <= 30; k3++) { var c3 = addDays(t0[0], t0[1], t0[2], k3); if (this.info(c3[0], c3[1], c3[2], z).coef >= 85) big.push(c3); else if (big.length) break; }
     var bigTxt = !big.length ? 'Em marés grandes, atenção à água a subir atrás de ti. Nos próximos 30 dias não há nenhuma (coeficiente 85 ou mais).' : (big.length === 1 ? 'Maré grande a ' + big[0][2] + ' de ' + MESES[big[0][1] - 1] : 'Marés grandes de ' + big[0][2] + (big[0][1] !== big[big.length - 1][1] ? ' de ' + MESES[big[0][1] - 1] : '') + ' a ' + big[big.length - 1][2] + ' de ' + MESES[big[big.length - 1][1] - 1]) + ' (coeficiente 85 ou mais): atenção à água a subir atrás de ti.';
@@ -2272,7 +2290,7 @@ class Component extends DCLogic {
       onDate: (e) => { var v = String(e.target.value || '').split('-'); if (v.length === 3 && +v[0] >= 1990 && +v[0] <= 2060) this.pickDate(+v[0], +v[1], +v[2]); },
       goToday: () => this.pickDate(t0[0], t0[1], t0[2]),
       days: days, topCount: topCount, sel: sel, selDayTag: isTodaySel ? 'Hoje' : 'Dia escolhido', curve: this.curve(sl[0], sl[1], sl[2], z),
-      today: today, nextTop: nextTop, upcoming: upcoming, hasUpcoming: upcoming.length > 0, noUpcoming: upcoming.length === 0,
+      today: today, nextTop: nextTop, upcoming: upcoming, heroTop: heroTop, hasUpcoming: upcoming.length > 0, noUpcoming: upcoming.length === 0,
       cond: this.condVals(), retryCond: () => { if (this._cc) delete this._cc[st.spot]; this.loadCond(); },
       goPes: () => { var el = document.getElementById('pesqueiros'); if (el) el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); },
       calMonths: calMonths, cal: cal, calNotes: calNotes,
